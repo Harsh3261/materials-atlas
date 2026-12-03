@@ -1,3 +1,28 @@
+# Note for Muse — Edition-watch labels (2026-12-02, v120)
+
+Harsh asked to update the atlas to the newly verified editions. Labels only: no DATA row, value or chemistry limit changed,
+so DATAREV stays R15. The new editions are paywalled and data rule 1 needs two sources per value. The current editions
+were read from publisher pages (store.astm.org, iso.org, dinmedia.de / BSI, saemobilus.sae.org, JSA); the full list is in
+spc-tools MUSE-NOTE "Edition watch 2026-12-02".
+- New data block EDWATCH: one status line per standard. It is shown under each row's source line, in "Copy this row" and in the
+  check report ("Edition watch 2026-12-02: …"). It covers 185 rows. Largest blocks: A311 -26 is current (62 rows hold -04 values);
+  EN ISO 683-3:2022 is current (27 rows hold 2019 values; ISO 683-3:2019 was withdrawn 2022-01-21); A434 -24 (15); A240 -26 (10);
+  A193 -26 (8); also A194, A479, A105 -26, A536 -26a, A582 -22, A564 -25 (the -19a row), A354 -26, B148 -24, B152 -24,
+  EN 573-3:2026 (EN 755-2 chemistry) and JIS G 4051:2026.
+- Reapproved, same text, no re-check needed: A449-14(2026).
+- Current edition now known, but not which edition the values came from: A48 -22(2026), A681 -24, B26 -25, EN 10305-1:2016,
+  J524 DEC2025, J525 NOV2025.
+- J404ED: "year unconfirmed openly" → "SAE J404 JAN2009 (current revision per SAE)" (saemobilus.sae.org, nothing newer listed).
+- Zinc-nickel card: B841-26 (full revision) is now current; the B841-18(2024) values are not yet re-verified. Hard-chrome card:
+  MIL-STD-1501G (Dec 2022).
+- Confirmed current, unchanged: A574-21, A276-25, A513-25, A514-22, A519-24a, A572-25, A36-19, A668-23, B16-24, B209-21a, B221-21,
+  B505-23, ISO 898-1:2013 (marked to be revised), EN ISO 683-1/-2:2018 (= ISO 2016), EN 10025-2:2019, EN 755-2:2025, GB/T 3077-2015.
+GAPS: new #7 (rows on older editions) and #8 (source edition unknown); #5 half-paired (Teal Sheets); #6 C86300 chemistry now
+two-sourced (B505-23 sample × CDA), mechanicals single. Adding C86300 is new scope, so it is proposed here.
+Checks: page loads headless with no page errors; edWatchOf matched rows counted per standard; copy text shows the line.
+sw.js → materials-atlas-v120-edwatch.
+Flag for Satureday: the A311 and EN ISO 683-3 blocks are the biggest re-verify jobs. Is a free redline or Harsh's copy available?
+
 # Note for Muse — v119 interface pass (2026-11-26)
 
 Interface only. DATA R15 untouched (diff: one CSS block, one closing script, the Browse filter markup moved into a

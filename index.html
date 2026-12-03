@@ -1020,7 +1020,7 @@ html.safe #results > details.card{content-visibility:visible}
 <p class="src">Basis: ASTM B633-23 official preview — Tables 1–2, §1.4, §6.4, §6.5, §10.1.4. Cross-checked: B633-15 and B633-19 texts (same values).</p>
 </div></details>
 
-<details class="card lt" id="ct-znni"><summary><span class="lnum">2</span><span class="ltitle">Zinc-nickel</span><span class="lkey">ASTM B841-18 (reapproved 2024)</span></summary><div class="ldetail">
+<details class="card lt" id="ct-znni"><summary><span class="lnum">2</span><span class="ltitle">Zinc-nickel</span><span class="lkey">ASTM B841-18 (reapproved 2024) — B841-26 now current</span></summary><div class="ldetail">
 <p><span class="badge b-spec">SOURCE CHECKED</span> Order by Class, Type and Grade.</p>
 <div class="tscroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <tr><th>Class</th><th>Nickel content</th></tr>
@@ -1035,7 +1035,7 @@ html.safe #results > details.card{content-visibility:visible}
 </table></div>
 <p class="note"><strong>Types</strong> (conversion coating or passivate): A colorless (blue bright) · B yellow iridescent · C bronze · D black · E any of these plus an organic topcoat.</p>
 <p class="note">Old drawings may call Grade 1/2/3. Those are the same 5/8/10 µm grades under the old numbering.</p>
-<p class="src">Basis: ASTM B841-18 §4.1–4.3 (official preview); current edition B841-18(2024).</p>
+<p class="src">Basis: ASTM B841-18 §4.1–4.3 (official preview); B841-18(2024) text. Edition watch 2026-12-02: ASTM B841-26 (a full revision) is now current on astm.org; these values have not yet been re-verified against -26.</p>
 </div></details>
 
 <details class="card lt" id="ct-znco"><summary><span class="lnum">3</span><span class="ltitle">Zinc-cobalt</span><span class="lkey">ASTM B840-22</span></summary><div class="ldetail">
@@ -1107,7 +1107,7 @@ html.safe #results > details.card{content-visibility:visible}
 <tr><td><strong>Class 2</strong></td><td><strong>Engineering / hard chrome — wear, abrasion, friction. This is the rod callout.</strong></td></tr>
 </table></div>
 <p class="note"><strong>Thickness:</strong> set on the drawing, not by the spec. Check whether the drawing means <em>as-plated</em> or <em>after grinding</em>. NASA PRC-5003, for example, writes the Class 2 note as a final thickness after grinding.</p>
-<p class="note"><strong>Related specs:</strong> AMS 2406 (hard chrome deposit) · AMS 2438F (thin, hard, dense chrome, Dec 2021) · MIL-STD-1501 (low-embrittlement hard chrome on high-strength steel).</p>
+<p class="note"><strong>Related specs:</strong> AMS 2406 (hard chrome deposit) · AMS 2438F (thin, hard, dense chrome, Dec 2021) · MIL-STD-1501G, Dec 2022 (low-embrittlement hard chrome on high-strength steel).</p>
 <p><span class="badge b-spec">SOURCE CHECKED</span> Current revision: <strong>AMS 2460B</strong> (revised 6 Feb 2023; first issued July 2007).</p>
 <p class="src">Basis: SAE MOBILUS AMS2460B record; BSI and Document Center listings (current, Feb 2023); AMS-QQ-C-320 supersession notice; NASA JSC PRC-5003.</p>
 </div></details>
@@ -1555,6 +1555,7 @@ html.safe #results > details.card{content-visibility:visible}
                     load by parseChem(r.chem) — display/search/compare only.
      ELEMENTS       Learn-tab element explainers {sym,name,body}
      EDITIONS       "grade|standard" → edition string (J404ED shared value)
+     EDWATCH        edition-watch status per standard (labels only; shown under the source line)
      DATAREV        the data-revision line (mirrors the footer)
      ALIASES        grade → [UNS, EN number, EN name, JIS, confidence]
      CHEMROWS       "grade|standard" → [[el,min,max,flag?]] — the CHECKER's
@@ -2071,7 +2072,8 @@ const BADGE={SPEC:'<span class="badge b-spec">SPEC MIN</span>',TYP:'<span class=
 /* Standard edition per grade+standard, transcribed from the standard_edition
    column of chemistry-ranges.csv (+ additions-round3-chemistry.csv for A681).
    Shown on each row's source line and on the qualification report. */
-const J404ED="SAE J404 — current stabilized edition (year unconfirmed openly)";
+/* J404ED year confirmed 2026-12-02 on saemobilus.sae.org (J404_200901, nothing newer listed). */
+const J404ED="SAE J404 JAN2009 (current revision per SAE)";
 const EDITIONS={
 "1018|SAE J403 chemistry — no mechanical spec for bar":"SAE J403 FEB2024 (stabilized)",
 "1020|SAE J403 chemistry — no mechanical spec for bar":"SAE J403 FEB2024 (stabilized)",
@@ -2285,6 +2287,42 @@ const EDITIONS={
 "Grade BD (over 2¼ in)|ASTM A354":"ASTM A354 (A354-17 standard text; -26 issued Apr 2026, not yet checked)"};
 /* ==== END DATA: J404ED + EDITIONS =========================================== */
 function editionOf(r){return EDITIONS[r.g+"|"+r.s]||"";}
+/* ==== BEGIN DATA: EDWATCH ===================================================
+   What: edition-watch status per standard, shown under the row's source line, the copied row and the check report.
+   Provenance: Edition watch 2026-12-02 (spc-tools MUSE-NOTE). Current edition read on the publisher's page:
+   store.astm.org (Active version), iso.org, dinmedia.de / knowledge.bsigroup.com, saemobilus.sae.org, webdesk.jsa.or.jp.
+   Labels only: NO values changed. "Not yet re-verified" = the row still holds the values of the edition its source line names;
+   the newer edition must be read and two-sourced before any value or edition label changes (GAPS.md).
+   Match: first entry whose m occurs in the row's standard + " | " + edition string. */
+const EDWATCH_DATE="2026-12-02";
+const EDWATCH=[
+ {m:"A564/A564M-19a",t:"ASTM A564/A564M-25 is current; this row's -19a values are not yet re-verified against -25."},
+ {m:"ASTM A311/A311M-04",t:"ASTM A311/A311M-26 is current (a new revision, not a reapproval). These rows hold -04 values, not yet re-verified."},
+ {m:"ASTM A434/A434M-18",t:"ASTM A434/A434M-24 is current. Rows hold -18 values, not yet re-verified."},
+ {m:"EN ISO 683-3:2019",t:"ISO 683-3:2022 and EN ISO 683-3:2022 are current (ISO 683-3:2019 withdrawn 2022-01-21). Rows hold 2019 values, not yet re-verified."},
+ {m:"ASTM A193/A193M-23",t:"ASTM A193/A193M-26 is current. Rows hold -23 values, not yet re-verified."},
+ {m:"ASTM A194/A194M-23",t:"ASTM A194/A194M-26 is current. Rows hold -23 values, not yet re-verified."},
+ {m:"ASTM A240",t:"ASTM A240/A240M-26 is current (-25a superseded). Values not yet re-verified against -26."},
+ {m:"ASTM A479",t:"ASTM A479/A479M-26 is current. Rows hold -23 values, not yet re-verified."},
+ {m:"ASTM A536",t:"ASTM A536-26a is current. Values not yet re-verified against -26a."},
+ {m:"ASTM A582",t:"ASTM A582/A582M-22 is current. Rows hold -21 values, not yet re-verified."},
+ {m:"ASTM A105",t:"ASTM A105/A105M-26 is current. Values not yet re-verified against -26."},
+ {m:"ASTM A354",t:"ASTM A354-26 is current (2026-04-06). Rows show A354-17 values (GAPS #2)."},
+ {m:"ASTM B148",t:"ASTM B148-24 is current. Rows hold -18 values (GAPS #3, #4)."},
+ {m:"ASTM B152",t:"ASTM B152/B152M-24 is current. Typicals not yet re-checked against -24."},
+ {m:"JIS G4051",t:"JIS G 4051:2026 is current (revised 2026-05-20, replacing 2023)."},
+ {m:"ASTM A449",t:"ASTM A449-14 was reapproved in 2026 (A449-14(2026)): same technical text, no re-check needed."},
+ {m:"ASTM A48",t:"The current edition is ASTM A48/A48M-22(2026); the edition these values come from is still unconfirmed."},
+ {m:"ASTM A681",t:"The current edition is ASTM A681-24; the edition these values come from is still unconfirmed."},
+ {m:"ASTM B26",t:"The current edition is ASTM B26/B26M-25; the edition the B26 limits were read from is still unconfirmed."},
+ {m:"EN 10305-1",t:"The current edition is EN 10305-1:2016 (BSI, DIN Media); the edition these values come from is still unconfirmed."},
+ {m:"SAE J524",t:"SAE J524 DEC2025 is current (stabilized); the edition these values come from is not verified."},
+ {m:"SAE J525",t:"SAE J525 NOV2025 is current; the edition these values come from is not verified."},
+ {m:"EN 755-2",t:"EN 755-2:2025 is current. Its chemistry standard EN 573-3 now has a 2026 edition (BS EN 573-3:2026); chemistry not yet re-checked against it."},
+ {m:"ISO 898-1:2013",t:"ISO 898-1:2013 is current (confirmed 2025) but marked to be revised; a working draft exists."}
+];
+/* ==== END DATA: EDWATCH ===================================================== */
+function edWatchOf(r){const k=(r.s||"")+" | "+editionOf(r);for(const e of EDWATCH){if(k.indexOf(e.m)>=0)return e.t;}return "";}
 /* ==== BEGIN DATA: DATAREV ===================================================
    What: the data-revision line; must equal the footer's .datarev text.
    Provenance: verified against published standards (two-source verified or flagged; decision log D1–D63) — DATA REV 2026-11-14 R6.
@@ -3150,7 +3188,7 @@ function rowSummary(r){
     "Yield: "+(r.ym==null?"not specified":r.ym+" MPa / "+ksiTxt(r.ym,r.yk))+" ("+r.yb+")",
     "Tensile: "+(r.tm==null?"not specified":r.tm+" MPa / "+ksiTxt(r.tm,r.tk)),
     "Elongation: "+(r.el==null?"—":r.el)+" · Hardness: "+r.hd,"Chemistry: "+r.chem,"Note: "+r.n,
-    "Status: "+({SPEC:"SPEC MINIMUM",TYP:"TYPICAL-PUBLISHED",MFR:"MANUFACTURER"})[r.st]+" · Source: "+(editionOf(r)?editionOf(r)+" · ":"")+r.src];
+    "Status: "+({SPEC:"SPEC MINIMUM",TYP:"TYPICAL-PUBLISHED",MFR:"MANUFACTURER"})[r.st]+" · Source: "+(editionOf(r)?editionOf(r)+" · ":"")+r.src].concat(edWatchOf(r)?["Edition watch "+EDWATCH_DATE+": "+edWatchOf(r)]:[]);
   return lines.join("\n");
 }
 
@@ -3237,7 +3275,7 @@ function cardHTML(r,i,info){
     (Object.keys(r.chemMap).length?'':'')+
     '<h4>Note</h4><p class="note">'+esc(r.n)+'</p>'+
     '<button class="copybtn" data-copy="'+i+'">Copy this row</button> <button class="copybtn" data-compare="'+i+'">+ Compare</button>'+(similarVals(r)?' <button class="copybtn" data-similar="'+i+'">Similar grades →</button>':'')+
-    '<p class="src">Source: '+(editionOf(r)?esc(editionOf(r))+' · ':'')+esc(r.src)+'</p>')+'</details>';
+    '<p class="src">Source: '+(editionOf(r)?esc(editionOf(r))+' · ':'')+esc(r.src)+'</p>'+(edWatchOf(r)?'<p class="src">Edition watch '+EDWATCH_DATE+': '+esc(edWatchOf(r))+'</p>':''))+'</details>';
 }
 /* Intent: render() filters DATA in a fixed order (family chip → standard →
    search → min yield → min tensile → element), sorts, then groups by family in
@@ -3764,7 +3802,7 @@ function buildQualReport(){
   const today=new Date().toISOString().slice(0,10);
   const L=["MATERIALS ATLAS — CHEMISTRY CHECK REPORT",
     "Grade: "+r.g,"Standard: "+r.s];
-  const ed=editionOf(r); if(ed)L.push("Edition: "+ed);
+  const ed=editionOf(r); if(ed)L.push("Edition: "+ed); const ew=edWatchOf(r); if(ew)L.push("Edition watch "+EDWATCH_DATE+": "+ew);
   L.push("Date: "+today);
   if(!ent){
     L.push("","No verified chemistry dataset is embedded for this grade — no element limits were checked, and no conformance is claimed.","","Disposition: NOT EVALUATED — NO CHEMISTRY DATASET FOR THIS GRADE");

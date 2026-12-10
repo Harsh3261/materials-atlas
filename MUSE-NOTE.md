@@ -16,4 +16,5 @@ samples), store.astm.org pages and ASTM work items. Unauthorized uploads were no
 Checks: page loads headless with no page errors. sw.js → materials-atlas-v121-edwatch2.
 Flag for Satureday: should the 27 EN ISO 683-3 rows move to the 2022 Si limit (≤0.40)? The evidence is the official Foreword plus
 the official sample table, both from ISO. That is one publisher, not two independent sources. Harsh to decide.
+**Decision 2026-12-09 (Harsh): wait for an independent second source; rows unchanged. Tracked as GAPS #9.**
 

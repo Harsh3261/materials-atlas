@@ -808,7 +808,7 @@ html.safe #results > details.card{content-visibility:visible}
     </div>
     <p class="count" id="chkLimitLine" style="margin:2px 0 10px" aria-live="polite"></p>
     <p class="note" id="chkStdNote" style="margin:2px 0 10px"></p>
-    <div id="basisNote" class="warnbox" style="display:none">Product analysis gets extra permitted variation beyond the heat-analysis ranges, set by the governing general-requirements standard (e.g. SAE J409 for J403/J404 grades, ASTM A751/A29 practice). Those tolerance tables were not verified into this atlas — so a product-analysis value just outside a range below is flagged, but confirm the permitted variation in the licensed standard before rejecting.</div>
+    <div id="basisNote" class="warnbox" style="display:none">Product (check) analysis may fall slightly outside the heat-analysis range. For carbon and alloy steel bar grades (SAE J403 / J404 chemistries and ASTM A311 / A434 rows, ordered under ASTM A29 directly or through A108, A576 or A322), the checker now applies the permitted variations of ASTM A29 Table 5 (carbon) or Table 6 (alloy) and says so on each row. For every other grade (EN, GB, JIS, stainless, plate, tube, non-ferrous) those variations are not applied: a value just outside a range is flagged, and the governing standard's product-analysis tolerance must be checked before rejecting. If the order is to SAE only, SAE J409 governs; it was not verified here. Merchant-quality, rimmed and capped steels are not rejected on product analysis unless misapplication is clear.</div>
     <label for="chkPaste" class="chkpaste-lbl" style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Paste cert chemistry</label>
     <textarea id="chkPaste" aria-label="Paste cert chemistry" placeholder="e.g. C 0.41, Mn 0.87, Si 0.28, Cr 0.95, Mo 0.20, P 0.012, S 0.008"></textarea>
     <div style="margin:10px 0"><button class="copybtn" id="chkParse" style="margin-top:0">Read pasted chemistry ↓</button></div>
@@ -1086,7 +1086,7 @@ html.safe #results > details.card{content-visibility:visible}
 <p class="src">Basis: ASTM B733-22 official text — Tables 1–2, §4.2–4.3; current as B733-22(2026). Cross-checked: B733-04(2009) and B733-97 tables (same values).</p>
 </div></details>
 
-<details class="card lt" id="ct-ni"><summary><span class="lnum">5</span><span class="ltitle">Electroplated nickel</span><span class="lkey">ASTM B689-97 (reapproved 2023) · engineering nickel</span></summary><div class="ldetail">
+<details class="card lt" id="ct-ni"><summary><span class="lnum">5</span><span class="ltitle">Electroplated nickel</span><span class="lkey">ASTM B689-97 (reapproved 2023) · AMS-QQ-N-290D grades A–G</span></summary><div class="ldetail">
 <p><span class="badge b-spec">SOURCE CHECKED</span> For engineering use (wear, buildup of worn or mis-machined parts, electronics), not decorative.</p>
 <div class="tscroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
 <tr><th>Type</th><th>What it is</th></tr>
@@ -1097,6 +1097,26 @@ html.safe #results > details.card{content-visibility:visible}
 <p class="note"><strong>Thickness:</strong> B689 has no thickness classes. The drawing must state the thickness and the significant surfaces.</p>
 <p class="note">Thickness may be measured destructively (cross-section, coulometric) or non-destructively (magnetic, X-ray).</p>
 <p class="src">Basis: ASTM B689-97(2023) scope and §4.1 (official preview).</p>
+<h3>AMS-QQ-N-290 (replaces federal QQ-N-290)</h3>
+<p><span class="badge b-spec">SOURCE CHECKED</span> The common drawing callout for electroplated nickel. Federal QQ-N-290 became AMS-QQ-N-290; the current revision is <strong>AMS-QQ-N-290D</strong> (Oct 2021). Order by Class, Grade (Class 1 only) and deposit type.</p>
+<p class="note">Example callout: <code>Nickel plate per AMS-QQ-N-290, Class 1, Grade D</code></p>
+<div class="tscroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<tr><th>Class</th><th>Use</th><th>Thickness</th></tr>
+<tr><td>Class 1</td><td>Corrosion protective (often over a copper undercoat)</td><td>By Grade, below</td></tr>
+<tr><td>Class 2</td><td>Engineering — wear, build-up, dimensional restoration</td><td>As stated on the drawing (normally heavier than 0.002 in)</td></tr>
+</table></div>
+<div class="tscroll" tabindex="0" role="region" aria-label="Table, scrolls sideways"><table>
+<tr><th>Class 1 Grade</th><th>Min thickness</th></tr>
+<tr><td>A</td><td>0.0016 in (≈41 µm)</td></tr>
+<tr><td>B</td><td>0.0012 in (≈30 µm)</td></tr>
+<tr><td>C</td><td>0.0010 in (≈25 µm)</td></tr>
+<tr><td>D</td><td>0.0008 in (≈20 µm)</td></tr>
+<tr><td>E</td><td>0.0006 in (≈15 µm)</td></tr>
+<tr><td>F</td><td>0.0004 in (≈10 µm)</td></tr>
+<tr><td>G</td><td>0.0002 in (≈5 µm)</td></tr>
+</table></div>
+<p class="note">Class 1 minimums apply on significant surfaces (the spec uses surfaces a 0.75 in ball can touch). Some supplier web pages relabel the thickness steps as numbered “Classes 1–8”; in the spec, Class 1 / Class 2 are use classes and A–G are the Class 1 thickness grades. Measure nickel on steel with a B530 gauge, not B499 (nickel is magnetic).</p>
+<p class="src">Basis: NASA JSC PRC-5004 Rev E (2026) — Class 1/Class 2 definitions and the Grade A–G thickness table; GlobalSpec record of AMS-QQ-N-290D (Oct 2021, Grade G 0.0002 in); Engineers Edge and Advanced Plating Technologies QQ-N-290 tables (same seven values, §3.3.1.1 significant-surface rule). Verified 2026-12-12. Class 2 thickness is not set by the spec; the "over 0.002 in" wording is NASA's description, not a limit.</p>
 </div></details>
 
 <details class="card lt" id="ct-cr"><summary><span class="lnum">6</span><span class="ltitle">Hard chrome (cylinder rods)</span><span class="lkey">SAE AMS 2460 · replaces QQ-C-320</span></summary><div class="ldetail">
@@ -1528,7 +1548,7 @@ html.safe #results > details.card{content-visibility:visible}
 <footer>
   <p>Materials Atlas — 389 grade-condition rows, two-source verified or flagged. Data status key: <strong>SPEC MIN</strong> = guaranteed minimum (or specified range) from the governing standard's published table · <strong>TYPICAL</strong> = published average, not a guarantee, never for acceptance · <strong>MANUFACTURER</strong> = the maker's own published data. Bar-steel typicals carry their publisher's own warning: mill-lab averages on 1-in bars, a guide only — not a basis for acceptance or rejection. Section size matters throughout: GB/T 3077 minimums are 25 mm reference-bar values (15 mm for 20Mn2); Q&amp;T properties fall off in heavy sections.</p>
   <p class="tuesday">Below a spec minimum is a rejection. Below a typical is just a Tuesday.</p>
-  <p class="datarev">DATA REV 2026-11-22 R15 · 404 GRADE-CONDITION ROWS · 1301 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5</p>
+  <p class="datarev">DATA REV 2026-12-12 R16 · 404 GRADE-CONDITION ROWS · 1304 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5</p>
   <p class="sister">Need SPC, Gage R&amp;R, AQL, thread limits or unit and hardness converters? <a href="https://harsh3261.github.io/spc-tools/">Open SPC Tools →</a></p>
   <p class="stamp">BUILT BY HARSH PATEL</p>
   <p class="stamp">© 2026 Harsh Patel · All rights reserved</p>
@@ -1633,8 +1653,8 @@ html.safe #results > details.card{content-visibility:visible}
 const DATA=[
 {f:"Carbon steel bar",g:"1018",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10180 · EN C15E approx",form:"Bar / rod",c:"Hot rolled",chem:"C 0.15–0.20; Mn 0.60–0.90; P ≤0.040; S ≤0.050",ym:221,yk:32,yb:"typical",tm:400,tk:58,el:"25%",hd:"HB 116",n:"Chemistry-only grade: no spec yield exists. Weldable; low hardenability; machinability ≈70%.",src:"Alro Metals Guide — Average Mechanical Properties (mill-lab averages, 1-in bar; publisher: guide only, not for acceptance)",st:"TYP"},
 {f:"Carbon steel bar",g:"1018",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10180 · EN C15E approx",form:"Bar / rod",c:"Cold drawn",chem:"C 0.15–0.20; Mn 0.60–0.90; P ≤0.040; S ≤0.050",ym:372,yk:54,yb:"typical",tm:441,tk:64,el:"15%",hd:"HB 126",n:"Cold work raises yield ≈70% vs hot rolled — same chemistry. A bare “1018 yield 370 MPa” figure is this row with its condition stripped.",src:"Alro Metals Guide — Average Mechanical Properties",st:"TYP"},
-{f:"Carbon steel bar",g:"1020",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10200 · EN C22 approx",form:"Bar / rod",c:"Hot rolled",chem:"C 0.18–0.23; Mn 0.30–0.60; P ≤0.040; S ≤0.050",ym:207,yk:30,yb:"typical",tm:379,tk:55,el:"25%",hd:"HB 137",n:"Chemistry-only grade. Common carburizing / weldment steel.",src:"Alro Metals Guide — Average Mechanical Properties",st:"TYP"},
-{f:"Carbon steel bar",g:"1020",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10200 · EN C22 approx",form:"Bar / rod",c:"Cold drawn",chem:"C 0.18–0.23; Mn 0.30–0.60; P ≤0.040; S ≤0.050",ym:372,yk:54,yb:"typical",tm:441,tk:64,el:"24%",hd:"HB 126",n:"Typical values on a 1-in bar basis.",src:"Alro Metals Guide — Average Mechanical Properties",st:"TYP"},
+{f:"Carbon steel bar",g:"1020",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10200 · EN C22 approx",form:"Bar / rod",c:"Hot rolled",chem:"C 0.18–0.23; Mn 0.30–0.60; P ≤0.040; S ≤0.050",ym:207,yk:30,yb:"typical",tm:379,tk:55,el:"25%",hd:"HB 111",n:"Chemistry-only grade. Common carburizing / weldment steel. Values are the SAE J1397 estimated-property figures for ¾–1¼ in bar (orientation only). Corrected 2026-12-12: hardness was HB 137 (the 1022 figure); J1397 gives HB 111.",src:"SAE J1397 estimated mechanical properties as reproduced by Summit Steel (\u201cEstimated Minimum Values\u201d) and Pivot Pins (cites SAE J1397) — agree; Alro guide carries the same table",st:"TYP"},
+{f:"Carbon steel bar",g:"1020",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10200 · EN C22 approx",form:"Bar / rod",c:"Cold drawn",chem:"C 0.18–0.23; Mn 0.30–0.60; P ≤0.040; S ≤0.050",ym:352,yk:51,yb:"typical",tm:421,tk:61,el:"15%",hd:"HB 121",n:"SAE J1397 estimated-property figures for ¾–1¼ in bar (orientation only — not acceptance limits). Corrected 2026-12-12: the row had carried the 1018 cold-drawn values (64/54 ksi, HB 126) with 24% elongation; J1397 gives 1020 CD 61/51 ksi, 15%, HB 121.",src:"SAE J1397 estimated mechanical properties as reproduced by Summit Steel and Smiths Metal Centres 1020 sheet (420 MPa / 350 MPa / 15% / HB 121) — agree",st:"TYP"},
 {f:"Carbon steel bar",g:"1045",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10450 · EN C45 approx",form:"Bar / rod / shafting",c:"Hot rolled",chem:"C 0.43–0.50; Mn 0.60–0.90; P ≤0.040; S ≤0.050",ym:310,yk:45,yb:"typical",tm:565,tk:82,el:"16%",hd:"HB 163",n:"Medium-carbon; flame/induction hardenable; weldability limited — check CE and preheat. (One reproduced SAE list prints C 0.42–0.50; J403's 0.43–0.50 governs.)",src:"Alro Metals Guide — Average Mechanical Properties + SAE J403 FEB2024",st:"TYP"},
 {f:"Carbon steel bar",g:"1045",s:"SAE J403 chemistry — no mechanical spec for bar",eq:"UNS G10450 · EN C45 approx",form:"Bar / rod / shafting",c:"Cold drawn",chem:"C 0.43–0.50; Mn 0.60–0.90; P ≤0.040; S ≤0.050",ym:531,yk:77,yb:"typical",tm:628,tk:91,el:"12%",hd:"HB 179",n:"Typical values on a 1-in bar basis.",src:"Alro Metals Guide — Average Mechanical Properties",st:"TYP"},
 {f:"Carbon steel bar",g:"1018 — Class A",s:"ASTM A311/A311M-04 (2020)",eq:"UNS G10180",form:"Bar — cold-drawn, stress relieved (rounds / squares / hexagons / flats)",c:"Normal draft, stress relieved — diameter up to 7/8 in [20 mm]",chem:"C 0.15–0.20; Mn 0.60–0.90; P ≤0.040; S ≤0.050",ym:415,yk:60,yb:"min-spec (0.2% offset)",tm:485,tk:70,el:"18%",hd:"—",n:"Reduction of area ≥ 40%. SPEC MINIMUMS from A311 Table 2 — a cold-finished bar bought to A311 has a guaranteed floor, unlike the J403 chemistry-only rows. A311 Table 2 sets no hardness requirement.",src:"ASTM A311/A311M-04(2015) Table 2, published text (iTeh reproduction) — single reachable reproduction, flagged; chemistry Table 1 two-host verified",st:"SPEC"},
@@ -1913,8 +1933,8 @@ const DATA=[
 {f:"Plate",g:"A572 Grade 42",s:"ASTM A572",eq:"EN S275 approx · GB Q295 approx · CSA 300W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.21; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:290,yk:42,yb:"min-spec",tm:415,tk:60,el:"24% (2-in; 20% in 8-in)",hd:"—",n:"The entry HSLA grade — the first step above A36, at 42 ksi yield. Plates and bars to 6 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
 {f:"Plate",g:"A572 Grade 55",s:"ASTM A572",eq:"Between EN S355 and S420 · no exact twin",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.25; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:380,yk:55,yb:"min-spec",tm:485,tk:70,el:"20% (2-in; 17% in 8-in)",hd:"—",n:"Plates and bars to 2 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
 {f:"Plate",g:"A572 Grade 60",s:"ASTM A572",eq:"EN S420 approx · CSA 400W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:415,yk:60,yb:"min-spec",tm:520,tk:75,el:"18% (2-in; 16% in 8-in)",hd:"—",n:"Plates and bars to 1¼ in, shape flanges to 2 in. The spec aims Grades 60/65 at riveted or bolted bridge construction; welded use is for other applications. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 65",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars ≤1/2 in, shape flanges ≤1 in",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (alt: C ≤0.21 with Mn ≤1.65; type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thin band. Table 2 splits Grade 65 chemistry by thickness — this row is the ≤½-in band; the standard also permits an alternative C ≤0.21 / Mn ≤1.65 chemistry here. Sheet piling is not available in Grade 65. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 65",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars >1/2–1¼ in, shape flanges >1–2 in",chem:"C ≤0.23; Mn ≤1.65; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thick band: the carbon cap tightens to 0.23 and manganese rises to 1.65 max. The checker scores Grade 65 chemistry at the union caps (C ≤0.26, Mn ≤1.65) so a compliant heat of either band passes — judge band-specific caps from this row's chemistry line. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 65 (≤½ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars ≤1/2 in, shape flanges ≤1 in",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (alt: C ≤0.21 with Mn ≤1.65; type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thin band. Table 2 splits Grade 65 chemistry by thickness — this row is the ≤½-in band; the standard also permits an alternative C ≤0.21 / Mn ≤1.65 chemistry here. Sheet piling is not available in Grade 65. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 65 (>½–1¼ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars >1/2–1¼ in, shape flanges >1–2 in",chem:"C ≤0.23; Mn ≤1.65; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thick band: the carbon cap tightens to 0.23 and manganese rises to 1.65 max. The checker scores Grade 65 chemistry at the union caps (C ≤0.26, Mn ≤1.65) so a compliant heat of either band passes — judge band-specific caps from this row's chemistry line. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
 {f:"Plate",g:"A514 (Grade B basis)",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered",chem:"C 0.12–0.21; Mn 0.70–1.00; P ≤0.030; S ≤0.030; Si 0.20–0.35; Cr 0.40–0.65; Mo 0.15–0.25; V 0.03–0.08; B 0.0005–0.005",ym:690,yk:100,yb:"min-spec (to 2.5 in)",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"Yield drops to 90 ksi for >2.5–6 in. Flame-cut edge warning: cut heat over-tempers the edge — the HAZ is no longer 100-ksi material.",src:"ASTM A514 minimums via multiple agreeing structural-steel references",st:"SPEC"},
 {f:"Plate",g:"A514 Grade A",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered",chem:"C 0.15–0.21; Mn 0.80–1.10; Si 0.40–0.80; Cr 0.50–0.80; Mo 0.18–0.28; Zr 0.05–0.15; B ≤0.0025; P ≤0.030; S ≤0.030",ym:690,yk:100,yb:"min-spec (to 2.5 in)",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"The zirconium-bearing grade (Zr may be replaced by cerium) — and, like Grade B, capped at 1¼ in thick; the family's thick-plate grades are E, P and Q. Reduction of area ≥40% (flat specimen) / 50% (round). Table 2 prints HBW 235–293 for the ≤3/4-in band — the hardness-acceptance route for plates ≤3/8 in (§7.2).",src:"ASTM A514/A514M-22 Tables 1–2 (standard text; -05 text agreeing)",st:"SPEC"},
 {f:"Plate",g:"A514 Grade E",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered — t ≤2½ in [65 mm]",chem:"C 0.12–0.20; Mn 0.40–0.70; Si 0.20–0.40; Cr 1.40–2.00; Mo 0.40–0.60; Ti 0.01–0.10; B 0.001–0.005; P ≤0.030; S ≤0.030",ym:690,yk:100,yb:"min-spec (to 2.5 in)",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"The high-chromium grade (1.40–2.00% Cr) and one of only three grades rated to 6 in thick. Vanadium may substitute for part or all of the titanium, 1:1. Reduction of area ≥40% (flat specimen) / 50% (round). Table 2 prints HBW 235–293 for the ≤3/4-in band (§7.2 hardness route, plates ≤3/8 in).",src:"ASTM A514/A514M-22 Tables 1–2 (standard text; -05 text agreeing)",st:"SPEC"},
@@ -2201,7 +2221,8 @@ const EDITIONS={
 "A572 Grade 42|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
 "A572 Grade 55|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
 "A572 Grade 60|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
-"A572 Grade 65|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
+"A572 Grade 65 (≤½ in)|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
+"A572 Grade 65 (>½–1¼ in)|ASTM A572":"ASTM A572/A572M-25 (verified vs -07/-12 texts; P/S tightened in -18)",
 "A514 (Grade B basis)|ASTM A514/A514M-22":"ASTM A514/A514M-22",
 "A514 Grade A|ASTM A514/A514M-22":"ASTM A514/A514M-22",
 "A514 Grade E|ASTM A514/A514M-22":"ASTM A514/A514M-22",
@@ -2328,7 +2349,7 @@ function edWatchOf(r){const k=(r.s||"")+" | "+editionOf(r);for(const e of EDWATC
    Provenance: verified against published standards (two-source verified or flagged; decision log D1–D63) — DATA REV 2026-11-14 R6.
    Edit data only via a verified data change — never by hand-tuning numbers.
    Integrity: the sha256 of this literal is pinned in selftest/golden.json (run selftest/run.js). */
-const DATAREV="DATA REV 2026-11-22 R15 · 404 GRADE-CONDITION ROWS · 1301 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5";
+const DATAREV="DATA REV 2026-12-12 R16 · 404 GRADE-CONDITION ROWS · 1304 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5";
 /* ==== END DATA: DATAREV ===================================================== */
 /* Intent: parseChem turns DATA's DISPLAY chemistry string into r.chemMap, which
    feeds the Browse chemistry table, the element filter and Compare only. The
@@ -2611,7 +2632,9 @@ const CHEMROWS={
 "A572 Grade 42|ASTM A572":[["C",null,0.21],["Mn",null,1.35],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
 "A572 Grade 55|ASTM A572":[["C",null,0.25],["Mn",null,1.35],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
 "A572 Grade 60|ASTM A572":[["C",null,0.26],["Mn",null,1.35],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
-"A572 Grade 65|ASTM A572":[["C",null,0.26],["Mn",null,1.65],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
+/* 2026-12-12: Grade 65 split by thickness band so each band is checked against its own Table 2 line (the shared key had scored C ≤0.26 with Mn ≤1.65, looser than either band). Sources: ASTM A572-12a Table 2 (store.astm.org preview: ≤½ in C 0.26 / Mn 1.35, footnote H; >½–1¼ in C 0.23 / Mn 1.65) + A572-12 footnote H text (ANSI preview: alternative C ≤0.21 with Mn ≤1.65) + Baco Enterprises and Wikipedia A572 tables (same band values). */
+"A572 Grade 65 (≤½ in)|ASTM A572":[["C",null,0.26],["Mn",null,1.65],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
+"A572 Grade 65 (>½–1¼ in)|ASTM A572":[["C",null,0.23],["Mn",null,1.65],["P",null,0.03],["S",null,0.03],["Si",null,0.4],["Nb",null,0.05],["V",null,0.15]],
 "A514 (Grade B basis)|ASTM A514/A514M-22":[["C",0.12,0.21],["Mn",0.7,1],["P",null,0.03],["S",null,0.03],["Si",0.2,0.35],["Cr",0.4,0.65],["Mo",0.15,0.25],["V",0.03,0.08],["B",0.0005,0.005]],
 "A514 Grade A|ASTM A514/A514M-22":[["C",0.15,0.21],["Mn",0.8,1.1],["P",null,0.03],["S",null,0.03],["Si",0.4,0.8],["Cr",0.5,0.8],["Mo",0.18,0.28],["Zr",0.05,0.15],["B",null,0.0025]],
 "A514 Grade E|ASTM A514/A514M-22":[["C",0.12,0.2],["Mn",0.4,0.7],["P",null,0.03],["S",null,0.03],["Si",0.2,0.4],["Cr",1.4,2],["Mo",0.4,0.6],["Ti",0.01,0.1],["B",0.001,0.005]],
@@ -2624,7 +2647,7 @@ const CHEMROWS={
 "A513 DOM 1026|ASTM A513 Type 5 (DOM)":[["C",0.22,0.28],["Mn",0.6,0.9],["P",null,0.035],["S",null,0.035]],
 "A519 1020|ASTM A519 — table headed TYPICAL":[["C",0.18,0.23],["Mn",0.3,0.6],["P",null,0.04],["S",null,0.05]],
 "A519 1026|ASTM A519 — table headed TYPICAL":[["C",0.22,0.28],["Mn",0.6,0.9],["P",null,0.04],["S",null,0.05]],
-"A519 4140|ASTM A519 — table headed TYPICAL":[["C",0.38,0.43],["Mn",0.75,1.0],["Cr",0.8,1.1],["Mo",0.15,0.25],["C",0.38,0.43],["Mn",0.75,1.0],["P",null,0.04],["S",null,0.04],["Si",0.15,0.35],["Cr",0.8,1.1],["Mo",0.15,0.25]],
+"A519 4140|ASTM A519 — table headed TYPICAL":[["C",0.38,0.43],["Mn",0.75,1.0],["P",null,0.04],["S",null,0.04],["Si",0.15,0.35],["Cr",0.8,1.1],["Mo",0.15,0.25]],
 "E355|EN 10305-1":[["C",null,0.22],["Si",null,0.55],["Mn",null,1.6],["P",null,0.025],["S",null,0.025]],
 "4.6|ISO 898-1:2013":[["C",null,0.55],["P",null,0.05],["S",null,0.06]],
 "5.8|ISO 898-1:2013":[["C",null,0.55],["P",null,0.05],["S",null,0.06]],
@@ -2881,7 +2904,8 @@ const CHEMSTD={
 "A572 Grade 42|ASTM A572":"ASTM A572",
 "A572 Grade 55|ASTM A572":"ASTM A572",
 "A572 Grade 60|ASTM A572":"ASTM A572",
-"A572 Grade 65|ASTM A572":"ASTM A572",
+"A572 Grade 65 (≤½ in)|ASTM A572":"ASTM A572",
+"A572 Grade 65 (>½–1¼ in)|ASTM A572":"ASTM A572",
 "A514 (Grade B basis)|ASTM A514/A514M-22":"ASTM A514",
 "A514 Grade A|ASTM A514/A514M-22":"ASTM A514",
 "A514 Grade E|ASTM A514/A514M-22":"ASTM A514",
@@ -3117,7 +3141,7 @@ const SUMMIN={
    (bounds are inclusive everywhere in the checker). */
 const r6=x=>Math.round(x*1e6)/1e6;
 const CHKRULES={
-"A572 Grade 65|ASTM A572":[{el:"C/Mn combination",label:"C ≤0.26 with Mn ≤1.35, or C ≤0.23 with Mn ≤1.65",need:["C","Mn"],calc:v=>{const ok=(v.C<=0.26&&v.Mn<=1.35)||(v.C<=0.23&&v.Mn<=1.65);return{ok,val:"C "+v.C+" / Mn "+v.Mn,spec:"(C ≤0.26 & Mn ≤1.35) or (C ≤0.23 & Mn ≤1.65) · A572 Gr 65 · plate ≤½ in with Mn >1.35 needs C ≤0.21 — hand check",how:ok?"combination allowed":"no allowed C/Mn pairing"};}}],
+"A572 Grade 65 (≤½ in)|ASTM A572":[{el:"C/Mn combination",label:"C ≤0.26 with Mn ≤1.35, or (footnote H) C ≤0.21 with Mn ≤1.65",need:["C","Mn"],calc:v=>{const ok=(v.C<=0.26&&v.Mn<=1.35)||(v.C<=0.21&&v.Mn<=1.65);return{ok,val:"C "+v.C+" / Mn "+v.Mn,spec:"(C ≤0.26 & Mn ≤1.35) or (C ≤0.21 & Mn ≤1.65) · A572 Gr 65 · t ≤½ in · Table 2 + footnote H",how:ok?"combination allowed":"no allowed C/Mn pairing for this band"};}}],
 "A105|ASTM A105/A105M (forgings for piping)":[{el:"Mn (C-dependent max)",label:"Mn ≤1.05 (+0.06 per 0.01 C below 0.35, ≤1.35)",need:["C","Mn"],calc:v=>{const m=r6(Math.min(1.35,1.05+Math.max(0,Math.round((0.35-v.C)*100))*0.06));return{ok:v.Mn<=m,val:v.Mn+"%",spec:"≤ "+m+" % · A105 Mn/C rule",how:"C "+v.C+" → Mn max "+m};}},{el:"Cu+Ni+Cr+Mo+V (sum)",label:"Cu+Ni+Cr+Mo+V ≤1.00",need:["Cu","Ni","Cr","Mo","V"],calc:v=>{const t=r6(v.Cu+v.Ni+v.Cr+v.Mo+v.V);return{ok:t<=1.0,val:t+"%",spec:"≤ 1.00 % · A105 residual sum",how:"Cu "+v.Cu+" + Ni "+v.Ni+" + Cr "+v.Cr+" + Mo "+v.Mo+" + V "+v.V+" = "+t};}},{el:"Cr+Mo (sum)",label:"Cr+Mo ≤0.32",need:["Cr","Mo"],calc:v=>{const t=r6(v.Cr+v.Mo);return{ok:t<=0.32,val:t+"%",spec:"≤ 0.32 % · A105 Cr+Mo rule",how:"Cr "+v.Cr+" + Mo "+v.Mo+" = "+t};}}],
 "6005A|EN 755-2 (extrusions)":[{el:"Mn+Cr (sum)",label:"Mn+Cr (sum) 0.12–0.50",need:["Mn","Cr"],calc:v=>{const s=r6(v.Mn+v.Cr);return{ok:s>=0.12&&s<=0.5,val:s+"%",spec:"0.12 – 0.50 % · EN 573-3 Mn+Cr rule",how:"Mn "+v.Mn+" + Cr "+v.Cr+" = "+s};}}],
 "321|ASTM A240 (plate/sheet/strip)":[{el:"Ti ≥ 5×(C+N)",label:"Ti ≥ 5×(C+N)",need:["C","N","Ti"],calc:v=>{const m=r6(5*(v.C+v.N));return{ok:v.Ti>=m,val:v.Ti+"%",spec:"≥ "+m+" % = 5×(C+N) · A240 formula rule",how:"required Ti ≥ 5×("+v.C+" + "+v.N+") = "+m};}}],
@@ -3152,6 +3176,60 @@ const STD_LABEL_BY_S={"SAE J403 chemistry — no mechanical spec for bar":"SAE J
 function stdNoteFor(r){const l=r?STD_LABEL_BY_S[r.s]:null;return l?(STDNOTES[l]||""):"";}
 /* The dataset key a Browse row resolves to (CHEMALIAS-aware). */
 function chkKeyOf(r){if(!r)return"";const k=r.g+"|"+r.s;return CHEMALIAS[k]||k;}
+/* ==== BEGIN DATA: PATOL (added 2026-12-12) ==================================
+   What: permissible variations for PRODUCT (check) analysis of steel bars, applied by the
+   checker only when "Product (check) analysis" is selected and the grade is a bar grade
+   ordered under ASTM A29 (directly or through A108 / A311 / A434 / A576 / A322).
+   Each row: [element, upper bound of "limit, or maximum of specified range" (inclusive), tolerance %, side]
+   side: "b" = over max or under min · "o" = over max only · "u" = under min only.
+   Sources (paired value by value, 2026-12-12):
+     ASTM A29/A29M-05 Tables 5 and 6 (published text, womicsteel.com copy) — every row;
+     Charter Steel Technical Reference Guide (current digital edition) — every carbon-table row, and every
+     alloy-table value and range count (Ni ×4 to 10.00, Cr ×3 to 3.99, Mo ×3 to 1.15, V ×3 to 0.50, W, Al ×5, Cu);
+     ASME SA-29 (2001/2007) and A29-11 / A29-12e1 reproductions agree on the C and Mn rows.
+   Edition: values read from A29-05/-11/-12e1; A29/A29M-26 is current (Oct 2026) and was not readable — no
+   change to Tables 5–6 was found in the editions seen. SAE J409 (the SAE equivalent) was NOT verified.
+   Footnotes carried: resulfurized / rephosphorized steels are not rejected on product analysis for S / P;
+   lead tolerance applies both ways to a 0.15–0.35 range; rimmed / capped and merchant-quality steels are
+   not subject to rejection on product analysis unless misapplication is clearly indicated. */
+const PATOL={
+carbon:{std:"ASTM A29 Table 5 (carbon steel bars)",rows:{
+ C:[[0.25,0.02,"b"],[0.55,0.03,"b"],[9,0.04,"b"]],
+ Mn:[[0.90,0.03,"b"],[1.65,0.06,"b"]],
+ P:[[9,0.008,"o"]], S:[[9,0.008,"o"]],
+ Si:[[0.35,0.02,"b"],[0.60,0.05,"b"]],
+ Cu:[[9,0.02,"u"]], Pb:[[0.35,0.03,"b"]]}},
+alloy:{std:"ASTM A29 Table 6 (alloy steel bars)",rows:{
+ C:[[0.30,0.01,"b"],[0.75,0.02,"b"],[9,0.03,"b"]],
+ Mn:[[0.90,0.03,"b"],[2.10,0.04,"b"]],
+ P:[[9,0.005,"o"]], S:[[0.060,0.005,"o"]],
+ Si:[[0.40,0.02,"b"],[2.20,0.05,"b"]],
+ Ni:[[1.00,0.03,"b"],[2.00,0.05,"b"],[5.30,0.07,"b"],[10.00,0.10,"b"]],
+ Cr:[[0.90,0.03,"b"],[2.10,0.05,"b"],[3.99,0.10,"b"]],
+ Mo:[[0.20,0.01,"b"],[0.40,0.02,"b"],[1.15,0.03,"b"]],
+ V:[[0.10,0.01,"b"],[0.25,0.02,"b"],[0.50,0.03,"b"]],
+ W:[[1.00,0.04,"b"],[4.00,0.08,"b"]],
+ Al:[[0.10,0.03,"b"],[0.20,0.04,"b"],[0.30,0.05,"b"],[0.80,0.07,"b"],[1.80,0.10,"b"]],
+ Cu:[[1.00,0.03,"b"],[2.00,0.05,"b"]], Pb:[[0.35,0.03,"b"]]}}
+};
+/* ==== END DATA: PATOL ======================================================= */
+function paTableFor(r){
+  if(!r||r.f==="Case-hardening steel bar")return null;
+  if(/SAE J403|ASTM A311/.test(r.s))return "carbon";
+  if(/SAE J404|ASTM A434/.test(r.s))return "alloy";
+  return null;
+}
+/* Tolerance for one element: keyed on the limit or the maximum of the specified range. Returns
+   {tol, side} or null (element not in the table, or the limit is beyond the table). */
+function paTol(table,el,min,max){
+  const T=PATOL[table];if(!T)return null;const rows=T.rows[el];if(!rows)return null;
+  const key=max!=null?max:min;if(key==null)return null;
+  const hit=rows.find(x=>key<=x[0]+1e-9);return hit?{tol:hit[1],side:hit[2]}:null;
+}
+/* Free-cutting grades: S (11xx, 12xx, 12Lxx) and P (12xx, 12Lxx) are not rejectable on product analysis. */
+function paExempt(r,el){const g=String(r.g).replace(/\s.*$/,"");
+  if(el==="S"&&/^(11\d\d|12L?\d\d)$/.test(g))return true;
+  if(el==="P"&&/^12L?\d\d$/.test(g))return true;return false;}
 /* Verify-mode field list: the grade's own limits PLUS its scored standard-
    wide caps (caps never duplicate a grade-specified element). */
 function chkFields(){
@@ -4418,6 +4496,16 @@ $("chkRun").addEventListener("click",()=>{
     /* Ranged limit: either side may be null (= no limit on that side). */
     if(v.min!=null&&val<v.min){ok=false;why="BELOW minimum "+v.min;}
     if(v.max!=null&&val>v.max){ok=false;why="ABOVE maximum "+v.max;}
+    /* 2026-12-12 · product analysis: apply the ASTM A29 Table 5/6 permitted variation (PATOL). */
+    if(!ok&&$("chkBasis").value==="product"){
+      const pt=paTableFor(chkRow), below=v.min!=null&&val<v.min;
+      if(pt&&paExempt(chkRow,e)){ok=true;why=(below?"below ":"above ")+"heat range, but "+e+" in a free-cutting grade is not subject to rejection on product analysis ("+PATOL[pt].std+", footnote)";}
+      else if(pt){const t=paTol(pt,e,v.min,v.max);
+        if(t){const sideOk=below?(t.side!=="o"):(t.side!=="u");const lim=below?r6(v.min-t.tol):r6(v.max+t.tol);
+          if(sideOk&&(below?val>=lim-1e-9:val<=lim+1e-9)){ok=true;why=(below?"below heat min "+v.min:"above heat max "+v.max)+" but within the product-analysis variation "+(below?"−":"+")+t.tol+" (limit "+lim+") · "+PATOL[pt].std;}
+          else why+=" — also outside the product-analysis variation"+(sideOk?" ("+(below?"−":"+")+t.tol+", limit "+lim+")":" (this side has no product tolerance)")+" · "+PATOL[pt].std;}
+        else why+=" — no product-analysis variation listed for this element/limit in "+PATOL[pt].std;}
+    }
     if(!ok)fails++;
     repLines.push({el:e,val:val+"%",spec:fmtRange(v)+(fd.cap?" · "+fd.cap:""),res:(ok?"PASS":"FAIL")});
     rows.push("<tr><td><strong>"+e+"</strong></td><td class='num'>"+fmtRange(v)+"</td><td class='num'>"+val+"</td><td class='"+(ok?"pass":"fail")+"'>"+vSym(ok?"pass":"fail")+(ok?"PASS":"FAIL")+" — "+why+(fd.cap?" · "+fd.cap:"")+gaugeHTML(v,val,ok)+"</td></tr>");
@@ -4454,7 +4542,7 @@ $("chkRun").addEventListener("click",()=>{
     :fails===0?'<div class="verdict v-pass">'+(missing.length?"▲":"✓")+' '+(checked>0?'ALL '+checked+' CHECKED ELEMENTS':'SUM RULE')+' WITHIN RANGE — '+esc(chkRow.g)+" ("+esc(chkRow.s)+")</div>"
     :'<div class="verdict v-fail">✕ '+fails+" CHECK"+(fails>1?"S":"")+" OUT OF RANGE — "+esc(chkRow.g)+" ("+esc(chkRow.s)+")</div>";
   $("chkOut").innerHTML=verdict+"<table><tr><th>Element</th><th class='num'>Spec</th><th class='num'>Cert value %</th><th>Result</th></tr>"+rows.join("")+"</table>"+
-    ($("chkBasis").value==="product"?'<p class="note">Checked against heat-analysis ranges. For product analysis, confirm the general-requirements standard\'s permitted variations before rejecting on a marginal miss.</p>':"")+
+    ($("chkBasis").value==="product"?(paTableFor(chkRow)?'<p class="note">Product analysis: values outside the heat range were re-judged against '+PATOL[paTableFor(chkRow)].std+' (ASTM A29-05/-12 text; A29-26 current). Product tolerances are not used to judge the heat analysis itself.</p>':'<p class="note">Checked against heat-analysis ranges. No product-analysis variation table is held for this standard — confirm the governing standard\'s permitted variations before rejecting on a marginal miss.</p>'):"")+
     '<button class="copybtn" id="chkCopy">Copy check result</button> <button class="copybtn" id="chkReport">Copy check summary</button>'+
     ' <button class="copybtn" id="chkMatchAll">Find grades matching these values →</button>'+certMechHTML($("chkPaste").value,chkRow);
   /* 2026-11-15 · from a Verify result straight to Identify: the values just
@@ -5005,7 +5093,7 @@ function printCheck(r){
     '<tr><th>Supplier / mill</th><td>'+H(r.sup||"—")+'</td><th>Analysis</th><td>'+(r.basis==="product"?"Product (check)":"Heat (ladle / cast)")+'</td></tr></table>'+
     '<table class="pr-res"><tr><th>Element / rule</th><th>Cert value</th><th>Allowed</th><th>Result</th></tr>'+rows+'</table>'+
     (r.missing&&r.missing.length?'<p>Not entered, so not checked: '+H(r.missing.join(", "))+'.</p>':'')+
-    (r.basis==="product"?'<p>Checked against heat-analysis ranges; product-analysis permitted variations were not applied.</p>':'')+
+    (r.basis==="product"?((/SAE J40[34]|ASTM A311|ASTM A434/.test(r.s||"")&&!/Case-hardening/.test(r.f||""))?'<p>Product analysis: values outside the heat range were judged against the ASTM A29 Table 5/6 permitted variations (see each row; checks saved before 2026-12-12 did not apply them).</p>':'<p>Checked against heat-analysis ranges; product-analysis permitted variations were not applied.</p>'):'')+
     '<p class="pr-disp">Disposition: <b>'+H(r.disp||"—")+'</b></p>'+
     '<p class="pr-small">Chemistry only. Reference aid: acceptance is against the current licensed standard and the purchase order. Mechanical properties, heat treatment and marking are verified separately (Step 3 checklist).</p>'+
     '<table class="pr-sign"><tr><td>Checked by: '+H(r.by||"")+'</td><td>Signature: ____________________</td><td>Date: ____________</td></tr></table></div>';

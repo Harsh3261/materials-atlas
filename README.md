@@ -18,10 +18,12 @@ Live: https://harsh3261.github.io/materials-atlas/
   "equivalent".
 - **Chemistry Checker** — type or paste a mill-cert chemistry (or load a
   .txt/.csv) and get an element-by-element PASS/FAIL against the grade's
-  standard range. Results are scored against heat-analysis ranges; when a
-  product analysis is entered the app warns that the governing standard's
-  permissible variations (e.g. SAE J409 / ASTM A6) must be applied before
-  rejecting a marginal result — those variations are not computed in-app. Materials whose standards set
+  standard range. Results are scored against heat-analysis ranges. When
+  "Product (check) analysis" is selected for a carbon or alloy bar grade
+  (SAE J403/J404 chemistries, ASTM A311, A434), the permitted variations of
+  ASTM A29 Table 5 (carbon) or Table 6 (alloy) are applied and named on each
+  row (added 2026-12-12). For other standards the app still only warns that
+  the governing standard's product-analysis variations must be checked. Materials whose standards set
   no chemistry limits (e.g. Dura-Bar cast irons, ASTM A536/A48) correctly
   return "not specified by standard" instead of a fake verdict.
 - **CE calculator** — IIW carbon equivalent for weldability.
@@ -60,7 +62,7 @@ Data lives in two verified research files (kept outside this repo, in the
 owner's Muse workspace: `research_notes/materials-app/`):
 
 - The original build started from 66 grade-condition rows and 193 element
-  ranges; the app now carries **389 grade-condition rows**, each with its
+  ranges; the app now carries **404 grade-condition rows** (DATA REV R16, 2026-12-12), each with its
   standard, condition, trust badge and named source. Single-source values are
   flagged in their source text; anything not verifiable is withheld.
 - Audit history (corrections, open items, test results) is logged round by
@@ -87,7 +89,7 @@ sourced from an older edition, the row says so.
 
 - `index.html` — the whole app (single file, data embedded in readable tables).
 - `manifest.json`, `sw.js`, `icon.svg` — PWA install/offline support.
-  Service-worker cache name is versioned (currently `materials-atlas-v89-history`);
+  Service-worker cache name is versioned (see `CACHE` in `sw.js`);
   bump it on every published change.
 
 ## Look

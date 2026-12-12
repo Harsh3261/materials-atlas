@@ -12,8 +12,7 @@
 | 11 | A572 Grade 65 second band upper limit (1¼ in vs 2 in in newer editions) | A572-21 sample shows a Gr 65 plate line to 2 in (C 0.23, Mn 1.65, Si 0.15–0.40) + SSAB lists 2.00 in; single readable copy; -25 not readable; WK94811 open | A572-25 Table 1/2 or a mill sheet citing -25 |
 | 12 | SAE J409 product-analysis variations | Not freely readable; J409_202107 abstract says tables were aligned with ASTM; checker applies ASTM A29 and says so | J409 copy or a reproduction + second source |
 
-| 14 | SAE J404 alloy typical rows (4130/4140/4340/8620, Alro guide) | Single source; other typicals differ (Chicago Tube 4140 CF annealed 105/85 ksi) | An independent copy of the same table, or replace with SAE J1397 alloy values if found |
 
-Closed 2026-12-13: #3 (C95820 Sn ≤0.20), #5 (6061 B209 Fe/Mn/Ti), #9 (ISO 683-3:2022 Si ≤0.40), #13 (B650 classes).
+Closed 2026-12-13: #14 (alloy typicals re-sourced to handbook + paired supplier data; unpaired rows removed), #3 (C95820 Sn ≤0.20), #5 (6061 B209 Fe/Mn/Ti), #9 (ISO 683-3:2022 Si ≤0.40), #13 (B650 classes).
 Closed 2026-12-12: EN 10305-1 edition (#8 part: 2016 text read, values match); #6 (C86300 already in the atlas, two-sourced).
 Proposed new scope (needs go-ahead, not a gap): ASTM F1941/F1941M fastener zinc thickness.

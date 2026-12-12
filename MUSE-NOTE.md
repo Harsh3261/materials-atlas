@@ -1,3 +1,25 @@
+# Note for Muse — Alloy typical values re-sourced (GAPS #14 closed) (2026-12-13, v125, DATA REV R19)
+
+Harsh asked which sources are reliable for typical values and to decide. **Decision (standing for typical rows):**
+1. A standard's minimum, where one exists (e.g. A434 classes for Q&T 4140/4340 bar) — always preferred.
+2. Handbook typicals from the AISI data set (Bethlehem / Republic Steel, Metal Progress Databook), as printed in Machinery's
+   Handbook Table 11a and in ASM/MatWeb data sheets — consistent, named heat treatment, 25 mm round. Two printings must agree.
+3. Supplier / stockist typicals (Alro, Chicago Tube, etc.) only when two suppliers agree; they vary by mill and size.
+   MatWeb is a reliable carrier of ASM data; MakeItFrom and similar sites are not used (their values do not trace to a table).
+4. Where sources conflict, the lower strength is shown and the conflict is written in the row note (stricter-value rule).
+**Applied (10 single-source Alro rows → 11 paired rows):**
+- 4130: Annealed 865 °C 560/360 MPa (yield conflict 360 vs 460 — lower shown), 21.5–28.2 %, HB 156–217 (sources differ);
+  Normalized 870 °C 670/435 MPa, 25.5 %, HB 197 (MH × MatWeb × compraco).
+- 4140: Annealed 815 °C 655/417 MPa, 25.7 %, HB 197; Normalized 870 °C 1020/655 MPa, 17.7 %, HB 302 (MH × MatWeb/Elgin × compraco);
+  Cold drawn annealed 105/85 ksi, 15 %, HB 215 (Chicago Tube × Alro 41L40; was 102/90 ksi); Q&T 540 °C 1055/903 MPa, 15.5–16 %,
+  HB 311 (Alro × ASM-derived 1075/986 — lower shown).
+- 4340: Annealed 810 °C 745/472 MPa, 22 %, HB 217; Normalized 870 °C 1282/862 MPa, 12.2 %, HB 363; Q&T 540 °C 1207/1145 MPa, 14 %,
+  HB 352 (Alro × ASM-derived — agree).
+- 8620: Normalized 915 °C 632/357 MPa, 26.3 %, HB 183; Annealed 870 °C 536/385 MPa, 31.3 %, HB 149 (MH × compraco).
+- **Removed (no second source):** 4130 cold drawn annealed; 4130 Q&T water 845 / 480 °C; 8620 hot rolled and cold drawn
+  (replaced by the handbook rows). Flag: earlier readings for these are withdrawn, not corrected.
+Checks: headless, no page errors. Rows 408. sw.js → materials-atlas-v125-typicals.
+
 # Note for Muse — Gap-closing round 1 (2026-12-13, v124, DATA REV R18)
 
 Harsh asked to expand the research and close the open gaps. Results:

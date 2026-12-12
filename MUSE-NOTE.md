@@ -1,3 +1,22 @@
+# Note for Muse — Interface pass (2026-12-13, v126)
+
+Harsh asked for the whole interface to be reviewed: tabs that make sense, professional and understandable wording.
+**Navigation:** tabs reordered by task and renamed — **Materials · Cert check · Compare · Coatings · Tolerances · Learn**
+(was Browse & Search · Compare · Check a Cert · Learn · Coatings · Tolerances). Each tab has a line icon; on phones the bottom bar
+shows icon + label in sentence case (no more hyphenated "TOLER-ANCES"). Element ids are unchanged (tab-browse, view-check, …).
+**Materials tab:** header shortened to one sentence plus the disclaimer; the "one rule" box became a plain line under the search.
+The search box is now first (full width) and "Start here" became **Quick start** below it, with plain task names (Check a mill
+certificate · Look up a grade · Compare two grades). Filter labels rewritten (Minimum yield, Minimum tensile, Contains element…).
+**Cert check:** headings "Step 1: Chemistry", "Step 1b: Mechanical properties…", "Step 2: Carbon equivalent…", "Step 3: Release
+checklist"; run button "Check chemistry"; file picker styled; result and status lines now in the body font instead of monospace.
+**Wording:** removed the footer slogan ("…just a Tuesday") and the stale "389 rows"; informal phrases replaced ("buys" → adds/gives,
+"manufactures fake failures" → produces false failures, "STEEL NUMBER TRAP" → steel number caution, "falls off" → loses strength
+through the section). Coatings and Tolerances intros rewritten; Compare panel titles plain ("Compare two grades", "Equivalent grades
+are not identical"). Source lines on the re-sourced alloy rows now end "Verified 2026-12-13" (change history stays in this file).
+**Layout:** Compare inputs now full width per column. Checked at 375, 768 and 1366 px: no page errors, no page-level horizontal scroll.
+No data values changed. Checker tests re-run (product analysis, A572 bands, 6061, C95820, 16MnCr5) — same results.
+sw.js → materials-atlas-v126-interface. Not touched: the qualify-checklist markup (hash-pinned in selftest) — its wording is unchanged.
+
 # Note for Muse — Alloy typical values re-sourced (GAPS #14 closed) (2026-12-13, v125, DATA REV R19)
 
 Harsh asked which sources are reliable for typical values and to decide. **Decision (standing for typical rows):**

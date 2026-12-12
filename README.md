@@ -9,7 +9,7 @@ Live: https://harsh3261.github.io/materials-atlas/
 
 ## What it does
 
-- **Browse & Search** — dropdown by standard, family filters, full-text search,
+- **Materials** — dropdown by standard, family filters, full-text search,
   and reverse search (minimum yield, element content). Every strength is shown
   with its condition and a trust badge (below), plus its named source.
 - **Compare** — two grades side by side with differences highlighted, and an

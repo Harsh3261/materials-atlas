@@ -1,3 +1,31 @@
+# Note for Muse — Gap-closing round 1 (2026-12-13, v124, DATA REV R18)
+
+Harsh asked to expand the research and close the open gaps. Results:
+**Closed**
+- **#9 EN ISO 683-3 Si** — all 27 rows moved to the 2022 limit **Si ≤0.40** (lower limit deleted; low-Si option Annex A.4) and
+  relabelled EN ISO 683-3:2022. Independent confirmation Harsh asked for: Slovak national-body text STN EN ISO 683-3:2022
+  (Foreword: "lower silicon content in Table 3 has been deleted…") + Trafileria Mauri 16MnCr5 and Sider Ticino 20MnCr5 data
+  sheets citing EN ISO 683-3:2022 (Si max 0.40, no minimum). Other limits stay as read from the 2019 text (2022 Foreword lists no
+  other Table 3 change). Edition-watch entry rewritten. **Flag:** 2019-edition certs with Si <0.15 now pass.
+- **#5 6061 / B209** — checker now scores Fe ≤0.70, Mn ≤0.15, Ti ≤0.15 (AA Teal Sheets × BS EN 573-3 as printed by Aalco and
+  Righton Blackburns). Card chemistry updated to match.
+- **#3 C95820 tin** — **Sn ≤0.20** added to card and checker: B148-14 redline (0.02 struck, 0.20 inserted) × CDA alloy record.
+- **#13 ASTM B650** — added to the Hard chrome card: B650-95(2023), Class 1 = 2.5–25 µm, Class 2 = over 25 µm (U.S. Chrome ×
+  Armoloy × finishing.com letter quoting §4.1). No hardness given — sources did not agree.
+**Narrowed**
+- **#8 SAE J524 / J525** — current editions (J524_202512, J525_202511) are stabilizations with no technical change from the
+  2016 revisions; edition labels now say so. Values still not tied to the 2016 text.
+- **#12 SAE J409** — J409_202107 abstract says its tables were updated "to align with referenced ASTM standards"; supports
+  using A29 for bars, values still unverified.
+**Still open (why)**
+- #1 MIL-DTL-32502 — ASSIST / EverySpec refuse the fetch tool; needs Claude in Chrome on Harsh's computer.
+- #2 A354-26, #7 newer editions, #10 A29-26 — paywalled. Portland Bolt and Baco A354 tables (edition not stated) match the app.
+- #4 B148 Cu + named elements — only CDA prints a value (C95820: 99.2 % min); one publisher.
+- #11 A572 Gr 65 2-in band — still one readable copy.
+- #14 alloy typicals — no second copy of the Alro table found.
+Checks: headless, no page errors; 16MnCr5 Si 0.05 passes; 6061 B209 Fe 0.8 fails; C95820 Sn 0.15 passes. Chemistry limits 1308.
+sw.js → materials-atlas-v124-gaps1.
+
 # Note for Muse — Audit round 2: E355 delivery conditions, alloy typicals flagged, A572 Gr 65 evidence (2026-12-12, v123, DATA REV R17)
 
 Scheduled continuation of the 2026-12-12 audit (Harsh asked for it to resume at 2:00).

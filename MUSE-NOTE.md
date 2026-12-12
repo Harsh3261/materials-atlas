@@ -1,3 +1,22 @@
+# Note for Muse — Audit round 2: E355 delivery conditions, alloy typicals flagged, A572 Gr 65 evidence (2026-12-12, v123, DATA REV R17)
+
+Scheduled continuation of the 2026-12-12 audit (Harsh asked for it to resume at 2:00).
+**Added (3 rows, now 407):** EN 10305-1 E355 **+C** (Rm ≥640 MPa, A ≥4 %), **+LC** (Rm ≥580, A ≥7 %), **+A** (Rm ≥450, A ≥22 %).
+No ReH is specified for these conditions; the standard's calculation-only ratios (ReH ≥0.8 / 0.7 / 0.5 Rm) are in the notes,
+not shown as minimums. Sources, all agreeing: EN 10305-1:2016 Table 4 (published text), BS EN 10305-1:2002 Table 4, Mistal and
+Botop tables. The +SR (450/580/10) and +N (355/490–630/22) rows re-match the 2016 text: edition now labelled EN 10305-1:2016,
+the LEGACY badge removed. Closes the EN 10305-1 part of GAPS #8.
+**Flagged:** the 10 SAE J404 alloy typical rows from the Alro guide (4130, 4140, 4340, 8620 — HR/CD/heat-treat columns) now carry a
+SINGLE SOURCE badge. No independent copy of that table was found, and other published typicals differ (Chicago Tube 4140/42
+annealed CF: 105/85 ksi, 15 %, HB 215 vs the row's 102/90 ksi, 18 %, HB 223). Values unchanged — typicals, orientation only.
+**A572 Grade 65:** the A572-21 sample (iTeh, Scribd copy) shows Table 1 with two Grade 65 lines (plates 1¼ in and 2 in) and a
+Table 2 line ">½–2 in" at C 0.23 / Mn 1.65 / Si 0.15–0.40; SSAB lists Gr 65 plate to 2.00 in. ASTM work item WK94811 (shapes to
+2½ in for Gr 60/65) is open. One readable copy only — rows unchanged, GAPS #11 updated. Flag.
+**Spot checks, no change:** ASTM B505 roster (26 rows) — strengths and elongations consistent with the earlier two-source
+reading; A513 DOM rows; A434 BB/BC/BD.
+**Not found again:** ASTM B650 thickness classes (only blog summaries).
+Checks: headless load, no page errors; rows 407, chemistry limits 1304. sw.js → materials-atlas-v123-audit2.
+
 # Note for Muse — Accuracy audit + product-analysis tolerances + AMS-QQ-N-290 (2026-12-12, v122, DATA REV R16)
 
 Harsh asked for a thorough accuracy check and an overhaul, with additions that help hydraulic work.

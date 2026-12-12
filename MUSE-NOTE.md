@@ -1,3 +1,14 @@
+# Note for Muse — Release checklist removed (2026-12-13, v127)
+
+Harsh: the cert checker stays (the chemistry work is the point), but he does not want people to follow a checklist as a procedure.
+- Removed Cert check "Step 3: Release checklist" (the seven tick boxes, counter, reset and "What qualified looks like").
+- Its content moved to Learn › **Reading a cert** as reference notes (one card per topic, no numbering, no ticks), introduced as
+  "not an inspection procedure — follow your own quality system". The Learn "Open the full checklist" button is gone.
+- Cert check now lists its steps as Chemistry · Mechanical properties · Carbon equivalent. Quick start text updated.
+- Quick rules summary reworded ("Ten points behind most questions about a cert"); "No condition, no number." → "Read the condition first."
+- selftest/golden.json: the "qualify checklist" markup block no longer exists — remove its pinned hash. qualSync() is gone.
+Checks: headless, no page errors; checker tests unchanged; Learn search finds the moved text. sw.js → materials-atlas-v127-nochecklist.
+
 # Note for Muse — Interface pass (2026-12-13, v126)
 
 Harsh asked for the whole interface to be reviewed: tabs that make sense, professional and understandable wording.

@@ -11,8 +11,11 @@
 | 10 | A29/A29M-26 Tables 5–6 (product-analysis variations) | Current edition paywalled; checker uses the -05/-11/-12 values (unchanged across those) | A29-26 copy or redline, value by value |
 | 11 | A572 Grade 65 second band upper limit (1¼ in vs 2 in in newer editions) | A572-21 sample shows a Gr 65 plate line to 2 in (C 0.23, Mn 1.65, Si 0.15–0.40) + SSAB lists 2.00 in; single readable copy; -25 not readable; WK94811 open | A572-25 Table 1/2 or a mill sheet citing -25 |
 | 12 | SAE J409 product-analysis variations | Not freely readable; J409_202107 abstract says tables were aligned with ASTM; checker applies ASTM A29 and says so | J409 copy or a reproduction + second source |
+| 13 | A514 Grade B titanium in the -22 edition | 0.01–0.10 read in the A514-18 preview and a supplier table; the readable -22 extract did not show Table 1 | A514-22 Table 1 |
+| 14 | 7075, 5052 and 2024 (B209) impurity limits | Not in the app, so the checker does not score Si, Fe, Ti, Zn etc. for them | Two Aluminum Association / EN 573-3 reproductions |
 
-
+Closed 2026-12-21: 683-2 Si/Cu for five grades, 304/316 A240 residuals, C36000 lead (all two-sourced).
 Closed 2026-12-13: #14 (alloy typicals re-sourced to handbook + paired supplier data; unpaired rows removed), #3 (C95820 Sn ≤0.20), #5 (6061 B209 Fe/Mn/Ti), #9 (ISO 683-3:2022 Si ≤0.40), #13 (B650 classes).
 Closed 2026-12-12: EN 10305-1 edition (#8 part: 2016 text read, values match); #6 (C86300 already in the atlas, two-sourced).
 Proposed new scope (needs go-ahead, not a gap): ASTM F1941/F1941M fastener zinc thickness.
+Proposed new scope 2026-12-21 (needs go-ahead): E235 tube, 20MnV6, 38MnVS6, 17-4 PH intermediate ageing conditions, A106, A516, A216, A449 up to 1½ in, "ST52" search alias for E355.

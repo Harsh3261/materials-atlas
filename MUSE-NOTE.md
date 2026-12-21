@@ -1,3 +1,24 @@
+# Note for Muse — Data audit R20: corrections (2026-12-21, v128, DATA REV R20)
+
+Harsh asked for an audit of errors and gaps, then approved the fixes. Rows 408 (unchanged); chemistry limits 1308 → 1318.
+**Checker limits corrected**
+- **C36000 / B16:** Pb 2.5–3.7 → **2.5–3.0** (B16-24 listing × CDA alloy record; 3.1–3.7 is C36010). **This contradicts an earlier
+  reading**, which had replaced 3.0 with 3.7 from the -05 text.
+- **304 and 316 / A240:** Si ≤0.75, P ≤0.045, S ≤0.030, N ≤0.10 added (Mn ≤2.00 also added to 316). Two A240 table texts each.
+- **A514 Grade B:** Ti 0.01–0.10 added (A514-18 Table 1 preview × supplier table; -05 printed 0.01–0.04). Max thickness 1¼ in noted.
+- **EN ISO 683-2, 22 rows** (34CrNiMo6, 41Cr4, 25CrMo4, 34CrMo4, 51CrV4): Si ≤0.40 → 0.10–0.40; Cu ≤0.40 added.
+  **51CrV4 also Mn 0.70–1.10 → 0.60–1.00 and Cr 0.90–1.20 → 0.80–1.10** (Augustfehn, Einsal, IMS; old values were EN 10083-3).
+**New result: CONFIRM** (neither PASS nor FAIL; disposition "NOT DECIDED") for two cases the chemistry cannot settle:
+- Si below 0.10 on EN ISO 683-2 grades (allowed with other deoxidation); also applies to 42CrMo4, which used to FAIL.
+- A36 P or S between 0.030 and the general limit (plate over 15 in wide is held to 0.030).
+**Display and text**
+- parseChem drops bracketed remarks and ignores sums: 6082 Ti showed "573–3", 6005A Mn showed the Mn+Cr sum, ISO 898-1 12.9 showed
+  carbon as Al, and 8.8/9.8/10.9 showed one steel option's carbon as if it were the only one.
+- A519 4140 normalized: 855 MPa / 124 ksi → 827 / 120 (stricter-value rule; the published pair does not convert).
+- Stale notes fixed: B148 "not yet included", GB/T 3077 P/S (now 0.030, as scored), A572 Gr 65 "union caps".
+Checks: headless, no page errors; all 408 rows compared before and after; 17 test certs gave the expected result.
+sw.js → materials-atlas-v128-audit-r20. selftest/golden.json: CHEMROWS, STDCAPS, STDNOTES and DATA hashes need re-pinning.
+
 # Note for Muse — Release checklist removed (2026-12-13, v127)
 
 Harsh: the cert checker stays (the chemistry work is the point), but he does not want people to follow a checklist as a procedure.

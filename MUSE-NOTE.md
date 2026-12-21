@@ -1,3 +1,19 @@
+# Note for Muse — Cylinder grades added (2026-12-21, v129, DATA REV R21)
+
+Harsh approved adding the cylinder-relevant gaps from the R20 audit. Rows 408 → 422; chemistry limits 1318 → 1338.
+- **E235 / EN 10305-1:2016** (5 rows). Rm/ReH/A: +SR 420/350/16 · +N 340–480/235/25 · +C 480/–/6 · +LC 420/–/10 · +A 315/–/25.
+  C ≤0.17, Si ≤0.35, Mn ≤1.20, P/S ≤0.025. Standard text × CTS Tubes.
+- **17-4 PH / A564** (6 rows). ksi UTS/yield/El: H925 170/155/10 · H1025 155/145/12 · H1075 145/125/13 · H1100 140/115/14 ·
+  H1150D 125/105/16 (24–33 HRC, a max as well) · H1150M 115/75/18. Boltport A564 × Atlas Steels or the A1082 table.
+  **Conflict:** some web tables print 655 MPa / 18 % for H1150D; not used. H900 hardness now HBW ≥388 / HRC ≥40, so it can be checked.
+- **38MnVS6 / EN 10267:1998** (current): +P, 30–120 mm, 520 / 800–950 / 12 %, Z 25. Saarstahl, Gerdau, Lucefin.
+- **20MnV6: supplier data only (MFR badge).** No current bar standard. 450/580/16 to 25 mm, 420/550/16 to 80 mm (Lucefin × Alok; they may
+  share an origin). Van Leeuwen publishes higher values; the lower are shown. Out-of-range → CONFIRM; full match → "WITHIN SUPPLIER LIMITS".
+- **E355:** found by "ST52", "St52-3", "St 52.3". Small-tube note added (OD ≤30 and wall ≤3 mm: ReH 10 MPa lower), read in the standard text.
+- **New CONFIRM cases:** E235/E355 S 0.025–0.040 (Option 2); 38MnVS6 V below 0.08 (Nb may replace V).
+- Removed the EN 10305-1 edition-watch line that said the edition was unconfirmed (2016 text has been read).
+Checks: headless, no page errors; no existing row lost; 29 test certs as expected. sw.js → materials-atlas-v129-cylinder-r21.
+
 # Note for Muse — Data audit R20: corrections (2026-12-21, v128, DATA REV R20)
 
 Harsh asked for an audit of errors and gaps, then approved the fixes. Rows 408 (unchanged); chemistry limits 1308 → 1318.

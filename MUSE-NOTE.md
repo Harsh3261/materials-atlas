@@ -1,3 +1,15 @@
+# Note for Muse — Gap closing and stainless bar (2026-12-22, v134, DATA REV R23)
+
+Harsh gave the go-ahead to find and fill gaps. 19 new rows, 58 new limits (464 rows, 1468 limits). Two-source rule kept throughout.
+- EN 10088-3 stainless bar: 1.4301, 1.4401, 1.4404 (to 160, 160–250 mm); 1.4057 QT800 / QT900 (to 60, 60–160 mm), the stainless rod grade.
+  N 0.10 per the 2014 edition; 0.10–0.11 is CONFIRM (older editions). HB 215 is guidance only in the standard, so it is a note, not a limit.
+- ASTM A350 LF2 Class 1 and 2: Charpy in Compare, both residual sums scored, Nb 0.02–0.05 CONFIRM.
+- E235 hot-finished tube (EN 10297-1), five wall bands. S355J2H 80–100 and 100–120 mm.
+- 7075 and 2024 (B209): impurity limits added, so the checker now scores Si, Fe, Mn / Cr, Ti (and Zn for 2024). The only existing rows changed.
+- Edition watch: newer editions found for A106 (-26), A516 (-25), A216 (-26), A148 (-24), A350 (-26), EN 10088-3 (2023). Values not re-verified against them.
+Withheld and why: GAPS.md.
+sw.js → materials-atlas-v134-r23.
+
 # Note for Muse — Plate, tube and steel castings added (2026-12-22, v133, DATA REV R22)
 
 Harsh approved five additions. 23 new rows, 72 new checker limits (445 rows, 1410 limits). No existing row changed.

@@ -263,6 +263,15 @@ details.card .props-chem .chemline{display:block;font-family:var(--mono);font-si
 #view-compare .cmpq{margin-bottom:6px}
 #view-compare .cmpcount{margin:6px 0 0;font-size:13px;color:var(--ink2);min-height:1em}
 .mechtbl{margin-top:8px}
+.subt{margin:4px 0 8px}
+.subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-bottom:10px}
+.subcard{border:1px solid var(--line);border-left:5px solid #e0a43a;border-radius:6px;padding:12px 14px;background:var(--panel2)}
+.subcard.sub-yes{border-left-color:#4ADE80}.subcard.sub-no{border-left-color:#FF4D5A}
+.subcard p{margin:0 0 6px}.subcard .subq{font-weight:600}.subcard .subv{font-weight:700;font-size:17px;color:#e0a43a}
+.subcard.sub-yes .subv{color:#4ADE80}.subcard.sub-no .subv{color:#FF6B76}
+.subcard .subh{font-weight:600;margin:10px 0 2px}.subcard ul{margin:0;padding-left:18px}.subcard li{margin:3px 0;overflow-wrap:anywhere}
+.subcard summary{cursor:pointer;padding:10px 0;margin-top:4px}
+@media print{.subcard .subv,.subcard.sub-yes .subv,.subcard.sub-no .subv{color:#000}}
 .verdict.v-warn{border-left:4px solid #e0a43a;background:rgba(224,164,58,.10)}
 input.ocr-check{outline:2px solid #e0a43a;outline-offset:1px;background:rgba(224,164,58,.12)}
 details.photoprev{margin:8px 0}details.photoprev img{display:block;max-width:100%;margin-top:8px;border:1px solid var(--line)}
@@ -756,7 +765,7 @@ header.top .sub{max-width:72ch}
     <div class="sh-routes">
       <button type="button" class="sh-route" data-goto="check"><strong>Check a mill certificate</strong><span>Chemistry and mechanical properties against the grade, and carbon equivalent →</span></button>
       <button type="button" class="sh-route" data-goto="browse"><strong>Look up a grade</strong><span>Search above by grade, UNS, EN number or trade name ↑</span></button>
-      <button type="button" class="sh-route" data-goto="compare"><strong>Compare two grades</strong><span>Side by side, with the differences highlighted →</span></button>
+      <button type="button" class="sh-route" data-goto="compare"><strong>Compare two grades</strong><span>Whether one can replace the other, and why →</span></button>
     </div>
   </div>
 
@@ -793,7 +802,7 @@ header.top .sub{max-width:72ch}
 <section class="view" id="view-compare" role="tabpanel" aria-labelledby="tab-compare">
   <div class="panel">
     <h2>Compare two grades</h2>
-    <p class="hint">Choose any two grade-condition rows. Values that differ are highlighted, which shows where near-equivalent grades are not interchangeable.</p>
+    <p class="hint">Choose any two grade-condition rows. You get whether each can replace the other, with the reasons, and a table with the differences highlighted.</p>
     <div class="grid2">
       <div class="controls" style="margin:0"><div><label for="cmpAq">Material A</label>
         <input id="cmpAq" class="cmpq" type="search" placeholder="Search A: 4140, 1.7225, C93200…" autocomplete="off" aria-controls="cmpA">
@@ -3827,6 +3836,156 @@ function cmpFill(sel,q){
 /* Stage 2.1: Compare opens EMPTY — no seeded pair. Slots fill from the
    selects above or via "+ Compare" on a Browse card. */
 cmpA.value="";cmpB.value="";
+/* ============ Interchangeability (2026-12-22) ============
+   subCheck(q,o): may material o stand in for material q? One direction only; cmpRender runs it both ways.
+   Reads only what is loaded: checker limits (CHEMMAP + STDCAPS) and mechLimits(). No new data.
+     no    = a limit of q that o cannot meet, or a minimum that o does not guarantee
+     check = o's own limits leave it open, so the cert or order has to settle it
+     yes   = every loaded limit of q is covered by o's limits
+   Typical and supplier figures can never give a yes. */
+const SUB_BASE=r=>/^Copper/.test(r.f)?"copper":/^Alumin/.test(r.f)?"aluminium":"iron";
+const SUB_BASENAME={copper:"copper alloy",aluminium:"aluminium",iron:"iron or steel"};
+const SUB_ALLOY=new Set(["Cr","Ni","Mo","Cu","V","W","Co","Pb","Sn","Zn","Al","Mg","Nb","Ti","S","Bi","Fe"]);
+function subChem(r){
+  const e=chemEntryFor(r);if(!e||!Object.keys(e.els).length)return null;
+  const m=Object.assign({},e.els);
+  (STDCAPS[chkKeyOf(r)]||[]).forEach(c=>{if(!(c[0] in m))m[c[0]]={min:c[1],max:c[2],rem:false};});
+  return m;
+}
+function subCond(r){
+  const c=String(r.c),k=new Set(),h=c.match(/\bH\d{3,4}[DM]?\b|\b[TOH]\d{1,3}\b/g);
+  if(h){h.forEach(x=>k.add(x));return k;}
+  if(/chemistry only/i.test(c))return k;
+  if(/quench|Q&T|\+QT|harden(ed)? (&|and) temper|HTSR|heat treated/i.test(c))k.add("quenched and tempered");
+  if(/\bor normalized|^normalized(?!, quench)|\+N\b|^double/i.test(c))k.add("normalized");
+  if(/anneal|solution treated/i.test(c))k.add("annealed");
+  if(/draft|cold drawn|cold work|as drawn|\+C\b|\+LC\b|strain hard/i.test(c))k.add("cold drawn or cold worked");
+  if(/stress relieved|\+SR/i.test(c)&&!/draft|HTSR/i.test(c))k.add("stress relieved");
+  if(/rolled/i.test(c))k.add("as rolled");
+  if(/as cast/i.test(c))k.add("as cast");
+  if(/\+P\b/.test(c))k.add("precipitation hardened");
+  if(/^aged/i.test(c))k.add("aged");
+  return k;
+}
+function subForm(r){
+  const t=(r.form+" "+r.f).toLowerCase(),k=new Set();
+  if(/\bnut\b/.test(t))k.add("nut");else if(/bolt|stud|screw|fastener/.test(t))k.add("fastener");
+  if(/sand cast|aluminium \(cast\)/.test(t))k.add("sand casting");
+  if(/continuous cast|dura-bar/.test(t)){k.add("continuous cast bar or tube");return k;}
+  if(/forg|flange/.test(t))k.add("forging");
+  if(/tub|hollow/.test(t))k.add(/weld/.test(t)?"welded tube":"tube");
+  if(/plate|sheet|strip/.test(t))k.add("plate or sheet");
+  if(/\bbar\b|rod\b|shaft/.test(t)&&!/bar basis|bar b211/.test(t))k.add("bar");
+  if(/profile|extru|shapes|sections/.test(t))k.add("section");
+  return k;
+}
+function subSize(r){return (String(r.c)+" "+String(r.yb||"")).replace(/\d+\s*°[CF]/g,"").replace(/.*?((?:≤|>|over|up to|ruling|diameter|dia|t ≤|TC|to|thru|wall)\s*[^()]*?\d[\d.\/½¼¾⅞–\- ]*\s*(?:mm|in\b)).*/i,"$1");}
+function subHasSize(r){return /\d[\d.\/½¼¾]*\s*(mm|in)\b/i.test(String(r.c)+" "+String(r.yb||""));}
+function subKV(r){
+  const m=String(r.n).match(/impact KV ≥ (\d+) J \(room temperature\)/i);if(m)return{j:+m[1],t:20};
+  if(/J2(\+N)?$/.test(r.g)&&/27 J min at −20/.test(r.n))return{j:27,t:-20};
+  if(r.g==="Q235B")return{j:27,t:20};
+  return null;
+}
+function subCheck(q,o,Q,O){
+  const no=[],ck=[],ok=[],add=(l,t)=>l.push(t),R=x=>fmtRange(x),J=l=>l.join(", ");
+  const done=()=>({v:no.length?"no":ck.length?"check":"yes",no:no,ck:ck,ok:ok});
+  if(SUB_BASE(q)!==SUB_BASE(o)){add(no,"Different base metal: "+Q+" is "+SUB_BASENAME[SUB_BASE(q)]+", "+O+" is "+SUB_BASENAME[SUB_BASE(o)]+".");return done();}
+  /* chemistry */
+  const cq=subChem(q),co=subChem(o);
+  if(!cq)add(ck,"Chemistry: no limits are loaded for "+Q+", so there is nothing to compare against.");
+  else if(!co)add(ck,"Chemistry: no limits are loaded for "+O+". Check the cert against "+Q+".");
+  else{
+    const out=[],miss=[],wide=[],open=[];
+    Object.keys(cq).forEach(e=>{
+      const a=cq[e],b=co[e];if(a.rem||(a.min==null&&a.max==null))return;
+      if(!b||(b.min==null&&b.max==null)){
+        if(b&&b.rem){wide.push(e+" ("+R(a)+" needed)");return;}
+        if(a.min!=null&&a.min>=0.15&&SUB_ALLOY.has(e))miss.push(e+" "+R(a));else open.push(e+" "+R(a));
+        return;}
+      if((a.max!=null&&b.min!=null&&b.min>a.max)||(a.min!=null&&b.max!=null&&b.max<a.min))out.push(e+" ("+R(a)+" needed, "+O+" is "+R(b)+")");
+      else if((a.max!=null&&(b.max==null||b.max>a.max))||(a.min!=null&&a.min>0&&(b.min==null||b.min<a.min)))wide.push(e+" ("+R(a)+" needed, "+O+" allows "+R(b)+")");
+    });
+    if(out.length)add(no,"Chemistry cannot meet "+Q+": "+J(out)+".");
+    if(miss.length)add(no,"Alloying that "+O+" does not call for: "+J(miss)+".");
+    if(wide.length)add(ck,"Chemistry overlaps, so it depends on the heat. Check on the cert: "+J(wide)+".");
+    if(open.length)add(ck,"No limit is loaded under "+O+" for: "+J(open)+". Check "+(open.length>1?"them":"it")+" on the cert.");
+    if(!out.length&&!miss.length&&!wide.length&&!open.length)add(ok,"Chemistry: every limit of "+Q+" is covered.");
+  }
+  /* strength */
+  const A=mechLimits(q),B=mechLimits(o),spec=A.spec&&B.spec,nn=[],mm=[];
+  const kind=x=>x.st==="TYP"?"typical":"supplier";
+  if(!A.spec&&(A.y||A.t))add(ck,"The strength figures for "+Q+" are "+kind(q)+" values, not a requirement. The order or drawing has to state the strength needed.");
+  if(A.spec&&!B.spec&&(A.y||A.t))add(ck,"The strength figures for "+O+" are "+kind(o)+" values, not guaranteed. The cert has to show the "+Q+" minimums.");
+  [["yield","y"],["tensile","t"]].forEach(([n,k])=>{
+    const a=A[k],b=B[k];if(!a)return;
+    if(!b){if(A.spec&&B.spec)mm.push(n+" ≥ "+a.min+" MPa");return;}
+    const short=a.ksi!=null&&b.ksi!=null&&spec?b.ksi<a.ksi:b.min<a.min;
+    if(spec){
+      if(short&&a.min-b.min<=3)add(ck,"Minimum "+n+" is "+b.min+" against "+a.min+" MPa. The gap is small; the cert has to show "+a.min+".");
+      else if(short)nn.push(n+" "+b.min+" against "+a.min+" MPa");
+      if(a.max!=null&&b.min>a.max)add(no,"Too strong: "+Q+" caps tensile at "+a.max+" MPa and "+O+" starts at "+b.min+".");
+      else if(a.max!=null&&(b.max==null||b.max>a.max))add(ck,Q+" caps tensile at "+a.max+" MPa; "+O+(b.max==null?" has no upper limit.":" goes up to "+b.max+"."));
+    }else if(A.spec?b.min<a.min:!B.spec&&b.min<a.min*0.9)nn.push(n+" "+b.min+" against "+a.min+" MPa ("+(B.spec?"":kind(o)+" value for "+O)+")");
+  });
+  if(nn.length)add(no,"Lower strength"+(spec?" guaranteed":"")+": "+J(nn)+".");
+  if(mm.length)add(ck,O+" guarantees no minimum for "+J(mm)+". Order it with those values and check the cert.");
+  if(spec&&(A.y||A.t)&&!nn.length&&!mm.length&&!no.some(x=>/^Too strong/.test(x)))add(ok,"Strength: the guaranteed minimums reach those of "+Q+(ck.some(x=>/^Minimum/.test(x))?", within 3 MPa":"")+".");
+  if(!A.y&&!A.t)add(ck,"No strength minimum is loaded for "+Q+". Compare against the strength on the drawing.");
+  /* elongation, reduction of area, hardness, impact: only against a real requirement */
+  if(A.spec){
+    if(A.e){
+      const a=A.e.byG,b=B.e&&B.e.byG,g=a&&b?Object.keys(a).filter(x=>x in b):[];
+      if(!B.spec||!g.length)add(ck,"Elongation: "+(a&&b&&B.spec?"the two use different gauge lengths, so the figures do not compare directly ("+q.el+" against "+o.el+").":q.el+" is required and "+O+" gives no comparable guaranteed figure."));
+      else if(g.some(x=>b[x]<a[x]))add(no,"Lower elongation guaranteed: "+o.el+" against "+q.el+".");
+      else add(ok,"Elongation: covered.");
+    }
+    if(A.z){const v=z=>z.any!=null?z.any:z.round,a=v(A.z),b=B.z?v(B.z):null;
+      if(b==null)add(ck,"Reduction of area ≥ "+a+" % is required; "+O+" has none loaded.");
+      else if(b<a)add(no,"Lower reduction of area guaranteed: "+b+" % against "+a+" %.");}
+    if(A.h.ok){
+      const la=A.h.lim,lb=B.h.ok?B.h.lim:{},sc=Object.keys(la).filter(x=>x in lb);
+      if(!sc.length)add(ck,"Hardness "+q.hd+" is required; "+O+" has no comparable limit.");
+      else{const bad=sc.some(x=>(la[x].max!=null&&lb[x].min!=null&&lb[x].min>la[x].max)||(la[x].min!=null&&lb[x].max!=null&&lb[x].max<la[x].min));
+        const over=sc.some(x=>(la[x].max!=null&&(lb[x].max==null||lb[x].max>la[x].max))||(la[x].min!=null&&(lb[x].min==null||lb[x].min<la[x].min)));
+        if(bad)add(no,"Hardness cannot match: "+o.hd+" against "+q.hd+".");
+        else if(over)add(ck,"Hardness: "+q.hd+" is required, "+O+" allows "+o.hd+".");
+        else add(ok,"Hardness: covered.");}
+    }else if(!A.h.none&&A.h.text&&q.st==="SPEC"&&A.h.text!==String(o.hd||"").trim())add(ck,"Hardness for "+Q+" reads “"+A.h.text+"”. Compare it by hand.");
+  }
+  const ka=subKV(q),kb=subKV(o);
+  if(ka&&!(kb&&kb.j>=ka.j&&kb.t<=ka.t))add(ck,"Impact: "+Q+" needs KV "+ka.j+" J at "+(ka.t<0?"−"+(-ka.t):ka.t)+" °C. "+O+(kb?" is tested at "+kb.j+" J, "+(kb.t<0?"−"+(-kb.t):kb.t)+" °C.":" has no impact value loaded."));
+  /* condition, form, size */
+  const c1=subCond(q),c2=subCond(o);
+  const deg=r=>(String(r.c).match(/\d+(?=[^\d]*°C)/g)||[]).join(),chemOnly=/chemistry only/i;
+  if(q.c!==o.c&&!chemOnly.test(q.c)&&(c1.size!==0&&c2.size!==0?![...c2].every(x=>c1.has(x))||(deg(q)&&deg(o)&&deg(q)!==deg(o)):true))add(ck,"Different condition: "+q.c+" against "+o.c+".");
+  const f1=subForm(q),f2=subForm(o);
+  if(f1.has("nut")!==f2.has("nut"))add(no,"Different product: one is a nut specification.");
+  else if(f1.size&&f2.size&&![...f1].some(x=>f2.has(x)))add(ck,"Different product form: "+q.form+" against "+o.form+".");
+  if(f1.has("fastener")&&f2.has("fastener"))add(ck,"Proof load and marking are not compared here.");
+  if((subHasSize(q)||subHasSize(o))&&subSize(q)!==subSize(o))add(ck,"The values apply to certain sizes only. Confirm the part size fits both rows.");
+  return done();
+}
+const SUB_WORD={yes:"INTERCHANGEABLE",check:"CONDITIONAL",no:"NOT INTERCHANGEABLE"};
+const SUB_LEAD={yes:"Every loaded limit is covered.",check:"Possible, if the points below are settled on the cert or the order.",no:"At least one requirement is not met or not guaranteed."};
+function subNames(a,b){return a.g!==b.g?[a.g,b.g]:["A","B"];}
+const SUB_FOOT="Based only on the limits loaded in this app. Weldability, corrosion, fatigue, plating and part-specific requirements are not judged. If the drawing or order names one material, using the other still needs approval from whoever owns that requirement.";
+function subBoth(a,b){
+  const [A,B]=subNames(a,b);
+  return[{t:"Use "+B+" in place of "+A,r:subCheck(a,b,A,B)},{t:"Use "+A+" in place of "+B,r:subCheck(b,a,B,A)}];
+}
+function subHTML(a,b,rel){
+  if(a===b)return '<div class="verdict v-none">The same row is selected twice.</div>';
+  const ul=(h,l)=>l.length?"<p class='subh'>"+h+"</p><ul>"+l.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>":"";
+  return '<h3 class="subt">Interchangeable?</h3><div class="subgrid">'+subBoth(a,b).map(({t,r})=>
+    '<div class="subcard sub-'+r.v+'"><p class="subq">'+esc(t)+'</p><p class="subv">'+vSym(r.v==="yes"?"pass":r.v==="no"?"fail":"warn")+SUB_WORD[r.v]+"</p><p class='subl'>"+SUB_LEAD[r.v]+"</p>"+
+    ul("Not met",r.no)+(r.no.length&&r.ck.length?"<details><summary>"+r.ck.length+" more to check</summary>"+ul("",r.ck).replace("<p class='subh'></p>","")+"</details>":ul("To check",r.ck))+ul("Covered",r.ok)+"</div>").join("")+
+    "</div>"+(rel?"<p class='note'>"+rel+"</p>":"")+"<p class='note'>"+SUB_FOOT+"</p>";
+}
+function subText(a,b){
+  if(a===b)return"";
+  return subBoth(a,b).map(({t,r})=>t+": "+SUB_WORD[r.v]+"\n"+r.no.map(x=>"- Not met: "+x).concat(r.ck.map(x=>"- To check: "+x),r.ok.map(x=>"- Covered: "+x)).join("\n")).join("\n\n")+"\n"+SUB_FOOT;
+}
 function cmpRender(){
   const a=cmpA.value===""?null:DATA[+cmpA.value], b=cmpB.value===""?null:DATA[+cmpB.value];
   if(!a||!b){
@@ -3850,13 +4009,12 @@ function cmpRender(){
   let relConf=null;
   if(a.g!==b.g){const cs=[crossConf(a,b),crossConf(b,a)].filter(Boolean);
     if(cs.length)relConf=cs.reduce((m,c)=>CONFRANK[c]<CONFRANK[m]?c:m,cs[0]);}
-  let nearBanner="";
-  if(relConf==="NEAR")nearBanner='<div class="verdict v-none">NEAR — NOT INTERCHANGEABLE · '+esc(a.g)+" ↔ "+esc(b.g)+": cross-referenced grades in different systems — chemistry windows overlap but neither contains the other, and the mechanical bases differ. A heat can pass one and fail the other. Qualify against the standard actually specified.</div>";
-  else if(relConf==="COMPOSITION-MATCH")nearBanner='<div class="verdict v-none">COMPOSITION-MATCH · '+esc(a.g)+" ↔ "+esc(b.g)+": the cross-system designation shares the same specified composition — but product-standard requirements (form, temper, test basis) still differ. Check the cert against the governing spec, not the alias.</div>";
-  else if(relConf==="OFFICIAL")nearBanner='<div class="verdict v-none">OFFICIAL · '+esc(a.g)+" ↔ "+esc(b.g)+": the designation belongs to the grade's own standards system.</div>";
-  else if(relConf==="XREF-ONLY")nearBanner='<div class="verdict v-none">XREF-ONLY · '+esc(a.g)+" ↔ "+esc(b.g)+": a conventional cross-reference only — the composition bands do not even overlap. Never substitute on it. Qualify against the standard actually specified.</div>";
-  if(pairGs==="4140|42CrMo")nearBanner='<div class="verdict v-none">NEAR — NOT INTERCHANGEABLE · 4140 ↔ 42CrMo: same Cr-Mo idea, different chemistry windows (Mn 0.75–1.00 vs 0.50–0.80) and different mechanical bases — a heat can pass one and fail the other. Qualify against the standard actually specified.</div>';
-  $("cmpOut").innerHTML=nearBanner+"<table><tr><th></th><th>"+esc(rowLabel(a))+"</th><th>"+esc(rowLabel(b))+"</th></tr>"+
+  /* one line on the published cross-reference; the verdict itself comes from subCheck() (2026-12-22) */
+  const REL={"NEAR":"the windows overlap, but neither contains the other","COMPOSITION-MATCH":"same specified composition; form, temper and test basis can still differ",
+    "OFFICIAL":"the designation belongs to the grade’s own standards system","XREF-ONLY":"listed together in cross-reference tables, but the composition ranges do not overlap"};
+  if(!relConf&&pairGs==="4140|42CrMo")relConf="NEAR";
+  const rel=relConf?"<strong>Cross-reference: "+relConf+".</strong> "+esc(a.g)+" and "+esc(b.g)+": "+REL[relConf]+".":"";
+  $("cmpOut").innerHTML=subHTML(a,b,rel)+"<table><tr><th></th><th>"+esc(rowLabel(a))+"</th><th>"+esc(rowLabel(b))+"</th></tr>"+
     pair("Status",{SPEC:"SPEC MIN",TYP:"TYPICAL",MFR:"MANUFACTURER"}[a.st],{SPEC:"SPEC MIN",TYP:"TYPICAL",MFR:"MANUFACTURER"}[b.st])+
     pair("Standard",a.s,b.s)+pair("Product form",a.form,b.form)+
     pair("Yield",a.ym==null?"not specified":a.ym+" MPa / "+ksiTxt(a.ym,a.yk)+" ("+a.yb+")",b.ym==null?"not specified":b.ym+" MPa / "+ksiTxt(b.ym,b.yk)+" ("+b.yb+")",true)+
@@ -3864,7 +4022,7 @@ function cmpRender(){
     pair("Elongation",a.el==null?"—":a.el,b.el==null?"—":b.el,true)+pair("Hardness",a.hd,b.hd,true)+chemRows+
     "</table>"+cmpBarsHTML(a,b)+"<p class='note' style='margin-top:10px'><strong>A:</strong> "+esc(a.n)+"</p><p class='note'><strong>B:</strong> "+esc(b.n)+"</p>"+
     '<button class="copybtn" id="cmpCopy">Copy comparison</button>';
-  $("cmpCopy").addEventListener("click",e=>copyText(rowLabel(a)+"\n"+rowSummary(a)+"\n\n"+rowLabel(b)+"\n"+rowSummary(b),e.target));
+  $("cmpCopy").addEventListener("click",e=>copyText("A: "+rowLabel(a)+"\n"+rowSummary(a)+"\n\nB: "+rowLabel(b)+"\n"+rowSummary(b)+(a===b?"":"\n\n"+subText(a,b)),e.target));
 }
 cmpA.addEventListener("change",cmpRender);cmpB.addEventListener("change",cmpRender);cmpRender();
 

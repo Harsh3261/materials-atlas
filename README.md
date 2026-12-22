@@ -12,7 +12,7 @@ Live: https://harsh3261.github.io/materials-atlas/
 - **Materials** — dropdown by standard, family filters, full-text search,
   and reverse search (minimum yield, element content). Every strength is shown
   with its condition and a trust badge (below), plus its named source.
-- **Compare** — two grades side by side with differences highlighted, and an
+- **Compare** — two grades side by side: whether each can replace the other and why, with differences highlighted, and an
   equivalents panel that shows *where* cross-standard windows differ
   (e.g. 4140 vs GB/T 3077 42CrMo manganese windows) instead of just saying
   "equivalent".

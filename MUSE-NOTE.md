@@ -1,3 +1,17 @@
+# Note for Muse — Interchangeability in Compare (2026-12-22, v130, data unchanged at R21)
+
+Harsh asked for Compare to say whether two materials are interchangeable.
+- Two results, one per direction (B in place of A, A in place of B): INTERCHANGEABLE / CONDITIONAL / NOT INTERCHANGEABLE, each with its reasons.
+  Also included in "Copy comparison". Code: subCheck(), subHTML(), subText() above cmpRender().
+- Uses only loaded limits: checker chemistry and standard caps, mechLimits(), KV where a row states it, condition, form, size band.
+- NOT = a limit that cannot be met, alloying the other grade does not call for, or a lower guaranteed yield / tensile / elongation / RA.
+  CONDITIONAL = windows overlap, no limit loaded, or condition, form or size differs. Typical and supplier values never give INTERCHANGEABLE.
+- A strength gap of 3 MPa or less is CONDITIONAL (unit rounding between standards), not a fail.
+- The old NEAR / XREF-ONLY banner is now one cross-reference line under the results. Ratings unchanged.
+- Expect few INTERCHANGEABLE results: 4 of 177,662 ordered pairs (6005A profile and tube). Different standards almost always leave a cert check.
+Checks: every ordered pair run without an error; known pairs read by hand; no page errors at phone and desktop width.
+sw.js → materials-atlas-v130-interchange.
+
 # Note for Muse — Cylinder grades added (2026-12-21, v129, DATA REV R21)
 
 Harsh approved adding the cylinder-relevant gaps from the R20 audit. Rows 408 → 422; chemistry limits 1318 → 1338.

@@ -1,3 +1,16 @@
+# Note for Muse — Plate, tube and steel castings added (2026-12-22, v133, DATA REV R22)
+
+Harsh approved five additions. 23 new rows, 72 new checker limits (445 rows, 1410 limits). No existing row changed.
+- S690QL, EN 10025-6: 3–50, 50–100, 100–150 mm. Ladle P 0.020 / S 0.010 (Kalmar K-standard, two mill/stockist tables). AZoM/Masteel and others
+  quote 0.025 / 0.015, which is the S690Q limit; values in between are marked CONFIRM.
+- A516 Grade 70, A516/A516M-17: two rows (to and over 1½ in). Carbon maximum depends on thickness (0.27 / 0.28 / 0.30 / 0.31): over 0.27 is CONFIRM.
+- E355, EN 10297-1:2003, hot-finished tube: five wall bands. S355J2H, EN 10210-1:2006: four wall bands to 80 mm.
+- A106 Grade B and C, A106/A106M-19a: Mn trade-off to 1.65 and residual sum ≤1 % scored by rule. Older editions stop at 1.35.
+- New family "Steel castings": A216 WCB (-21; Mn trade-off to 1.28, residual sum) and A148 80-40 to 130-115 (-20). A148 limits only P and S.
+- Compare: impact values for S690QL and S355J2H; A148 pairs always ask for a chemistry comparison.
+Gaps left open: see GAPS.md 16–20.
+sw.js → materials-atlas-v133-r22.
+
 # Note for Muse — Short materials list (2026-12-22, v132, data unchanged at R21)
 
 Harsh: the first page lists so many materials that scrolling takes too long.

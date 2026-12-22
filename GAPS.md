@@ -14,10 +14,16 @@
 | 13 | A514 Grade B titanium in the -22 edition | 0.01–0.10 read in the A514-18 preview and a supplier table; the readable -22 extract did not show Table 1 | A514-22 Table 1 |
 | 14 | 7075, 5052 and 2024 (B209) impurity limits | Not in the app, so the checker does not score Si, Fe, Ti, Zn etc. for them | Two Aluminum Association / EN 573-3 reproductions |
 | 15 | 20MnV6 bar over 80 mm | Lucefin and Alok tables unclear for this band; other suppliers differ | A third supplier table that states the size band |
+| 16 | E235 hot-finished tube, EN 10297-1 | Only one readable table for E235 (Sicam) | A second table or the standard |
+| 17 | S355J2H wall over 80 to 120 mm, EN 10210-1 | Only one readable table above 80 mm (Sicam: 315 / 295 MPa) | EN 10210-1 Annex A or a second table |
+| 18 | S690QL over 150 to 200 mm, and CEV limits | The 2019 edition extends to 200 mm; no values read. CEV by thickness found in one source only | EN 10025-6:2019 Tables 3–5 |
+| 19 | Current editions of A106, A516, A216, A148 not checked | Rows hold -19a, -17, -21 and -20 values, labelled | ASTM store check, then a value-by-value read if newer |
+| 20 | A106 transverse elongation and thin-wall reductions; A106 Grade A | Not in the row or the checker | Add if needed |
 
 Closed 2026-12-21: 683-2 Si/Cu for five grades, 304/316 A240 residuals, C36000 lead (all two-sourced).
 Closed 2026-12-13: #14 (alloy typicals re-sourced to handbook + paired supplier data; unpaired rows removed), #3 (C95820 Sn ≤0.20), #5 (6061 B209 Fe/Mn/Ti), #9 (ISO 683-3:2022 Si ≤0.40), #13 (B650 classes).
 Closed 2026-12-12: EN 10305-1 edition (#8 part: 2016 text read, values match); #6 (C86300 already in the atlas, two-sourced).
 Proposed new scope (needs go-ahead, not a gap): ASTM F1941/F1941M fastener zinc thickness.
 Added 2026-12-21 (R21): E235, 17-4 PH intermediate and double-aged conditions, 38MnVS6, 20MnV6 (supplier data), ST52 search names.
-Proposed new scope 2026-12-21 (needs go-ahead): A106, A516, A216, A449 up to 1½ in.
+Added 2026-12-22 (R22): S690QL, A516 Grade 70, E355 hot-finished, S355J2H, A106 B/C, A216 WCB, A148.
+Proposed new scope (needs go-ahead): A449 up to 1½ in, EN 10088-3 stainless bar, ASTM A304 hardenability, ISO 4042, ASTM A350 LF2, ASTM A967.

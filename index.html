@@ -685,8 +685,18 @@ td.mwarn{color:var(--amber);font-weight:600}
 html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;filter:none!important}
 html.safe .starthere .sh-title{background:none!important;-webkit-text-fill-color:var(--teal)!important;color:var(--teal)!important}
 html.safe #view-browse > .controls,html.safe #view-compare .grid2{position:static!important}
-#safeNote{display:none}
-html.safe #safeNote{display:block;margin:10px 0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
+/* 2026-12-22 centred footer */
+footer{text-align:center;padding-top:24px;line-height:1.55}
+footer p{max-width:56ch;margin:14px auto 0;text-wrap:balance}
+.fkey{margin:0 auto;max-width:900px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.fkey dt{margin:0 0 5px}.fkey dd{margin:0 auto;max-width:36ch;text-wrap:balance}
+footer .datarev{margin:0;letter-spacing:0;font-size:inherit;font-family:inherit}
+footer .sister{margin:20px auto 0}
+footer .sister a{display:inline-block;padding:11px 20px;border:1px solid currentColor;border-radius:8px;text-decoration:none;font-weight:600}
+footer .sister span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+footer .stamp{font-family:var(--sans);font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);opacity:1;text-shadow:none;margin:20px auto 0}
+footer #safeNote{display:none}
+html.safe footer #safeNote{display:block;margin-top:12px;font-size:12.5px}
 </style>
 <style>
 /* ===== v118 motion system — engineered for iOS WebKit =====
@@ -1561,16 +1571,18 @@ header.top .sub{max-width:72ch}
 
 
 </main>
-<!-- FOOTER: publish-audited lines — the DATA REV line must match the DATAREV
-     constant in the script; the © line and maker's mark stay verbatim. -->
-<p id="safeNote">Safe display mode is on: animations and visual effects are off because an earlier load of this page did not finish. The data is the same. <a href="?safe=0">Turn safe mode off</a>.</p>
+<!-- FOOTER: centred, one block (2026-12-22, Harsh). The counts are written from DATAREV by the script. -->
 <footer>
-  <p><strong>Data status key.</strong> <strong>SPEC MIN</strong>: the guaranteed minimum (or specified range) from the governing standard's table. <strong>TYPICAL</strong>: a published typical value — not a guarantee and never a basis for acceptance or rejection. <strong>MANUFACTURER</strong>: the maker's own published data. Every value is two-source verified or flagged.</p>
-  <p>Section size matters: quenched and tempered properties drop in heavy sections, and GB/T 3077 minimums apply to 25 mm reference bars (15 mm for 20Mn2). A result below a specification minimum is a rejection; a result below a typical value is not.</p>
-  <p class="datarev">DATA REV 2026-12-21 R21 · 422 GRADE-CONDITION ROWS · 1338 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5</p>
-  <p class="sister">Need SPC, Gage R&amp;R, AQL, thread limits or unit and hardness converters? <a href="https://harsh3261.github.io/spc-tools/">Open SPC Tools →</a></p>
-  <p class="stamp">BUILT BY HARSH PATEL</p>
-  <p class="stamp">© 2026 Harsh Patel · All rights reserved</p>
+  <dl class="fkey">
+    <div><dt><span class="badge b-spec">SPEC MIN</span></dt><dd>Guaranteed minimum or range from the standard. A result below it is a rejection.</dd></div>
+    <div><dt><span class="badge b-typ">TYPICAL</span></dt><dd>Published typical value. Not a guarantee; never accept or reject on it.</dd></div>
+    <div><dt><span class="badge b-mfr">MANUFACTURER</span></dt><dd>The maker's own published data.</dd></div>
+  </dl>
+  <p>Quenched and tempered properties drop in heavy sections. GB/T 3077 minimums apply to 25 mm reference bars (15 mm for 20Mn2).</p>
+  <p>Every value is two-source verified or flagged.<br><span class="datarev" id="footRev"></span></p>
+  <p class="sister"><a href="https://harsh3261.github.io/spc-tools/">Open SPC Tools →</a><span>SPC, Gage R&amp;R, AQL, thread limits, converters</span></p>
+  <p class="stamp">Built by Harsh Patel · © 2026 · All rights reserved</p>
+  <p id="safeNote">Safe display mode is on because an earlier load did not finish. Animations are off; the data is the same. <a href="?safe=0">Turn it off</a></p>
 </footer>
 </div>
 
@@ -2383,11 +2395,12 @@ const EDWATCH=[
 /* ==== END DATA: EDWATCH ===================================================== */
 function edWatchOf(r){const k=(r.s||"")+" | "+editionOf(r);for(const e of EDWATCH){if(k.indexOf(e.m)>=0)return e.t;}return "";}
 /* ==== BEGIN DATA: DATAREV ===================================================
-   What: the data-revision line; must equal the footer's .datarev text.
+   What: the data-revision line; the footer shows the counts and date from it.
    Provenance: verified against published standards (two-source verified or flagged; decision log D1–D63) — DATA REV 2026-11-14 R6.
    Edit data only via a verified data change — never by hand-tuning numbers.
    Integrity: the sha256 of this literal is pinned in selftest/golden.json (run selftest/run.js). */
 const DATAREV="DATA REV 2026-12-21 R21 · 422 GRADE-CONDITION ROWS · 1338 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5";
+{const m=DATAREV.match(/REV (\S+ \S+) · (\d+) .*? · (\d+) /);if(m)document.getElementById("footRev").textContent=m[2]+" material rows · "+m[3]+" chemistry limits · "+m[1].replace(/-/g,"\u2011").replace(" ","\u00a0");}
 /* ==== END DATA: DATAREV ===================================================== */
 /* Intent: parseChem turns DATA's DISPLAY chemistry string into r.chemMap, which
    feeds the Browse chemistry table, the element filter and Compare only. The

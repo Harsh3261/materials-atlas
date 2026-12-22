@@ -1,3 +1,11 @@
+# Note for Muse — Footer redone (2026-12-22, v131, data unchanged at R21)
+
+Harsh asked for the bottom of the page to be consolidated and centred.
+- One centred block: status key with the real badges, section-size note, data line, SPC Tools button, one credit line, safe mode line last.
+- The two credit lines are now one: "Built by Harsh Patel · © 2026 · All rights reserved".
+- The footer's counts and date are written from DATAREV, so there is no second copy to update.
+sw.js → materials-atlas-v131-footer.
+
 # Note for Muse — Interchangeability in Compare (2026-12-22, v130, data unchanged at R21)
 
 Harsh asked for Compare to say whether two materials are interchangeable.

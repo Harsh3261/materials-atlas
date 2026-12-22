@@ -1,3 +1,14 @@
+# Note for Muse — Short materials list (2026-12-22, v132, data unchanged at R21)
+
+Harsh: the first page lists so many materials that scrolling takes too long.
+- The Materials page opens as 16 family lines. A family opens to one line per grade (conditions, yield range); a grade opens to its cards.
+  A grade with one row opens straight to its detail.
+- 12 results or fewer (LIST_FLAT): full cards, as before. More: grouped. A broad search keeps families closed, except the one with an exact match.
+- Sorting by strength lists cards in order inside each family, 20 at a time.
+- The family buttons show only while a search or filter is on; otherwise the list does that job.
+- Cards are built only when opened, so the first load puts 0 cards on the page instead of 422 (relevant to the 22 Nov iOS crash).
+sw.js → materials-atlas-v132-shortlist.
+
 # Note for Muse — Footer redone (2026-12-22, v131, data unchanged at R21)
 
 Harsh asked for the bottom of the page to be consolidated and centred.

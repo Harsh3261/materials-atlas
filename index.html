@@ -685,6 +685,25 @@ td.mwarn{color:var(--amber);font-weight:600}
 html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;filter:none!important}
 html.safe .starthere .sh-title{background:none!important;-webkit-text-fill-color:var(--teal)!important;color:var(--teal)!important}
 html.safe #view-browse > .controls,html.safe #view-compare .grid2{position:static!important}
+/* 2026-12-22 short materials list */
+.chips[hidden],#recentBox[hidden]{display:none!important}
+#results .famgrp>summary,#results .gradegrp>summary{cursor:pointer;list-style:none}
+#results .famgrp>summary::-webkit-details-marker,#results .gradegrp>summary::-webkit-details-marker{display:none}
+.famgrp>summary.famhead{display:flex;align-items:center;gap:10px;margin:0;padding-top:13px;padding-bottom:13px;border-bottom:1px solid var(--hair)}
+.famgrp>summary .famcount{margin-left:auto;white-space:nowrap}
+.famgrp>summary::after,.gradegrp>summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--muted);flex:none}
+.famgrp[open]>summary::after,.gradegrp[open]>summary::after{content:"−"}
+.famgrp[open]>.grpbody{padding:4px 0 16px}
+.gradegrp>summary{display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:center;padding:10px 4px 10px 12px;border-bottom:1px solid var(--hair)}
+.gradegrp>summary::after{grid-column:2;grid-row:1/4}
+.gl-g{font-weight:600;font-size:17px;overflow-wrap:anywhere}.gl-c,.gl-y{grid-column:1;font-size:13px;color:var(--muted)}
+.gl-y{color:var(--ink2)}
+.gradegrp[open]>.grpbody{padding:10px 0 6px}
+.morerows{min-height:44px;width:100%}
+@media(min-width:900px){
+  #results .famgrp>.grpbody,#results .gradegrp>.grpbody{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+  #results .gradegrp[open],#results .grpbody>details.card[open],.morerows{grid-column:1/-1}
+}
 /* 2026-12-22 centred footer */
 footer{text-align:center;padding-top:24px;line-height:1.55}
 footer p{max-width:56ch;margin:14px auto 0;text-wrap:balance}
@@ -3437,6 +3456,39 @@ function cardHTML(r,i,info){
     '<button class="copybtn" data-copy="'+i+'">Copy this row</button> <button class="copybtn" data-compare="'+i+'">+ Compare</button>'+(similarVals(r)?' <button class="copybtn" data-similar="'+i+'">Similar grades →</button>':'')+
     '<p class="src">Source: '+(editionOf(r)?esc(editionOf(r))+' · ':'')+esc(r.src)+'</p>'+(edWatchOf(r)?'<p class="src">Edition watch '+EDWATCH_DATE+': '+esc(edWatchOf(r))+'</p>':''))+'</details>';
 }
+/* Short list helpers (2026-12-22). LISTGRP holds the rows behind each closed line. */
+const LIST_FLAT=12, LIST_STEP=20, LISTGRP=[];
+function gradeLine(rs){
+  const r=rs[0].r,n=rs.length,ys=rs.map(x=>x.r.ym).filter(v=>typeof v==="number"),lo=Math.min(...ys),hi=Math.max(...ys);
+  const st=new Set(rs.filter(x=>typeof x.r.ym==="number").map(x=>x.r.st)),kind=st.size>1?" (mixed basis)":st.has("TYP")?" typical":st.has("MFR")?" supplier":" min";
+  const via=rs[0].info&&rs[0].info.via;
+  return '<span class="gl-g">'+esc(r.g)+'</span><span class="gl-c">'+(n===1?esc(r.c):n+" conditions or sizes")+(via?" · via "+esc(via):"")+'</span>'+
+    (ys.length?'<span class="gl-y">Yield '+(lo===hi?lo:lo+"–"+hi)+" MPa"+kind+'</span>':"");
+}
+function groupBody(id){
+  const G=LISTGRP[id];if(!G)return"";
+  if(!G.fam)return G.rows.map(({r,i,info})=>cardHTML(r,i,info)).join("");
+  if(G.flat){const shown=G.shown||LIST_STEP,rest=G.rows.length-shown;
+    return G.rows.slice(0,shown).map(({r,i,info})=>cardHTML(r,i,info)).join("")+(rest>0?'<button type="button" class="copybtn morerows" data-more="'+id+'">Show '+Math.min(rest,LIST_STEP)+' more of '+rest+'</button>':"");}
+  const by=new Map();G.rows.forEach(x=>{if(!by.has(x.r.g))by.set(x.r.g,[]);by.get(x.r.g).push(x);});
+  return [...by.values()].map(rs=>{const k=LISTGRP.push({rows:rs})-1,open=rs[0].rank===0&&rs[0].info&&$("q").value.trim()!=="";
+    return '<details class="gradegrp" data-grp="'+k+'"'+(open?" open":"")+'><summary>'+gradeLine(rs)+'</summary><div class="grpbody"'+(open?">"+groupBody(k):' data-empty="1">')+'</div></details>';}).join("");
+}
+function fillGroup(d){
+  const b=d&&d.querySelector(":scope > .grpbody[data-empty]");if(!b)return;
+  b.removeAttribute("data-empty");const id=+d.dataset.grp;b.innerHTML=groupBody(id);
+  /* a grade with one row opens straight to its detail */
+  if(!LISTGRP[id].fam&&LISTGRP[id].rows.length===1){const c=b.querySelector("details.card");fillDetail(c);c.open=true;}
+}
+/* open the lines that hold row i, and return its card */
+function revealRow(i){
+  const find=()=>document.querySelector('#results details.card[data-i="'+i+'"]');
+  for(let n=0;n<2&&!find();n++){
+    const d=[...document.querySelectorAll("#results details[data-grp]")].find(x=>x.querySelector(":scope > .grpbody[data-empty]")&&LISTGRP[+x.dataset.grp].rows.some(o=>o.i===i));
+    if(!d)break;fillGroup(d);}
+  const c=find();for(let p=c&&c.parentElement;p&&p.id!=="results";p=p.parentElement)if(p.tagName==="DETAILS")p.open=true;
+  return c;
+}
 /* Intent: render() filters DATA in a fixed order (family chip → standard →
    search → min yield → min tensile → element), sorts, then groups by family in
    DATA order. Rows whose yield is not a number never pass a min-yield filter.
@@ -3487,11 +3539,21 @@ function render(){
   let html="";
   const famOrder=[...new Set(DATA.map(r=>r.f))];
   if(hasQ){const best={};rows.forEach(x=>{best[x.r.f]=Math.min(best[x.r.f]??9,x.rank);});famOrder.sort((a,b)=>(best[a]??9)-(best[b]??9));}
+  /* 2026-12-22 · short list. Up to LIST_FLAT rows: full cards, as before. More: one line per family, one line per
+     grade inside it, and the cards only when a grade is opened (built on opening, see fillGroup). */
+  const filtered=hasQ||!!activeFam||!!std||!isNaN(minY)||!isNaN(minT)||!!el, flat=rows.length<=LIST_FLAT;
+  LISTGRP.length=0;
+  chips.hidden=!filtered;   /* unfiltered, the list itself is the family menu */
+  const fewGrades=new Set(rows.map(x=>x.r.g)).size<=30;   /* a broad search ("steel") keeps the families closed */
+  if(!filtered)$("count").textContent=DATA.length+" material rows in "+famOrder.length+" families. Open a family, or search.";
   famOrder.forEach(fam=>{
     const frows=rows.filter(({r})=>r.f===fam);
     if(!frows.length)return;
-    html+='<h3 class="famhead" data-fam="'+esc(fam)+'">'+esc(fam)+' <span class="famcount">· '+frows.length+' row'+(frows.length===1?"":"s")+'</span></h3>'+
-      frows.map(({r,i,info})=>cardHTML(r,i,info)).join("");
+    if(flat){html+='<h3 class="famhead" data-fam="'+esc(fam)+'">'+esc(fam)+' <span class="famcount">· '+frows.length+' row'+(frows.length===1?"":"s")+'</span></h3>'+
+      frows.map(({r,i,info})=>cardHTML(r,i,info)).join("");return;}
+    const ng=new Set(frows.map(x=>x.r.g)).size, id=LISTGRP.push({fam:true,rows:frows,flat:sort!=="grade"})-1, open=!!activeFam||(filtered&&fewGrades)||(hasQ&&frows.some(x=>x.rank===0));
+    html+='<details class="famgrp" data-grp="'+id+'"'+(open?" open":"")+'><summary class="famhead" data-fam="'+esc(fam)+'"><span>'+esc(fam)+'</span><span class="famcount">'+ng+' grade'+(ng===1?"":"s")+'</span></summary>'+
+      '<div class="grpbody"'+(open?">"+groupBody(id):' data-empty="1">')+'</div></details>';
   });
   $("results").innerHTML=rows.length?html:'<div class="empty">No rows match. Loosen the filters — or the combination may be deliberately withheld as unverified.</div>';
 }
@@ -3500,11 +3562,14 @@ function render(){
    opening; card buttons are handled here once. */
 $("results").addEventListener("click",ev=>{
   const sm=ev.target.closest("details.card > summary");if(sm)fillDetail(sm.parentElement);
+  const gs=ev.target.closest("details[data-grp] > summary");if(gs)fillGroup(gs.parentElement);
+  const mr=ev.target.closest("[data-more]");if(mr){const id=+mr.dataset.more;LISTGRP[id].shown=(LISTGRP[id].shown||LIST_STEP)+LIST_STEP;mr.closest(".grpbody").innerHTML=groupBody(id);return;}
   const b=ev.target.closest("[data-copy],[data-compare],[data-similar]");if(!b)return;ev.preventDefault();
   if(b.dataset.copy!==undefined)copyText(rowSummary(DATA[+b.dataset.copy]),b);
   else if(b.dataset.compare!==undefined)addToCompare(+b.dataset.compare,b);
   else findSimilar(+b.dataset.similar);});
-$("results").addEventListener("toggle",ev=>{if(ev.target.matches&&ev.target.matches("details.card")&&ev.target.open)fillDetail(ev.target);},true);
+$("results").addEventListener("toggle",ev=>{if(ev.target.matches&&ev.target.matches("details.card")&&ev.target.open)fillDetail(ev.target);
+  else if(ev.target.dataset&&ev.target.dataset.grp&&ev.target.open)fillGroup(ev.target);},true);
 /* 2026-11-15 · "Similar grades →" on a Browse card: the middle of each of the
    grade's RANGED chemistry limits (min and max both set) is sent to Identify,
    which tests it against every grade. Candidates contain all those values;
@@ -5222,7 +5287,7 @@ $("recentBox").addEventListener("click",ev=>{
   if(b.id==="recentClear"){LS.set("atlas.recent",[]);drawRecent();return;}
   const i=findRow(b.dataset.k);if(i===null)return;
   $("q").value=DATA[i].g;$("q").dispatchEvent(new Event("input",{bubbles:true}));
-  setTimeout(()=>{const c=document.querySelector('#results details.card[data-i="'+i+'"]');
+  setTimeout(()=>{const c=revealRow(i);
     if(c){c.open=true;c.scrollIntoView({block:"start",behavior:"smooth"});}},60);
 });
 drawRecent();

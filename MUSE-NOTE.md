@@ -1,3 +1,15 @@
+# Note for Muse — Conditions explained, passivation and fastener cards (2026-12-22, v135, DATA REV R24)
+
+Harsh did not know what 6061 T3 meant and asked for conditions to be explained, plus another search for the missing standards.
+- CONDX: one list of condition and temper codes in plain words. Shown on every material card, in Compare, as a hint when a code is searched
+  ("6061 T3", "BKS", "H1150"), and in full in Learn › Conditions glossary. Explanations only: no limits come from it. New conditions need an entry
+  if no pattern matches (every current row has one).
+- New coating cards: Passivation (ASTM A967-17 text) and Plated fasteners (F1941/F1941M-16 text, ISO 4042:2022 preview). Measuring is now card 11.
+- Learn › Hardenability: A304 bands for six H-steels from Gerdau's databook. ONE SOURCE, labelled, not used by the checker.
+- 5052 (B209) impurity limits added: B209M-04 text plus United Aluminum, Aalco (EN 573-3), BlueScope. 1473 limits.
+- F1941 salt spray hours left out: the only copy found was garbled.
+sw.js → materials-atlas-v135-conditions.
+
 # Note for Muse — Gap closing and stainless bar (2026-12-22, v134, DATA REV R23)
 
 Harsh gave the go-ahead to find and fill gaps. 19 new rows, 58 new limits (464 rows, 1468 limits). Two-source rule kept throughout.

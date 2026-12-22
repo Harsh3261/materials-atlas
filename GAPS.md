@@ -12,15 +12,14 @@
 | 11 | A572 Grade 65 second band upper limit (1¼ in vs 2 in in newer editions) | A572-21 sample shows a Gr 65 plate line to 2 in (C 0.23, Mn 1.65, Si 0.15–0.40) + SSAB lists 2.00 in; single readable copy; -25 not readable; WK94811 open | A572-25 Table 1/2 or a mill sheet citing -25 |
 | 12 | SAE J409 product-analysis variations | Not freely readable; J409_202107 abstract says tables were aligned with ASTM; checker applies ASTM A29 and says so | J409 copy or a reproduction + second source |
 | 13 | A514 Grade B titanium in the -22 edition | 0.01–0.10 read in the A514-18 preview and a supplier table; the readable -22 extract did not show Table 1 | A514-22 Table 1 |
-| 14 | 5052 (B209) impurity limits | Read in one text only (B209M-04: Si 0.25, Fe 0.40, Cu 0.10, Mn 0.10, Zn 0.10); 7075 and 2024 closed 2026-12-22 | One Aluminum Association / EN 573-3 reproduction |
 | 15 | 20MnV6 bar over 80 mm | Lucefin and Alok tables unclear for this band; other suppliers differ | A third supplier table that states the size band |
 | 18 | S690QL over 150 to 200 mm, and CEV limits | The 2019 edition extends to 200 mm; no values read. CEV by thickness found in one source only | EN 10025-6:2019 Tables 3–5 |
 | 19 | Newer editions not read: A106-26, A516-25, A216-26, A148-24, A350-26, EN 10088-3:2023 | Paywalled; rows hold the editions named on each card | Each new edition or a redline, value by value |
 | 20 | A106 transverse elongation and thin-wall reductions; A106 Grade A | Not in the row or the checker | Add if needed |
 | 21 | A449 ¼ to 1½ in | Tensile (120 / 105 ksi) and hardness found; yield (92 / 81 ksi) read in one source only. J429 Grade 5 rows already give the same strengths | A449-14 Table 5 or a second reproduction |
-| 22 | ASTM F1941 fastener plating card | Thickness classes read in one supplier table; embrittlement clause seen only in part | F1941/F1941M-16(2025) text |
-| 23 | ASTM A967 passivation card | Citric 1–3 read in one summary; nitric methods not read. A967/A967M-25 is current | A967-25 or -17 text |
-| 24 | ASTM A304 hardenability bands, ISO 4042 | Not researched yet: large tables, need the documents | A304 and ISO 4042 PDFs |
+| 22 | F1941 salt spray hours (Annex A1) | One garbled copy | A clean F1941/F1941M-16 copy + a second source |
+| 23 | A967/A967M-25 | Card holds the -17 text; -25 is current and not read | A967-25 or a redline |
+| 24 | ASTM A304 H-bands: second source | Learn table is from Gerdau only, labelled ONE SOURCE; Steel Dynamics Bar Book has the same tables but its site could not be fetched | SDI Bar Book or A304 tables, value by value |
 | 25 | A350 LF2 elongation basis | Sources give 22 % without naming the specimen (strip or round) | A350 Table 2 |
 
 Closed 2026-12-21: 683-2 Si/Cu for five grades, 304/316 A240 residuals, C36000 lead (all two-sourced).

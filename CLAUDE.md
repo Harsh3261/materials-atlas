@@ -26,6 +26,10 @@ These rules are standing. They apply to every session and override convenience.
 5. Bump the cache name in sw.js on every publish. Bump DATAREV when DATA rows change.
 6. Prepend an entry to MUSE-NOTE.md: what changed, sources, the values, named gaps, and flags for Satureday.
 7. Update GAPS.md (close filled gaps; add new ones).
+   Run the tests first: in `tests/`, `npm ci`, then `BASE=http://localhost:8765/ CHROME=/usr/bin/google-chrome node data-check.mjs`
+   and the same for `atlas-test.mjs`. GitHub runs both on every push, with Safari's engine too
+   (.github/workflows/test-and-publish.yml). Add a test when you fix a bug. Fix the data, never the check, to make it pass;
+   a deliberate exception goes in KNOWN with its reason.
 8. Commit and push: `git -c push.negotiate=true push origin HEAD:main`.
 
 ## Flags to raise rather than decide

@@ -1,3 +1,13 @@
+# Note for Muse — Share result, and tests on every update (2026-12-23, v143, DATA REV R27)
+
+- Cert check: "Share result" under the verdict opens an editable message (nonconformance / please confirm / partial / pass). It says first when a check is partial,
+  always says whether strength was checked, and a strength fail (from the pasted cert or the mechanicals step) makes it a nonconformance. "Copy check result" removed;
+  "Copy check summary" is now "Copy full report" and carries a strength line.
+- tests/: data-check.mjs (min/max order, MPa vs ksi, card vs checker, source, edition, a tensile max left in a note) and atlas-test.mjs. GitHub runs both on every push.
+  The site is held back on a failure only after Settings > Pages > Source is set to "GitHub Actions"; until then a push still publishes straight away.
+- Cards: A36 Si ≤0.40 and A572 Nb ≤0.05, V ≤0.15 are now shown. The checker already scored them; no limit changed.
+sw.js → materials-atlas-v143-share.
+
 # Note for Muse — Report date uses the local day (2026-12-22, v142, DATA REV R26)
 
 - The chemistry and mechanical reports took the date from UTC, so any check after 7 or 8 pm in Ontario carried the next day's date. Use localDay(), not toISOString(), for a date a person reads.

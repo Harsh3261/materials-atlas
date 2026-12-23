@@ -621,6 +621,7 @@ a{color:var(--teal)}
 @media(min-width:760px){.svrow{grid-template-columns:150px 1fr auto auto;align-items:center}}
 .svw{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .svd{font-weight:700;font-size:13px}.svd.good{color:var(--green)}.svd.bad{color:var(--red)}.svd.warn{color:var(--amber)}
+.shlbl{display:block;font-size:13px;margin:8px 0 4px}#shText{width:100%;box-sizing:border-box;font-size:16px;line-height:1.4}
 .svb{display:flex;gap:6px}.svb .copybtn{margin:0;min-height:40px}
 #printReport{display:none}
 @media print{
@@ -2063,16 +2064,16 @@ const DATA=[
 {f:"Copper alloy",g:"C36000",s:"ASTM B16 (rod/bar)",eq:"UNS C36000 · EN CW603N near-equiv",form:"Rod / bar",c:"O60 soft annealed — 1 in and under",chem:"Cu 60.0–63.0; Pb 2.5–3.0; Fe ≤0.35; Zn remainder",ym:138,yk:20,yb:"min-spec (0.5% extension under load)",tm:331,tk:48,el:"15%",hd:"—",n:"Same alloy as the H02 row: annealed temper drops the tensile minimum 55 → 48 ksi and is chosen for forming — temper is a purchasing decision.",src:"ASTM B16 Table 2 (open full text; two editions agreeing)",st:"SPEC"},
 {f:"Copper alloy",g:"C11000",s:"ASTM B152 (sheet/strip/plate) — typicals only",eq:"UNS C11000 · EN CW004A (Cu-ETP) · JIS C1100",form:"Sheet / strip / plate",c:"O60 soft annealed",chem:"Cu ≥99.90 (incl. Ag); O ≤0.04",ym:69,yk:10,yb:"typical",tm:220,tk:32,el:"45%",hd:"HB 42 (typical)",n:"TYPICALS ONLY: B152's own tensile requirements could not be reproduced to two-source standard, so spec-minimum rows for C11000 are withheld as unverified. Do not use for acceptance.",src:"CDA alloy data for UNS C11000 as republished (round 2)",st:"TYP"},
 {f:"Copper alloy",g:"C11000",s:"ASTM B152 (sheet/strip/plate) — typicals only",eq:"UNS C11000 · EN CW004A (Cu-ETP) · JIS C1100",form:"Sheet / strip / plate",c:"H02 half-hard",chem:"Cu ≥99.90 (incl. Ag); O ≤0.04",ym:276,yk:40,yb:"typical",tm:310,tk:45,el:"15%",hd:"HB 90 (typical)",n:"TYPICALS ONLY — same withholding as the O60 row. Temper naming: the temper code on the cert governs, not the description — H02 means different tempers in different product lines.",src:"CDA alloy data for UNS C11000 as republished (round 2)",st:"TYP"},
-{f:"Plate",g:"A36",s:"ASTM A36/A36M-19",eq:"EN S235JR approx · GB Q235 approx · CSA 300W-class approx",form:"Plate / bar / shapes",c:"As rolled",chem:"C ≤0.25 to 1½ in plate (0.26/0.27/0.29 above); Mn ≤1.20 (plate: no requirement to ¾ in, 0.80–1.20 to 2½ in, 0.85–1.20 above); P ≤0.040; S ≤0.050 (plate over 15 in wide: P and S ≤0.030)",ym:250,yk:36,yb:"min-spec",tm:"400–550",tk:"58–80",el:"20% (8-in gauge; 23% in 2-in)",hd:"—",n:"The baseline structural plate. Elongation basis differs by gauge length — 20% is the 8-in figure. Actual mill yield typically runs well above 36 ksi; the minimum is the guarantee. A36-19 Table 3: plates over 15 in wide carry tighter P ≤0.030 · S ≤0.030.",src:"ASTM A36 minimums via multiple agreeing structural-steel references",st:"SPEC"},
+{f:"Plate",g:"A36",s:"ASTM A36/A36M-19",eq:"EN S235JR approx · GB Q235 approx · CSA 300W-class approx",form:"Plate / bar / shapes",c:"As rolled",chem:"C ≤0.25 to 1½ in plate (0.26/0.27/0.29 above); Mn ≤1.20 (plate: no requirement to ¾ in, 0.80–1.20 to 2½ in, 0.85–1.20 above); P ≤0.040; S ≤0.050 (plate over 15 in wide: P and S ≤0.030); Si ≤0.40",ym:250,yk:36,yb:"min-spec",tm:"400–550",tk:"58–80",el:"20% (8-in gauge; 23% in 2-in)",hd:"—",n:"The baseline structural plate. Elongation basis differs by gauge length — 20% is the 8-in figure. Actual mill yield typically runs well above 36 ksi; the minimum is the guarantee. A36-19 Table 3: plates over 15 in wide carry tighter P ≤0.030 · S ≤0.030.",src:"ASTM A36 minimums via multiple agreeing structural-steel references",st:"SPEC"},
 {f:"Plate",g:"44W (300W)",s:"CSA G40.21-13 (reaffirmed 2023)",eq:"ASTM A572 Gr 50-class approx (not identical)",form:"Plate / bar / shapes",c:"As rolled",chem:"C ≤0.22; Mn 0.50–1.50; P ≤0.04; S ≤0.05; Si ≤0.40",ym:300,yk:44,yb:"min-spec (to 2.5 in thick)",tm:"450–620",tk:"65–90",el:"20% (8-in gauge)",hd:"—",n:"44W = 300W (44 ksi = 300 MPa class). Yield steps down to 40 ksi above 2.5–4 in. W = weldable; WT adds notch toughness — do not substitute silently. Tensile range 65–90 ksi adopted from the abridged CSA table + second catalogue over summaries printing 65–85.",src:"Portland Bolt abridged CSA G40.21 table + Brunswick Steel catalogue (agreeing)",st:"SPEC",tag:"REAFFIRMED 2023"},
 {f:"Plate",g:"350W (50W)",s:"CSA G40.21-13 (reaffirmed 2023)",eq:"ASTM A572 Gr 50-class approx (not identical)",form:"Plate / bar / shapes",c:"As rolled",chem:"C ≤0.23; Mn 0.50–1.50; P ≤0.04; S ≤0.05; Si ≤0.40",ym:350,yk:50,yb:"min-spec (to 2.5 in thick)",tm:"450–650",tk:"65–95",el:"22% (2-in; 19% in 8-in)",hd:"—",n:"350W = 50W (350 MPa = 50 ksi class) — the common Canadian structural grade for frames and bases. Yield steps down to 46 ksi above 2.5–4 in. W = weldable; WT adds notch toughness — do not substitute silently. Si 0.15–0.40% is required over 40 mm thick unless the steel is aluminium-killed by agreement.",src:"ArcelorMittal Table 11 (CSA G40.21-13/-14) + Portland Bolt abridged CSA table (agreeing)",st:"SPEC",tag:"REAFFIRMED 2023"},
 {f:"Plate",g:"350A (50A)",s:"CSA G40.21-13 (reaffirmed 2023)",eq:"ASTM A588-class weathering approx (not identical)",form:"Plate / bar / shapes",c:"As rolled",chem:"C ≤0.20; Mn 0.75–1.35; P ≤0.03; S ≤0.04; Si 0.15–0.50; Cr ≤0.70; Ni ≤0.90; Cu 0.20–0.60",ym:350,yk:50,yb:"min-spec",tm:"480–650",tk:"70–95",el:"21% (2-in; 19% in 8-in)",hd:"—",n:"350A = 50A — the atmospheric corrosion-resistant (weathering) counterpart of 350W: Cu/Cr/Ni alloying grows the self-protecting patina, and Cr+Ni combined must total ≥0.40%. Same 350 MPa yield class; the tensile floor is higher (480 MPa). A is about corrosion, not toughness — AT is the notch-tough version. Mn may rise to 1.60% if C + Mn/6 ≤ 0.43%.",src:"ArcelorMittal Table 11 (CSA G40.21-13/-14) + Portland Bolt abridged CSA table (agreeing)",st:"SPEC",tag:"REAFFIRMED 2023"},
-{f:"Plate",g:"A572 Grade 50",s:"ASTM A572",eq:"EN S355 approx · GB Q355 approx · CSA 50W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.23; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:345,yk:50,yb:"min-spec",tm:450,tk:65,el:"21% (2-in; 18% in 8-in)",hd:"—",n:"39% more yield than A36 at similar weldability — the usual step-up structural plate. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 minimums via multiple agreeing structural-steel references",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 42",s:"ASTM A572",eq:"EN S275 approx · GB Q295 approx · CSA 300W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.21; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:290,yk:42,yb:"min-spec",tm:415,tk:60,el:"24% (2-in; 20% in 8-in)",hd:"—",n:"The entry HSLA grade — the first step above A36, at 42 ksi yield. Plates and bars to 6 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 55",s:"ASTM A572",eq:"Between EN S355 and S420 · no exact twin",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.25; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:380,yk:55,yb:"min-spec",tm:485,tk:70,el:"20% (2-in; 17% in 8-in)",hd:"—",n:"Plates and bars to 2 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 60",s:"ASTM A572",eq:"EN S420 approx · CSA 400W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:415,yk:60,yb:"min-spec",tm:520,tk:75,el:"18% (2-in; 16% in 8-in)",hd:"—",n:"Plates and bars to 1¼ in, shape flanges to 2 in. The spec aims Grades 60/65 at riveted or bolted bridge construction; welded use is for other applications. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 65 (≤½ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars ≤1/2 in, shape flanges ≤1 in",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (alt: C ≤0.21 with Mn ≤1.65; type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thin band. Table 2 splits Grade 65 chemistry by thickness — this row is the ≤½-in band; the standard also permits an alternative C ≤0.21 / Mn ≤1.65 chemistry here. Sheet piling is not available in Grade 65. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
-{f:"Plate",g:"A572 Grade 65 (>½–1¼ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars >1/2–1¼ in, shape flanges >1–2 in",chem:"C ≤0.23; Mn ≤1.65; Si ≤0.40; P ≤0.030; S ≤0.030 (type-dependent Nb/V/Ti additions)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thick band: the carbon cap tightens to 0.23 and manganese rises to 1.65 max. The checker scores this band at its own limits (C ≤0.23, Mn ≤1.65). Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 50",s:"ASTM A572",eq:"EN S355 approx · GB Q355 approx · CSA 50W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.23; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030; Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:345,yk:50,yb:"min-spec",tm:450,tk:65,el:"21% (2-in; 18% in 8-in)",hd:"—",n:"39% more yield than A36 at similar weldability — the usual step-up structural plate. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 minimums via multiple agreeing structural-steel references",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 42",s:"ASTM A572",eq:"EN S275 approx · GB Q295 approx · CSA 300W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.21; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030; Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:290,yk:42,yb:"min-spec",tm:415,tk:60,el:"24% (2-in; 20% in 8-in)",hd:"—",n:"The entry HSLA grade — the first step above A36, at 42 ksi yield. Plates and bars to 6 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 55",s:"ASTM A572",eq:"Between EN S355 and S420 · no exact twin",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.25; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030; Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:380,yk:55,yb:"min-spec",tm:485,tk:70,el:"20% (2-in; 17% in 8-in)",hd:"—",n:"Plates and bars to 2 in thick. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 60",s:"ASTM A572",eq:"EN S420 approx · CSA 400W-class approx",form:"Plate / shapes",c:"As rolled (HSLA)",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030; Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:415,yk:60,yb:"min-spec",tm:520,tk:75,el:"18% (2-in; 16% in 8-in)",hd:"—",n:"Plates and bars to 1¼ in, shape flanges to 2 in. The spec aims Grades 60/65 at riveted or bolted bridge construction; welded use is for other applications. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 65 (≤½ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars ≤1/2 in, shape flanges ≤1 in",chem:"C ≤0.26; Mn ≤1.35; Si ≤0.40; P ≤0.030; S ≤0.030 (alt: C ≤0.21 with Mn ≤1.65); Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thin band. Table 2 splits Grade 65 chemistry by thickness — this row is the ≤½-in band; the standard also permits an alternative C ≤0.21 / Mn ≤1.65 chemistry here. Sheet piling is not available in Grade 65. Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
+{f:"Plate",g:"A572 Grade 65 (>½–1¼ in)",s:"ASTM A572",eq:"EN S460 approx · CSA 480W-class approx",form:"Plate / shapes",c:"As rolled (HSLA) — plates/bars >1/2–1¼ in, shape flanges >1–2 in",chem:"C ≤0.23; Mn ≤1.65; Si ≤0.40; P ≤0.030; S ≤0.030; Nb ≤0.05; V ≤0.15 (type-dependent, as is Ti)",ym:450,yk:65,yb:"min-spec",tm:550,tk:80,el:"17% (2-in; 15% in 8-in)",hd:"—",n:"Top A572 grade, thick band: the carbon cap tightens to 0.23 and manganese rises to 1.65 max. The checker scores this band at its own limits (C ≤0.23, Mn ≤1.65). Exactly one alloy Type (1/2/3/5) applies per PO.",src:"ASTM A572 standard texts (-07/-12) + current-edition reproductions for P/S",st:"SPEC"},
 {f:"Plate",g:"A514 (Grade B basis)",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered",chem:"C 0.12–0.21; Mn 0.70–1.00; P ≤0.030; S ≤0.030; Si 0.20–0.35; Cr 0.40–0.65; Mo 0.15–0.25; V 0.03–0.08; Ti 0.01–0.10; B 0.0005–0.005",ym:690,yk:100,yb:"min-spec",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"Grade B is only made up to 1¼ in thick. Titanium is 0.01–0.10 % in the current table; the -05 edition printed 0.01–0.04 %. The lower 90 ksi yield band over 2½ in applies to Grades E, P and Q, not to this grade. Flame-cut edge warning: cut heat over-tempers the edge — the HAZ is no longer 100-ksi material.",src:"ASTM A514 minimums via multiple agreeing structural-steel references; Ti from the A514-18 Table 1 preview + a plate supplier table, verified 2026-12-21",st:"SPEC"},
 {f:"Plate",g:"A514 Grade A",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered",chem:"C 0.15–0.21; Mn 0.80–1.10; Si 0.40–0.80; Cr 0.50–0.80; Mo 0.18–0.28; Zr 0.05–0.15; B ≤0.0025; P ≤0.030; S ≤0.030",ym:690,yk:100,yb:"min-spec (to 2.5 in)",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"The zirconium-bearing grade (Zr may be replaced by cerium) — and, like Grade B, capped at 1¼ in thick; the family's thick-plate grades are E, P and Q. Reduction of area ≥40% (flat specimen) / 50% (round). Table 2 prints HBW 235–293 for the ≤3/4-in band — the hardness-acceptance route for plates ≤3/8 in (§7.2).",src:"ASTM A514/A514M-22 Tables 1–2 (standard text; -05 text agreeing)",st:"SPEC"},
 {f:"Plate",g:"A514 Grade E",s:"ASTM A514/A514M-22",eq:"T-1 class · EN S690QL approx",form:"Plate",c:"Quenched and tempered — t ≤2½ in [65 mm]",chem:"C 0.12–0.20; Mn 0.40–0.70; Si 0.20–0.40; Cr 1.40–2.00; Mo 0.40–0.60; Ti 0.01–0.10; B 0.001–0.005; P ≤0.030; S ≤0.030",ym:690,yk:100,yb:"min-spec (to 2.5 in)",tm:"760–895",tk:"110–130",el:"18%",hd:"—",n:"The high-chromium grade (1.40–2.00% Cr) and one of only three grades rated to 6 in thick. Vanadium may substitute for part or all of the titanium, 1:1. Reduction of area ≥40% (flat specimen) / 50% (round). Table 2 prints HBW 235–293 for the ≤3/4-in band (§7.2 hardness route, plates ≤3/8 in).",src:"ASTM A514/A514M-22 Tables 1–2 (standard text; -05 text agreeing)",st:"SPEC"},
@@ -2562,7 +2563,7 @@ function edWatchOf(r){const k=(r.s||"")+" | "+editionOf(r);for(const e of EDWATC
    Provenance: verified against published standards (two-source verified or flagged; decision log D1–D63) — DATA REV 2026-11-14 R6.
    Edit data only via a verified data change — never by hand-tuning numbers.
    Integrity: the sha256 of this literal is pinned in selftest/golden.json (run selftest/run.js). */
-const DATAREV="DATA REV 2026-12-22 R26 · 464 GRADE-CONDITION ROWS · 1473 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5";
+const DATAREV="DATA REV 2026-12-23 R27 · 464 GRADE-CONDITION ROWS · 1473 CHEMISTRY LIMITS · TWO-SOURCE VERIFIED OR FLAGGED · LOG D1–D63 + WAVES 3–5";
 {const m=DATAREV.match(/REV (\S+ \S+) · (\d+) .*? · (\d+) /);if(m)document.getElementById("footRev").textContent=m[2]+" material rows · "+m[3]+" chemistry limits · "+m[1].replace(/-/g,"\u2011").replace(" ","\u00a0");}
 /* ==== END DATA: DATAREV ===================================================== */
 /* Intent: parseChem turns DATA's DISPLAY chemistry string into r.chemMap, which
@@ -4492,8 +4493,75 @@ function buildQualReport(){
     L.push("Dataset: "+chemLimitCount(ent)+" element limits · "+ent.std+" (verified chemistry dataset embedded in this atlas)",
       "","No check has been run yet for this grade — enter cert values and run the check first.","","Disposition: NOT EVALUATED — NO CHECK RUN");
   }
+  if(lastCheck&&lastCheck.key===chkGrade.value){const m=strengthResults();
+    L.push("Strength (not part of the disposition above): "+(m.rows.length?m.rows.map(x=>x.name+" "+x.cert+" vs "+x.spec+" "+x.res).join("; "):"not checked"));}
   L.push("",DATAREV,"","Checked by: ____________");
   return L.join("\n");
+}
+/* 2026-12-23 · SHARE RESULT. A short message for an NCR or a supplier email.
+   Rules: say "not fully checked" first; never call a result good without saying
+   whether strength was checked; a strength failure makes the message a
+   nonconformance even when the chemistry passes. */
+function strengthResults(){
+  const plain=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent.trim();};
+  const m=typeof mechLast!=="undefined"?mechLast:null;
+  if(m&&chkRow&&m.r.g===chkRow.g&&m.r.s===chkRow.s&&m.lines.some(x=>x.cert!=="—"))
+    return {std:m.L.basis,cond:m.r.c,disp:m.disp,flags:m.flags,rows:m.lines.filter(x=>x.cert!=="—").map(x=>({name:x.name,spec:plain(x.spec),cert:x.cert,res:x.cls==="pass"?"PASS":x.cls==="fail"?"FAIL":"NOT SCORED"}))};
+  const rows=[...document.querySelectorAll("#chkOut .mechtbl tbody tr")].map(t=>{const c=t.children,k=c[3].className;
+    return {name:c[0].textContent,spec:c[1].textContent,cert:c[2].textContent,res:k==="pass"?"PASS":k==="fail"?"FAIL":"NOT SCORED"};});
+  return {std:chkRow?chkRow.s:"",cond:chkRow?chkRow.c:"",disp:"",flags:[],rows};
+}
+function buildShare(heat,po){
+  if(!lastCheck||!chkRow||lastCheck.key!==chkGrade.value)return null;
+  const r=chkRow,c=lastCheck,ent=chkEnt,m=strengthResults(),product=$("chkBasis").value==="product",mfr=r.st==="MFR";
+  const cf=c.lines.filter(x=>x.res==="FAIL"),mf=m.rows.filter(x=>x.res==="FAIL"),q=c.lines.filter(x=>/^CONFIRM/.test(x.res));
+  const badUnits=/^CHECK THE/.test(m.disp),short=t=>String(t).replace(/\s*\([^)]*\)\s*$/,"");
+  const partial=c.missing.length>0,L=[];
+  const what=r.g+(heat?", heat "+heat:"")+(po?", PO "+po:"");
+  const kind=cf.length||mf.length?"fail":q.length||badUnits?"confirm":partial?"partial":"ok";
+  const title={fail:"Nonconformance: ",confirm:"Please confirm: ",partial:"Partial cert check: ",ok:"Cert chemistry check: "}[kind]+what;
+  if(c.demo)L.push("EXAMPLE VALUES, NOT A REAL CERT","");
+  if(partial)L.push("NOT FULLY CHECKED: "+c.checked+" of "+c.total+" elements entered. Not checked: "+c.missing.join(", ")+".","");
+  L.push(title,"");
+  const lims=(mfr?"the maker's published limits for "+r.g+" (no governing standard)":short(ent.std));
+  const fail=x=>"- "+x.el+": cert "+x.val.replace(/%$/," %")+", limit "+x.spec+(product&&x.why?" (heat range; "+x.why.replace(/^.*? — /,"")+")":"");
+  const mfail=x=>"- "+x.name+": cert "+x.cert+", limit "+x.spec;
+  const ask=x=>"- "+x.el+": cert "+x.val.replace(/%$/," %")+", "+x.res.replace(/^CONFIRM — /,"");
+  if(kind==="fail"){
+    if(cf.length)L.push("The cert reports chemistry outside "+lims+":",...cf.map(fail));
+    if(mf.length){if(cf.length)L.push("");L.push("The cert reports strength values outside "+short(m.std)+", "+m.cond+":",...mf.map(mfail));}
+    if(q.length)L.push("","Also to confirm:",...q.map(ask));
+  }else if(kind==="confirm"){
+    if(q.length)L.push("Before we accept this cert against "+lims+", please confirm:",...q.map(ask),"","No entered chemistry value is outside the limits.");
+    if(badUnits)L.push((q.length?"":"Please check the strength values on this cert: ")+m.disp.replace(/^[^—]*— /,""));
+  }else L.push((partial?"The values entered are":"All "+c.total+" elements with limits were checked and are")+" within "+lims+".");
+  const mp=m.rows.filter(x=>x.res==="PASS").map(x=>x.name.toLowerCase()),mn=m.rows.filter(x=>x.res==="NOT SCORED").map(x=>x.name.toLowerCase());
+  L.push("",!m.rows.length?"Strength was not checked."
+    :"Strength: "+[mp.length&&!badUnits?mp.join(", ")+" within limits":"",mf.length?mf.map(x=>x.name.toLowerCase()).join(", ")+" out of limits":"",mn.length?mn.join(", ")+" not scored":"",badUnits?"values need checking":""].filter(Boolean).join("; ")+" ("+m.cond+").");
+  L.push("Checked "+localDay()+", "+(product?"product":"heat")+" analysis. Limits are from reference data; the standard edition on the PO governs.");
+  return {title,text:L.join("\n"),kind};
+}
+function openShare(){
+  const box=$("shareBox"),btn=$("chkShare");
+  if(!box.hidden){box.hidden=true;btn.setAttribute("aria-expanded","false");return;}
+  const v=id=>$(id)?esc($(id).value):"";
+  box.innerHTML='<p class="savebox-t">Share this result</p><div class="savegrid"><label>Heat / lot no.<input id="shHeat" autocomplete="off" value="'+v("svHeat")+'"></label><label>PO no.<input id="shPo" autocomplete="off" value="'+v("svPo")+'"></label></div>'+
+    '<label for="shText" class="shlbl">Message (you can edit it)</label><textarea id="shText" rows="12"></textarea>'+
+    (navigator.share?'<button type="button" class="copybtn" id="shSend">Send…</button> ':"")+'<button type="button" class="copybtn" id="shCopy">Copy message</button>';
+  box.hidden=false;btn.setAttribute("aria-expanded","true");
+  drawShare(true);
+  $("shText").addEventListener("input",()=>{box.dataset.edited="1";});
+  [["shHeat","svHeat"],["shPo","svPo"]].forEach(([a,b])=>$(a).addEventListener("input",()=>{if($(b))$(b).value=$(a).value;drawShare(false);}));
+  $("shCopy").addEventListener("click",e=>copyText($("shText").value,e.target));
+  if($("shSend"))$("shSend").addEventListener("click",()=>{const m=buildShare($("shHeat").value.trim(),$("shPo").value.trim());
+    navigator.share({title:m?m.title:"Cert check",text:$("shText").value}).catch(e=>{if(e&&e.name!=="AbortError")copyText($("shText").value,$("shSend"));});});
+}
+/* force: rebuild even if the user edited the text (the result itself changed) */
+function drawShare(force){
+  const box=$("shareBox");if(!box||box.hidden||!$("shText"))return;
+  if(!force&&box.dataset.edited)return;
+  const m=buildShare($("shHeat").value.trim(),$("shPo").value.trim());if(!m)return;
+  $("shText").value=m.text;delete box.dataset.edited;
 }
 /* Stage 2.1: the moment anything a check was based on changes — a field
    value, the grade, the basis, the mode — the previous result is void:
@@ -5095,7 +5163,7 @@ $("chkRun").addEventListener("click",()=>{
     const cf=chkConfirm(chkRow,e,val,v);
     if(cf){confirms++;repLines.push({el:e,val:val+"%",spec:fmtRange(v),res:"CONFIRM — "+cf});rows.push("<tr><td><strong>"+e+"</strong></td><td class='num'>"+fmtRange(v)+"</td><td class='num'>"+val+"</td><td>"+vSym("warn")+"CONFIRM — "+esc(cf)+"</td></tr>");return;}
     if(!ok)fails++;
-    repLines.push({el:e,val:val+"%",spec:fmtRange(v)+(fd.cap?" · "+fd.cap:""),res:(ok?"PASS":"FAIL")});
+    repLines.push({el:e,val:val+"%",spec:fmtRange(v)+(fd.cap?" · "+fd.cap:""),res:(ok?"PASS":"FAIL"),why:ok?"":why});
     rows.push("<tr><td><strong>"+e+"</strong></td><td class='num'>"+fmtRange(v)+"</td><td class='num'>"+val+"</td><td class='"+(ok?"pass":"fail")+"'>"+vSym(ok?"pass":"fail")+(ok?"PASS":"FAIL")+" — "+why+(fd.cap?" · "+fd.cap:"")+gaugeHTML(v,val,ok)+"</td></tr>");
   });
   /* B505 sum rule (Table 11): scored only when it can be computed in full
@@ -5130,9 +5198,9 @@ $("chkRun").addEventListener("click",()=>{
     :fails===0&&confirms?'<div class="verdict v-none">▲ NOTHING OUT OF RANGE, BUT '+confirms+' VALUE'+(confirms>1?'S':'')+' TO CONFIRM — '+esc(chkRow.g)+" ("+esc(chkRow.s)+")</div>"
     :fails===0?'<div class="verdict v-pass">'+(missing.length?"▲":"✓")+' '+(checked>0?'ALL '+checked+' CHECKED ELEMENTS':'SUM RULE')+' WITHIN RANGE — '+esc(chkRow.g)+" ("+esc(chkRow.s)+")</div>"
     :'<div class="verdict v-fail">✕ '+fails+" CHECK"+(fails>1?"S":"")+" OUT OF RANGE — "+esc(chkRow.g)+" ("+esc(chkRow.s)+")</div>";
-  $("chkOut").innerHTML=verdict+"<table><tr><th>Element</th><th class='num'>Spec</th><th class='num'>Cert value %</th><th>Result</th></tr>"+rows.join("")+"</table>"+
+  $("chkOut").innerHTML=verdict+(checked>0||sumScored?'<button type="button" class="copybtn" id="chkShare" aria-expanded="false" aria-controls="shareBox" style="margin:0 0 10px">Share result</button><div class="savebox" id="shareBox" hidden></div>':"")+"<table><tr><th>Element</th><th class='num'>Spec</th><th class='num'>Cert value %</th><th>Result</th></tr>"+rows.join("")+"</table>"+
     ($("chkBasis").value==="product"?(paTableFor(chkRow)?'<p class="note">Product analysis: values outside the heat range were re-judged against '+PATOL[paTableFor(chkRow)].std+' (ASTM A29-05/-12 text; A29-26 current). Product tolerances are not used to judge the heat analysis itself.</p>':'<p class="note">Checked against heat-analysis ranges. No product-analysis variation table is held for this standard — confirm the governing standard\'s permitted variations before rejecting on a marginal miss.</p>'):"")+
-    '<button class="copybtn" id="chkCopy">Copy check result</button> <button class="copybtn" id="chkReport">Copy check summary</button>'+
+    '<button class="copybtn" id="chkReport">Copy full report</button>'+
     ' <button class="copybtn" id="chkMatchAll">Find grades matching these values →</button>'+certMechHTML($("chkPaste").value,chkRow);
   /* 2026-11-15 · from a Verify result straight to Identify: the values just
      checked are tested against every grade (e.g. a "4140" cert failing Mn
@@ -5149,11 +5217,7 @@ $("chkRun").addEventListener("click",()=>{
       window.scrollTo({top:o.getBoundingClientRect().top+(window.scrollY||0)-navTop-8,behavior:"smooth"});},60);
   });
   const rp=$("chkReport");if(rp)rp.addEventListener("click",e=>copyText(buildQualReport(),e.target));
-  const cp=$("chkCopy");if(cp)cp.addEventListener("click",e=>{
-    const txt=[chkRow.g+" chemistry check vs "+chkRow.s+" ("+$("chkBasis").value+" analysis)",
-      ...lastCheck.lines.map(x=>x.el+": cert "+x.val+" vs spec "+x.spec+" — "+x.res),
-      fails===0&&confirms?"Verdict: nothing out of range, "+confirms+" value(s) to confirm":fails===0&&checked>0?"Verdict: all checked values within range":"Verdict: "+fails+" check(s) out of range / "+checked+" elements checked"].join("\n");
-    copyText(txt,e.target);});
+  const sb=$("chkShare");if(sb)sb.addEventListener("click",openShare);
 });
 chkSetup();
 
@@ -5914,6 +5978,8 @@ function mechReport(){
 }
 ["mechYs","mechTs","mechEl","mechRa","mechHv","mechUnit","mechYm","mechSp","mechHs","mechRef"].forEach(id=>$(id).addEventListener("input",()=>{if(mechLast){mechLast=null;$("mechOut").innerHTML='<div class="verdict v-none">Values changed — press “Check mechanicals” again.</div>';}}));
 $("mechRun").addEventListener("click",mechRun);
+["mechRun","mechClear","mechFill"].forEach(id=>$(id).addEventListener("click",()=>setTimeout(()=>drawShare(true),0)));
+$("mechPanel").addEventListener("input",()=>setTimeout(()=>drawShare(true),0));
 $("mechCond").addEventListener("change",()=>{mechLast=null;mechSync();setTimeout(a11yTables,0);});
 $("mechClear").addEventListener("click",()=>{["mechYs","mechTs","mechEl","mechRa","mechHv"].forEach(id=>$(id).value="");$("mechUnit").value="MPa";$("mechRef").value="ns";$("mechYm").value="ns";$("mechSp").value="ns";$("mechHs").value="";mechLast=null;$("mechOut").innerHTML="";});
 $("mechFill").addEventListener("click",()=>{

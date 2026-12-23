@@ -1,3 +1,11 @@
+# Note for Muse — Second edition round (2026-12-23, v145, DATA REV R29)
+
+- ERROR FIXED: A356.0-T6 tensile was 33 ksi / 228 MPa. B26/B26M-18 and the Aluminum Association table both give 34 / 235.
+- EN 10088-3:2023 changed 1.4404: Mo 2.00–3.00 (was 2.00–2.50). Sources: EN 10088-1:2023 sample, data sheet citing EN 10088-3:2023 Table 2, foreword naming the grade. 2.51 to 3.00 is CONFIRM.
+- 303 / 416: A582-22 prints no Mo limit; above 0.60 is CONFIRM, not FAIL.
+- J524: small-tube elongation 25 % in DEC2007 against 30 % on distributor sheets; both shown. A2 annealed maximum is 248 HB (235 is H13).
+sw.js → materials-atlas-v145-editions-2.
+
 # Note for Muse — Edition comparison (2026-12-23, v144, DATA REV R28)
 
 29 flagged standards compared with their newer editions as far as public texts allow.

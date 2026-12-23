@@ -33,6 +33,9 @@ const CERTS = [
   ['A106 Grade B', 'ASTM A106', { C: .29, Mn: 1.2, P: .01, S: .01, Si: .2 }, 'DOES NOT CONFORM'],
   ['S690QL', 'EN 10025-6', { C: .16, P: .023, S: .002 }, 'NOT DECIDED'],
   ['1.4057', 'EN 10088-3', { C: .17, Si: .4, Mn: .7, P: .02, S: .01, Cr: 16, Ni: 1.8 }, 'CONFORMS'],
+  ['1.4404', 'EN 10088-3', { C: .02, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.5, Mo: 2.3, N: .05 }, 'CONFORMS'],
+  ['1.4404', 'EN 10088-3', { C: .02, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.5, Mo: 2.7, N: .05 }, 'NOT DECIDED'],
+  ['1.4404', 'EN 10088-3', { C: .02, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.5, Mo: 3.1, N: .05 }, 'DOES NOT CONFORM'],
   ['1.4401', 'EN 10088-3', { C: .05, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.1, Mo: 2.7, N: .05 }, 'DOES NOT CONFORM'],
   ['7075', 'ASTM B209', { Zn: 5.6, Mg: 2.5, Cu: 1.6, Cr: .22, Fe: .6 }, 'DOES NOT CONFORM'],
 ];
@@ -40,7 +43,7 @@ const CERTS = [
 const PAIRS = [
   ['304', 'hot-finished', '316', 'hot-finished', null, 'NOT INTERCHANGEABLE'],
   ['E355', '+SR', 'E235', '+SR', 'NOT INTERCHANGEABLE', 'NOT INTERCHANGEABLE'],
-  ['1.4401', '≤160', '1.4404', '≤160', 'INTERCHANGEABLE', null],
+  ['1.4401', '≤160', '1.4404', '≤160', 'CONDITIONAL', 'CONDITIONAL'],
   ['A105', '', 'LF2', 'Class 1', 'CONDITIONAL', 'CONDITIONAL'],
 ];
 // typed in search -> text the explanation box must contain

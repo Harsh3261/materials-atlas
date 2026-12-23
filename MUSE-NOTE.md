@@ -1,3 +1,11 @@
+# Note for Muse — Page width in Safari (2026-12-22, v140, data unchanged at R24)
+
+Found by a WebKit test run: Tolerances scrolled sideways on a phone.
+- Cause: WebKit lets a select's long option text spill past its box. select now has contain:paint; keep it. The wide wall table was not the cause.
+- Learn, Hardenability: the band table had no scroll box and widened the page. table.mass now sits in .tscroll, like the other wide tables.
+- Changing tabs no longer starts from an invisible page. Cert check boxes line up when a label wraps.
+sw.js → materials-atlas-v140-safari-width.
+
 # Note for Muse — Cert check fits the phone again (2026-12-22, v139, data unchanged at R24)
 
 On a phone, a check on 10 grades with an extra rule row (A105, A572 Gr 65, 321, 347, 6005A, A516, LF2, A106 B/C, WCB) made the page wider than the

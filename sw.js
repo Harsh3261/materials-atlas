@@ -5,7 +5,7 @@
 //   vendor files it used before this worker controlled it (message "cache-used").
 // - Cleanup touches only caches named materials-atlas-* (SPC Tools shares this github.io origin).
 // - No clients.claim(): the worker takes over from the next load, never mid-page.
-const CACHE = 'materials-atlas-v145-editions-2';
+const CACHE = 'materials-atlas-v146-editions-3';
 const SHELL = ['./index.html', './manifest.json', './icon.svg'];
 const PAGE = new URL('./index.html', self.location).href;
 const SCOPE = self.registration.scope;

@@ -1,3 +1,9 @@
+# Note for Muse — Third edition round (2026-12-23, v146, DATA REV R30)
+
+- EN 10088-3:2023 Table 2 read on the publisher sample: 1.4404 Mo 2.00–3.00 confirmed; the other limits for 1.4404, 1.4401 and 1.4301 match 2014. The 1.4404 card no longer says Mo is capped at 2.50.
+- A479-23a: 2205 chemistry same. No free sample found for A106, A216, A311, A354, A434, A479 or A564 in the 2024 to 2026 editions.
+sw.js → materials-atlas-v146-editions-3.
+
 # Note for Muse — Second edition round (2026-12-23, v145, DATA REV R29)
 
 - ERROR FIXED: A356.0-T6 tensile was 33 ksi / 228 MPa. B26/B26M-18 and the Aluminum Association table both give 34 / 235.

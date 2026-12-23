@@ -1,3 +1,12 @@
+# Note for Muse — Edition comparison (2026-12-23, v144, DATA REV R28)
+
+29 flagged standards compared with their newer editions as far as public texts allow.
+- A105: Mn cap at low carbon is 1.65 in the -23 and -24 texts (iTeh sample, second copy of -24). Atlas had 1.35 from -05. Cap now 1.65; 1.35 to 1.65 is CONFIRM (one 2026 guide citing -26 still says 1.35).
+- A350 LF2: the 22 % elongation is for a 4D round specimen (-24 text), so it is now scored on that basis. Strip 30 % is in the note only (one source).
+- EDWATCH entries now carry n (name) and k (same / part / changed / updated / unread / unknown). Cards show the label first; Learn card 5 lists them all.
+- "part" means nothing different was seen in what was read. It is not a full re-verification; the entry names what was not read.
+sw.js → materials-atlas-v144-editions.
+
 # Note for Muse — Share result, and tests on every update (2026-12-23, v143, DATA REV R27)
 
 - Cert check: "Share result" under the verdict opens an editable message (nonconformance / please confirm / partial / pass). It says first when a check is partial,

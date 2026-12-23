@@ -41,6 +41,8 @@ const res = await p.evaluate(KNOWN => {
       else if ((c.min ?? null) !== (f.min ?? null) || (c.max ?? null) !== (f.max ?? null)) bad('card and checker disagree', op.textContent, e + ' card ' + fmtRange(c) + ', checker ' + fmtRange(f)); }
     for (const e in F) if (!card[e] && !F[e].rem && !F[e].cap && Object.keys(card).length) bad('in the checker, not on the card', op.textContent, e + ' ' + fmtRange(F[e]));
   }
+  // every edition note has a known label and belongs to at least one row
+  for (const e of EDWATCH) { if (!EDK[e.k] || !e.n || !e.t) bad('edition note without a label', e.m, e.k); if (!DATA.some(r => (r.s + ' | ' + editionOf(r)).includes(e.m))) bad('edition note matches no row', e.m, ''); }
   const m = DATAREV.match(/· (\d+) GRADE.*?· (\d+) CHEM/); if (!m || +m[1] !== DATA.length) bad('row count in the footer is wrong', DATAREV, String(DATA.length));
   return { o, rows, fieldsSeen };
 }, KNOWN);

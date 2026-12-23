@@ -26,6 +26,10 @@ const CERTS = [
   ['E235', 'EN 10297-1', { C: .18, Si: .2, Mn: 1, P: .02, S: .03 }, 'DOES NOT CONFORM'],
   ['A516 Grade 70', 'ASTM A516', { C: .2, Mn: 1.1, P: .01, S: .005, Si: .3 }, 'CONFORMS'],
   ['A516 Grade 70', 'ASTM A516', { C: .29, Mn: 1.1, P: .01, S: .005, Si: .3 }, 'NOT DECIDED'],
+  ['A105', 'ASTM A105', { C: .25, Mn: 1.3, P: .01, S: .01, Si: .2, Cu: .1, Ni: .1, Cr: .1, Mo: .02, V: .01 }, 'CONFORMS'],
+  ['A105', 'ASTM A105', { C: .25, Mn: 1.5, P: .01, S: .01, Si: .2, Cu: .1, Ni: .1, Cr: .1, Mo: .02, V: .01 }, 'NOT DECIDED'],
+  ['A105', 'ASTM A105', { C: .30, Mn: 1.5, P: .01, S: .01, Si: .2, Cu: .1, Ni: .1, Cr: .1, Mo: .02, V: .01 }, 'DOES NOT CONFORM'],
+  ['A105', 'ASTM A105', { C: .15, Mn: 1.7, P: .01, S: .01, Si: .2, Cu: .1, Ni: .1, Cr: .1, Mo: .02, V: .01 }, 'DOES NOT CONFORM'],
   ['A106 Grade B', 'ASTM A106', { C: .29, Mn: 1.2, P: .01, S: .01, Si: .2 }, 'DOES NOT CONFORM'],
   ['S690QL', 'EN 10025-6', { C: .16, P: .023, S: .002 }, 'NOT DECIDED'],
   ['1.4057', 'EN 10088-3', { C: .17, Si: .4, Mn: .7, P: .02, S: .01, Cr: 16, Ni: 1.8 }, 'CONFORMS'],
@@ -131,6 +135,7 @@ for (const run of RUNS) {
       ok(id + ': page content is visible', r.vis); ok(id + ': fits the screen with every card open', r.w <= r.s + 1, r.w + ' > ' + r.s);
     }
   });
+  await step('edition list', async () => { ok('Learn lists every edition check', await p.evaluate(() => document.querySelectorAll('#edAll .condx p').length === EDWATCH.length && EDWATCH.length > 20)); });
   await step('no SPC Tools link', async () => { ok('no SPC Tools link anywhere', !/spc.?tools/i.test(await p.evaluate(() => document.body.innerText + [...document.links].map(a => a.href)))); });
   await step('works offline', async () => {
     if (run.type === webkit) { console.log('     offline test is skipped in this engine; check it on the real phone'); return; }

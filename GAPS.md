@@ -14,7 +14,8 @@
 | 13 | A514 Grade B titanium in the -22 edition | 0.01–0.10 read in the A514-18 preview and a supplier table; the readable -22 extract did not show Table 1 | A514-22 Table 1 |
 | 15 | 20MnV6 bar over 80 mm | Lucefin and Alok tables unclear for this band; other suppliers differ | A third supplier table that states the size band |
 | 18 | S690QL over 150 to 200 mm, and CEV limits | The 2019 edition extends to 200 mm; no values read. CEV by thickness found in one source only | EN 10025-6:2019 Tables 3–5 |
-| 19 | Newer editions not read: A106-26, A516-25, A216-26, A148-24, A350-26, EN 10088-3:2023 | Paywalled; rows hold the editions named on each card | Each new edition or a redline, value by value |
+| 19 | Newer editions not read: A106-26, A216-26, A582-22 (text available), A564-25, A311-26, A434-24, A479-26, A354-26, B148-24, B152-24, EN 10088-3:2023, EN 755-2:2025 (change list in the free preview). Partly compared, no difference seen: A516-25, A148-24, A350-24, A194-24, A193-24, A240-25a, A536-26a, JIS G 4051:2026 | Mostly paywalled; each card says what was and was not compared (EDWATCH, 2026-12-23) | Each new edition, its Summary of Changes, or a redline |
+| 22 | A105/A105M-26: Mn cap (1.65 in -23 / -24, one 2026 guide citing -26 says 1.35); hardness minimum 137 (in the -18/-21/-23 texts, not in Table 2 of the -24 sample) | -26 not readable | A105-26 Table 1 note and Table 2 |
 | 20 | A106 transverse elongation and thin-wall reductions; A106 Grade A | Not in the row or the checker | Add if needed |
 | 21 | A449 ¼ to 1½ in | Tensile (120 / 105 ksi) and hardness found; yield (92 / 81 ksi) read in one source only. J429 Grade 5 rows already give the same strengths | A449-14 Table 5 or a second reproduction |
 | 22 | F1941 salt spray hours (Annex A1) | One garbled copy | A clean F1941/F1941M-16 copy + a second source |

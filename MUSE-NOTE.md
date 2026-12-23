@@ -1,3 +1,11 @@
+# Note for Muse — Tensile maximums now scored on three plates (2026-12-22, v141, DATA REV R25)
+
+From an outside spot-check of 15 materials.
+- S355J2 (470–630), SS400 (400–510) and Q235B (370–500 MPa): the maximum was only in the note, so the checker passed certs above it. It is now in tm.
+  A max belongs in tm as "min–max", never only in the note. All other SPEC rows with a single tm were reviewed; none has a max in its note.
+- 7075 B209: 9% elongation kept. B209M-14 prints 9 for 1.00–3.20 mm; B209-00 prints 8. Both editions named in the row. B209-21a itself was not read.
+sw.js → materials-atlas-v141-tensile-max.
+
 # Note for Muse — Page width in Safari (2026-12-22, v140, data unchanged at R24)
 
 Found by a WebKit test run: Tolerances scrolled sideways on a phone.

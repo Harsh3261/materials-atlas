@@ -3925,14 +3925,16 @@ render();
 function cmpNum(v){if(typeof v==="number")return {v,rng:false};if(typeof v==="string"){const n=parseFloat(v);if(!isNaN(n))return {v:n,rng:/[–-]/.test(v.slice(1))};}return null;}
 function cmpBarsHTML(a,b){
   const ST={SPEC:"SPEC MIN",TYP:"TYPICAL",MFR:"MFR"};
-  const rows=[["Yield",cmpNum(a.ym),cmpNum(b.ym)],["Tensile",cmpNum(a.tm),cmpNum(b.tm)]];
+  /* ksi is the row's own stored value; converted (≈) only where a row has none */
+  const both=(m,k)=>{const x=cmpNum(m);if(x){const y=cmpNum(k);x.k=y?y.v+" ksi":"≈ "+(x.v/6.894757).toFixed(1)+" ksi";}return x;};
+  const rows=[["Yield",both(a.ym,a.yk),both(b.ym,b.yk)],["Tensile",both(a.tm,a.tk),both(b.tm,b.tk)]];
   const all=rows.flatMap(r=>[r[1],r[2]]).filter(Boolean).map(x=>x.v);
   if(!all.length)return "";
   const mx=Math.max(...all)*1.04;
   const bar=(tag,x,r)=>{if(!x)return '<div class="sb-row"><span class="sb-tag">'+tag+'</span><span class="sb-none">not specified</span></div>';
     const w=Math.max(2,x.v/mx*100).toFixed(1);
-    return '<div class="sb-row"><span class="sb-tag">'+tag+'</span><span class="sb-track"><span class="sb-fill sb-'+tag.toLowerCase()+(r.st==="SPEC"?"":" sb-typ")+'" style="width:'+w+'%"></span></span><span class="sb-val num">'+(x.rng?"≥ ":"")+x.v+' MPa <em>'+ST[r.st]+(x.rng?" · low end of range":"")+'</em></span></div>';};
-  return '<div class="sbars" aria-label="Strength comparison bars"><div class="sb-head">Strength at a glance <span>(A = '+esc(a.g)+', B = '+esc(b.g)+'; hatched = typical, not a minimum)</span></div>'+
+    return '<div class="sb-row"><span class="sb-tag">'+tag+'</span><span class="sb-track"><span class="sb-fill sb-'+tag.toLowerCase()+(r.st==="SPEC"?"":" sb-typ")+'" style="width:'+w+'%"></span></span><span class="sb-val num">'+(x.rng?"≥ ":"")+x.v+' MPa / '+x.k+' <em>'+ST[r.st]+(x.rng?" · low end of range":"")+'</em></span></div>';};
+  return '<div class="sbars" aria-label="Strength comparison bars"><div class="sb-head">Strength at a glance <span>(A = '+esc(a.g)+', B = '+esc(b.g)+'; hatched = typical or maker\'s data, not a standard\'s minimum)</span></div>'+
     rows.map(r=>'<div class="sb-grp"><div class="sb-lbl">'+r[0]+'</div>'+bar("A",r[1],a)+bar("B",r[2],b)+'</div>').join("")+'</div>';
 }
 /* 2026-11-15 Learn › Heat treatment: trend bars drawn FROM the tables in the

@@ -1,3 +1,9 @@
+# Note for Muse — ksi on the Compare strength bars (2026-12-23, v147, data unchanged at R30)
+
+- Harsh asked for ksi beside MPa. It is the row's stored ksi; a row without one shows a converted value marked ≈.
+- Caption: hatched now reads "typical or maker's data" (MFR bars were called typical).
+sw.js → materials-atlas-v147-bars-ksi.
+
 # Note for Muse — Third edition round (2026-12-23, v146, DATA REV R30)
 
 - EN 10088-3:2023 Table 2 read on the publisher sample: 1.4404 Mo 2.00–3.00 confirmed; the other limits for 1.4404, 1.4401 and 1.4301 match 2014. The 1.4404 card no longer says Mo is capped at 2.50.

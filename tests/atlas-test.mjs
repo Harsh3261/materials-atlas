@@ -138,6 +138,10 @@ for (const run of RUNS) {
       ok(id + ': page content is visible', r.vis); ok(id + ': fits the screen with every card open', r.w <= r.s + 1, r.w + ' > ' + r.s);
     }
   });
+  await step('strength bars', async () => {
+    const r = await p.evaluate(() => { const g = x => DATA.find(r => r.g === x), h = cmpBarsHTML(g('65-45-12'), g('80-55-06')); let bad = 0; DATA.forEach(x => { if (/undefined|NaN/.test(cmpBarsHTML(x, x))) bad++; }); return { h, bad }; });
+    ok('Compare bars show MPa and ksi', /310 MPa \/ 45 ksi/.test(r.h) && /552 MPa \/ 80 ksi/.test(r.h)); ok('bars are clean for every row', r.bad === 0, r.bad);
+  });
   await step('edition list', async () => { ok('Learn lists every edition check', await p.evaluate(() => document.querySelectorAll('#edAll .condx p').length === EDWATCH.length && EDWATCH.length > 20)); });
   await step('no SPC Tools link', async () => { ok('no SPC Tools link anywhere', !/spc.?tools/i.test(await p.evaluate(() => document.body.innerText + [...document.links].map(a => a.href)))); });
   await step('works offline', async () => {

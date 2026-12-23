@@ -1,3 +1,9 @@
+# Note for Muse — Report date uses the local day (2026-12-22, v142, DATA REV R26)
+
+- The chemistry and mechanical reports took the date from UTC, so any check after 7 or 8 pm in Ontario carried the next day's date. Use localDay(), not toISOString(), for a date a person reads.
+- A105 card: Mn now shows 0.60–1.35 with the 1.05 base and carbon rule, like A106 and A516. The checker already applied it; no limit changed.
+sw.js → materials-atlas-v142-local-date.
+
 # Note for Muse — Tensile maximums now scored on three plates (2026-12-22, v141, DATA REV R25)
 
 From an outside spot-check of 15 materials.

@@ -1,3 +1,11 @@
+# Note for Muse — Jump to a material's card (2026-12-22, v137, data unchanged at R24)
+
+Harsh asked for a way from Compare to a material's card. The Cert check tab did not have one either, so both do now.
+- Compare: "Open A" and "Open B" above the result (one button when only one material is chosen). Cert check: a button under the grade, which follows the condition.
+- openMaterial() clears Browse filters, opens the exact row and adds "← Back to …", which returns to the same tab and scroll position. Entries are kept.
+- Recently viewed uses the same function, so its card no longer lands under the search strip.
+sw.js → materials-atlas-v137-card-links.
+
 # Note for Muse — SPC Tools references removed (2026-12-22, v136, data unchanged at R24)
 
 Harsh asked for this. Removed: the footer button, the "In SPC Tools" search hints, and the "Open in SPC Tools" run chart on saved cert checks.

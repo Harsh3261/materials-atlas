@@ -683,6 +683,8 @@ td.mwarn{color:var(--amber);font-weight:600}
 html.safe *,html.safe *::before,html.safe *::after{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;filter:none!important}
 html.safe .starthere .sh-title{background:none!important;-webkit-text-fill-color:var(--teal)!important;color:var(--teal)!important}
 html.safe #view-browse > .controls,html.safe #view-compare .grid2{position:static!important}
+.openrow[hidden]{display:none}.openrow:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.openrow .copybtn,.backbar{min-height:44px;margin:0}.backbar{justify-self:start;margin-bottom:10px}
+@media(min-width:900px){#results .backbar{grid-column:1/-1}}
 /* 2026-12-22 condition explanations */
 .condx p{margin:0 0 8px;font-size:14px;line-height:1.5}.condx span{color:var(--ink2)}
 .condhint{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;background:var(--panel2);padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}
@@ -872,6 +874,7 @@ header.top .sub{max-width:72ch}
       <div><label for="chkFile">Or load the cert (PDF, photo, .txt or .csv)</label><input id="chkFile" type="file" accept=".pdf,.txt,.csv,application/pdf,text/plain,text/csv,image/*"></div>
     </div>
     <p class="count" id="chkLimitLine" style="margin:2px 0 10px" aria-live="polite"></p>
+    <p class="openrow" id="chkCard" hidden></p>
     <p class="note" id="chkStdNote" style="margin:2px 0 10px"></p>
     <div id="basisNote" class="warnbox" style="display:none">Product (check) analysis may fall slightly outside the heat-analysis range. For carbon and alloy steel bar grades (SAE J403 / J404 chemistries and ASTM A311 / A434 rows, ordered under ASTM A29 directly or through A108, A576 or A322), the checker now applies the permitted variations of ASTM A29 Table 5 (carbon) or Table 6 (alloy) and says so on each row. For every other grade (EN, GB, JIS, stainless, plate, tube, non-ferrous) those variations are not applied: a value just outside a range is flagged, and the governing standard's product-analysis tolerance must be checked before rejecting. If the order is to SAE only, SAE J409 governs; it was not verified here. Merchant-quality, rimmed and capped steels are not rejected on product analysis unless misapplication is clear.</div>
     <label for="chkPaste" class="chkpaste-lbl" style="font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Paste cert chemistry</label>
@@ -4340,10 +4343,11 @@ function subText(a,b){
   if(a===b)return"";
   return subBoth(a,b).map(({t,r})=>t+": "+SUB_WORD[r.v]+"\n"+r.no.map(x=>"- Not met: "+x).concat(r.ck.map(x=>"- To check: "+x),r.ok.map(x=>"- Covered: "+x)).join("\n")).join("\n\n")+"\n"+SUB_FOOT;
 }
+function openBtn(i,label){return '<button type="button" class="copybtn" data-openrow="'+i+'" data-from="compare">'+label+'</button>';}
 function cmpRender(){
   const a=cmpA.value===""?null:DATA[+cmpA.value], b=cmpB.value===""?null:DATA[+cmpB.value];
   if(!a||!b){
-    $("cmpOut").innerHTML='<div class="verdict v-none">'+(!a&&!b?"Nothing selected — choose two grade-condition rows above, or tap “+ Compare” on any Materials result.":"Still needed: "+(!a?"Material A":"Material B")+" — choose it above to complete the pair.")+"</div>";
+    $("cmpOut").innerHTML='<div class="verdict v-none">'+(!a&&!b?"Nothing selected — choose two grade-condition rows above, or tap “+ Compare” on any Materials result.":"Still needed: "+(!a?"Material A":"Material B")+" — choose it above to complete the pair.")+"</div>"+(a||b?'<p class="openrow">'+openBtn(a?+cmpA.value:+cmpB.value,"Open "+esc((a||b).g)+" card →")+"</p>":"");
     return;
   }
   const cell=(x,y,mono)=>{const cls=[mono?"num":"",String(x)!==String(y)?"diff":""].filter(Boolean).join(" ");return "<td"+(cls?' class="'+cls+'"':"")+">"+esc(x)+"</td>";};
@@ -4368,7 +4372,7 @@ function cmpRender(){
     "OFFICIAL":"the designation belongs to the grade’s own standards system","XREF-ONLY":"listed together in cross-reference tables, but the composition ranges do not overlap"};
   if(!relConf&&pairGs==="4140|42CrMo")relConf="NEAR";
   const rel=relConf?"<strong>Cross-reference: "+relConf+".</strong> "+esc(a.g)+" and "+esc(b.g)+": "+REL[relConf]+".":"";
-  $("cmpOut").innerHTML=subHTML(a,b,rel)+"<table><tr><th></th><th>"+esc(rowLabel(a))+"</th><th>"+esc(rowLabel(b))+"</th></tr>"+
+  $("cmpOut").innerHTML='<p class="openrow">'+openBtn(+cmpA.value,(a===b?"Open ":"Open A: ")+esc(a.g)+(a===b?" card":"")+" →")+(a===b?"":" "+openBtn(+cmpB.value,"Open B: "+esc(b.g)+" →"))+"</p>"+subHTML(a,b,rel)+"<table><tr><th></th><th>"+esc(rowLabel(a))+"</th><th>"+esc(rowLabel(b))+"</th></tr>"+
     pair("Status",{SPEC:"SPEC MIN",TYP:"TYPICAL",MFR:"MANUFACTURER"}[a.st],{SPEC:"SPEC MIN",TYP:"TYPICAL",MFR:"MANUFACTURER"}[b.st])+
     pair("Standard",a.s,b.s)+pair("Product form",a.form,b.form)+
     pair("Yield",a.ym==null?"not specified":a.ym+" MPa / "+ksiTxt(a.ym,a.yk)+" ("+a.yb+")",b.ym==null?"not specified":b.ym+" MPa / "+ksiTxt(b.ym,b.yk)+" ("+b.yb+")",true)+
@@ -5548,6 +5552,25 @@ const H=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;","
 const keyOf=r=>r.g+"\u0001"+r.c+"\u0001"+r.s;
 const findRow=k=>{const i=DATA.findIndex(r=>keyOf(r)===k);return i<0?null:i;};
 
+/* ---- open one material's card from Compare, Cert check or Recently viewed (2026-12-22) ----
+   Clears the filters, searches the grade, opens the exact row, and offers a way back to the tab and place it came from. */
+function openMaterial(i,from){
+  const back=from?{view:from,y:window.scrollY,name:from==="compare"?"Compare":"Cert check"}:null;
+  const t=document.querySelector('nav.tabs button[data-view="browse"]');if(from&&t)t.click();
+  activeFam="";syncChips();["stdSel","elSel","minYield","minTensile","elMin"].forEach(x=>{const e=$(x);if(e.value!==""){e.value="";e.dispatchEvent(new Event("change",{bubbles:true}));}});
+  $("sortSel").value="grade";$("q").value=DATA[i].g;$("q").dispatchEvent(new Event("input",{bubbles:true}));
+  document.querySelectorAll(".backbar").forEach(x=>x.remove());
+  setTimeout(()=>{
+    const c=revealRow(i);if(!c)return;fillDetail(c);c.open=true;
+    if(back){const b=document.createElement("button");b.type="button";b.className="copybtn backbar";b.textContent="← Back to "+back.name;
+      b.addEventListener("click",()=>{b.remove();const g=document.querySelector('nav.tabs button[data-view="'+back.view+'"]');if(g)g.click();setTimeout(()=>window.scrollTo({top:back.y,behavior:"instant"}),60);});
+      c.parentNode.insertBefore(b,c);}
+    const top=()=>{const st=document.querySelector("#view-browse > .controls"),cs=st&&getComputedStyle(st),off=cs&&cs.position==="sticky"?(parseFloat(cs.top)||0)+st.offsetHeight:0;
+      const e=back?c.previousElementSibling:c;window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-off-12,behavior:"instant"});};
+    top();setTimeout(top,350);   /* again once late layout has settled */
+  },60);
+}
+document.addEventListener("click",ev=>{const b=ev.target.closest&&ev.target.closest("[data-openrow]");if(b)openMaterial(+b.dataset.openrow,b.dataset.from);});
 /* ---- recently viewed ---- */
 function drawRecent(){
   const list=LS.get("atlas.recent",[]).filter(k=>findRow(k)!==null);
@@ -5562,9 +5585,7 @@ $("recentBox").addEventListener("click",ev=>{
   const b=ev.target.closest("button");if(!b)return;
   if(b.id==="recentClear"){LS.set("atlas.recent",[]);drawRecent();return;}
   const i=findRow(b.dataset.k);if(i===null)return;
-  $("q").value=DATA[i].g;$("q").dispatchEvent(new Event("input",{bubbles:true}));
-  setTimeout(()=>{const c=revealRow(i);
-    if(c){c.open=true;c.scrollIntoView({block:"start",behavior:"smooth"});}},60);
+  openMaterial(i,"");
 });
 drawRecent();
 
@@ -5901,6 +5922,9 @@ $("mechFill").addEventListener("click",()=>{
   $("mechOut").innerHTML='<div class="verdict v-none">'+(got.length?"Filled "+esc(got.join(", "))+" from the pasted text"+(v.unit?" (units: "+esc(v.unit)+")":" — no unit was printed, so set the units yourself")+(v.notes.length?". "+esc(v.notes.join(" ")):"")+". Check every value against the cert, confirm the yield method and specimen, then press “Check mechanicals”.":"No yield, tensile, elongation or hardness values were recognised in the pasted text — type them in.")+'</div>';
 });
 chkGrade.addEventListener("change",mechSync);
+/* link from the selected grade (and condition) to its material card */
+function chkCardSync(){const r=mechRow(),p=$("chkCard");p.hidden=!r;p.innerHTML=r?'<button type="button" class="copybtn" data-openrow="'+DATA.indexOf(r)+'" data-from="check">Open '+esc(r.g)+' card →</button>':"";}
+chkGrade.addEventListener("change",chkCardSync);$("mechCond").addEventListener("change",chkCardSync);chkCardSync();
 mechSync();
 $("mechPanel").addEventListener("focusin",()=>{const r=mechRow(),k=r?chkGrade.value:"";if($("mechPanel").dataset.k!==k){$("mechPanel").dataset.k=k;if(!mechLast)mechSync();}});
 

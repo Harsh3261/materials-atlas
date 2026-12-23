@@ -25,7 +25,13 @@ jobs:
           fi
       - name: Install browsers
         working-directory: tests
-        run: npm ci && npx playwright install --with-deps chromium webkit
+        # a stalled download once used up the whole job (2026-12-23), so each try is limited
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sh -c 'npm ci && npx playwright install --with-deps chromium webkit' && exit 0
+            echo "::warning::browser install attempt $i failed or stalled"; sleep 10
+          done
+          exit 1
       - name: Start a local copy
         run: |
           python3 -m http.server 8765 >/dev/null 2>&1 &

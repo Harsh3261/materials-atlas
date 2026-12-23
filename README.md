@@ -32,8 +32,7 @@ Live: https://harsh3261.github.io/materials-atlas/
   a number, and reading a cert (with a jump to the full checklist).
 - **Qualify a Cert** — a 7-step mill-cert checklist with red flags folded in.
 - **Saved checks and reports** — save a cert check (heat no., PO, supplier,
-  checked by) on this device, reopen it as a printable report / PDF, and send
-  one element's values from several saved heats to SPC Tools as a run chart.
+  checked by) on this device, and reopen it as a printable report / PDF.
 - **Recently viewed** — the last 8 grades opened, as chips in Browse.
 
 All processing is client-side: nothing entered or loaded into the app ever

@@ -594,7 +594,6 @@ a{color:var(--teal)}
 .wrap:has(#view-browse:not(.on)) h1{font-size:clamp(26px,5vw,34px)}
 .rule strong{color:var(--teal)}
 .disclaim{color:var(--muted);font-size:13.5px;margin:8px 0 0}
-.sister{margin:14px 0;font-size:15px;color:var(--ink)}
 /* Start here collapses to its title after the first visit; tap the title to reopen */
 .starthere .sh-title{cursor:pointer}
 .starthere .sh-title::after{content:" ▾";-webkit-text-fill-color:var(--teal);color:var(--teal);font-size:.8em}
@@ -622,7 +621,6 @@ a{color:var(--teal)}
 .svw{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .svd{font-weight:700;font-size:13px}.svd.good{color:var(--green)}.svd.bad{color:var(--red)}.svd.warn{color:var(--amber)}
 .svb{display:flex;gap:6px}.svb .copybtn{margin:0;min-height:40px}
-.svspc{margin-top:8px;font-size:14px}.svspc select{margin-left:6px;padding:6px 8px;background:var(--panel2);color:var(--ink);border:1px solid var(--field);border-radius:6px}
 #printReport{display:none}
 @media print{
   body.print-report > *:not(#printReport){display:none!important}
@@ -714,9 +712,6 @@ footer p{max-width:56ch;margin:14px auto 0;text-wrap:balance}
 .fkey{margin:0 auto;max-width:900px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .fkey dt{margin:0 0 5px}.fkey dd{margin:0 auto;max-width:36ch;text-wrap:balance}
 footer .datarev{margin:0;letter-spacing:0;font-size:inherit;font-family:inherit}
-footer .sister{margin:20px auto 0}
-footer .sister a{display:inline-block;padding:11px 20px;border:1px solid currentColor;border-radius:8px;text-decoration:none;font-weight:600}
-footer .sister span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
 footer .stamp{font-family:var(--sans);font-size:12.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);opacity:1;text-shadow:none;margin:20px auto 0}
 footer #safeNote{display:none}
 html.safe footer #safeNote{display:block;margin-top:12px;font-size:12.5px}
@@ -828,7 +823,6 @@ header.top .sub{max-width:72ch}
   <p class="condhint" id="condHint" hidden></p>
   <p class="learnhint" id="learnHint" hidden></p>
   <p class="learnhint" id="secHint" hidden></p>
-  <p class="learnhint" id="spcHint" hidden></p>
   <div id="results"></div>
 </section>
 
@@ -931,7 +925,7 @@ header.top .sub{max-width:72ch}
   </div>
   <div class="panel" id="savedPanel">
     <h2>Saved checks — on this device</h2>
-    <p class="hint">After you run a check, press <strong>Save this check</strong> under the result. Saved checks stay in this browser on this device only (nothing is uploaded) and are lost if you clear the browser's site data. Open any of them as a printable report (choose "Save as PDF" in the print dialog). With two or more saved checks of the same grade you can send one element's values to SPC Tools as a run chart.</p>
+    <p class="hint">After you run a check, press <strong>Save this check</strong> under the result. Saved checks stay in this browser on this device only (nothing is uploaded) and are lost if you clear the browser's site data. Open any of them as a printable report (choose "Save as PDF" in the print dialog).</p>
     <div id="savedList"></div>
   </div>
   <div class="panel" id="cePanel">
@@ -1671,7 +1665,6 @@ header.top .sub{max-width:72ch}
   </dl>
   <p>Quenched and tempered properties drop in heavy sections. GB/T 3077 minimums apply to 25 mm reference bars (15 mm for 20Mn2).</p>
   <p>Every value is two-source verified or flagged.<br><span class="datarev" id="footRev"></span></p>
-  <p class="sister"><a href="https://harsh3261.github.io/spc-tools/">Open SPC Tools →</a><span>SPC, Gage R&amp;R, AQL, thread limits, converters</span></p>
   <p class="stamp">Built by Harsh Patel · © 2026 · All rights reserved</p>
   <p id="safeNote">Safe display mode is on because an earlier load did not finish. Animations are off; the data is the same. <a href="?safe=0">Turn it off</a></p>
 </footer>
@@ -2513,7 +2506,7 @@ const EDITIONS={
 function editionOf(r){return EDITIONS[r.g+"|"+r.s]||"";}
 /* ==== BEGIN DATA: EDWATCH ===================================================
    What: edition-watch status per standard, shown under the row's source line, the copied row and the check report.
-   Provenance: Edition watch 2026-12-02 (spc-tools MUSE-NOTE). Current edition read on the publisher's page:
+   Provenance: Edition watch 2026-12-02. Current edition read on the publisher's page:
    store.astm.org (Active version), iso.org, dinmedia.de / knowledge.bsigroup.com, saemobilus.sae.org, webdesk.jsa.or.jp.
    Labels only: NO values changed. "Not yet re-verified" = the row still holds the values of the edition its source line names;
    the newer edition must be read and two-sourced before any value or edition label changes (GAPS.md).
@@ -3828,7 +3821,6 @@ function render(){
   condHint(hasQ?$("q").value.trim():"");
   learnHint(hasQ?$("q").value.trim():"");
   secHint(hasQ?$("q").value.trim():"");
-  spcHint(hasQ?$("q").value.trim():"");
   let html="";
   const famOrder=[...new Set(DATA.map(r=>r.f))];
   if(hasQ){const best={};rows.forEach(x=>{best[x.r.f]=Math.min(best[x.r.f]??9,x.rank);});famOrder.sort((a,b)=>(best[a]??9)-(best[b]??9));}
@@ -3949,20 +3941,6 @@ function secHint(q){
   el.hidden=false;
   el.innerHTML='Also in '+(hits.some(d=>d.closest("#view-tol"))?"Tolerances":"Coatings")+': '+hits.slice(0,4).map((d,i)=>'<button type="button" class="lgo" data-sec="'+i+'">'+esc(d.querySelector(".ltitle").textContent)+' →</button>').join(" ")+(hits.length>4?" +"+(hits.length-4)+" more":"");
   el.querySelectorAll("[data-sec]").forEach(b=>b.addEventListener("click",()=>{const d=hits[+b.dataset.sec];const view=d.closest(".view").id.replace("view-","");const t=document.querySelector('nav.tabs button[data-view="'+view+'"]');if(t)t.click();d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),60);}));
-}
-/* ==== BEGIN DATA: SPCINDEX (SPC Tools tool finder list, generated 2026-11-21 — regenerate when tools change) ==== */
-const SPC_TOOLS=[["spc", "SPC & Capability", "control chart I-MR individuals Cpk Cp Ppk Pp capability process stable signals UCL LCL run trend"], ["attr", "Attribute charts", "attribute p chart np chart c chart u chart scrap per week NCP defects count defectives fraction defective Laney over-dispersion"], ["short", "Short-run", "short run batch production high mix setup approval first piece first part off PRE-Control DNOM deviation from nominal percent of tolerance machine capability predict new job which machine"], ["sigma", "Sigma ⇄ PPM", "sigma level PPM DPMO defects per million yield six sigma Cpk to PPM 1.5 shift"], ["check", "Data Check", "histogram normality normal Anderson Darling distribution descriptive statistics mean standard deviation"], ["ncp", "Scrap / NCR report", "scrap report NCP NCR nonconformance nonconforming report non-conformance quality notification QN deviation reject log weekly scrap import excel workbook sheets tabs cost pieces root cause pareto by part machine PDF history"], ["pareto", "Pareto", "pareto defects categories vital few 80/20 scrap reasons"], ["grr", "Gage R&R", "gauge gage R&R repeatability reproducibility MSA measurement system ANOVA ndc EV AV gauge study"], ["tp", "True Position", "true position GD&T MMC LMC bonus tolerance hole location"], ["stack", "Stack-Up", "tolerance stack stack-up worst case RSS assembly gap"], ["aql", "AQL Lookup", "AQL sampling plan Z1.4 lot size sample size accept reject inspection level code letter"], ["threads", "Threads", "thread M10 UNC UNF NPT BSP pitch diameter gauge plug ring go no-go Acme metric class 6g 2A 3B tap"], ["cyl", "Cylinder & oil", "cylinder force push pull area speed flow rod buckling euler johnson column tube hoop stress barlow lame pressure iso 4406 cleanliness particle count oil code"], ["gdt", "GD&T & uncertainty", "gdt gd&t mmc lmc bonus tolerance virtual condition resultant condition position fastener floating fixed uncertainty gum budget expanded k=2 tur 14253"], ["msa", "More MSA", "msa type 1 gage study cg cgk bias linearity attribute agreement kappa fleiss cohen effectiveness miss rate false alarm vda 5 aiag gauge capability"], ["fits", "Fits (ISO 286)", "fit fits tolerance iso 286 hole shaft h7 g6 h8 f7 k6 p6 clearance interference transition it grade limits bore pin bushing press fit"], ["gentol", "General tolerances (ISO 2768)", "general tolerance tolerances iso 2768 2768-m 2768-mk mk fh title block untoleranced dimension default tolerance linear angular chamfer radius broken edge straightness flatness perpendicularity symmetry run-out runout H K L f m c v iso 22081"], ["surf", "Surface finish", "surface finish roughness Ra Rz RSm N-grade N6 N7 N8 microinch µin micron 63 32 125 cut-off cutoff lambda c sampling length evaluation length profilometer iso 1302 iso 4288 21920 polish hone mitutoyo surftest SJ-210 SJ-410 lambda s stylus tip traverse length 16% rule"], ["torque", "Fitting torque", "torque fitting hydraulic tighten JIC 37 flare swivel nut ORFS face seal ORB o-ring boss straight thread port J1926 J514 J1453 ISO 6149 metric port flange code 61 code 62 bolt J518 6162 NPTF pipe thread turns finger tight flats FFFT FFWR ft-lb N·m Parker"], ["weld", "Welding", "weld welding symbol symbols fillet groove bevel V J U plug slot spot seam arrow side other side all around field weld tail AWS A2.4 ISO 2553 D1.1 visual inspection acceptance undercut porosity convexity reinforcement undersize leg throat crack crater fusion WPS"], ["pgauge", "GO / NO-GO gauges", "plain plug gauge ring gauge pin gauge go no-go nogo gage class XXX XX X Y Z ZZ gage maker tolerance B89.1.5 10% rule hole pin shaft gauge design depth gauge"], ["mgauge", "Thread masters", "thread gauge master check plug TT TZ TS ZT ZZ ZS gogo gonogo nogogo nogonogo wear check plug setting plug thread ring gauge plug gauge ISO 1502 ASME B1.2 UNC UNF inch W tolerance metric calibration three-wire 3 wire pitch diameter calibrate ring gauge order gauge maker"], ["seal", "Seal glands", "o-ring gland groove seal squeeze stretch gland fill piston rod static dynamic AS568 dash back-up ring extrusion clearance parker groove design"], ["ports", "Hydraulic ports", "port ORB O-ring boss SAE J1926 ISO 6149 metric port spotface chamfer thread depth tap drill depth hydraulic fitting dash size 904 boss seal flange code 61 code 62 parker C08-2 C08-3 C08-4 C10-2 C10-3 C10-4 C12-2 C12-3 C12-4 C16-2 C16-3 C16-4 C20-2 C04-2 C04-3 C09-2 C10-2T C10-3S C12-3L C12-4L C16-3S C20-3S sun T-11A T-10A T-13A T-21A T-31A T-2A T-22A T-32A J518 ISO 6162 four bolt 4-bolt split flange cartridge cavity C10-2 VC10-2 SDC10-2 drawing"], ["convert", "Unit converters", "convert units inch mm fraction psi MPa ksi bar torque Nm lbft force kN lbf mass kg lb flow temperature °F °C angle taper Ra roughness hardness HRC HB HV HRB tensile"], ["learn", "Learn", "learn explain what does it mean help Cpk meaning control limits vs spec limits normality gauge AQL what to do next"]];
-/* ==== END DATA: SPCINDEX ==== */
-const SPC_URL="../spc-tools/";
-function spcHint(q){ /* SPC Tools calculators that match the search — e.g. torque, weld, threads, Cpk, hardness */
-  const el=$("spcHint");if(!el)return;
-  const words=q.toLowerCase().trim().split(/\s+/).filter(w=>w.length>=2);
-  if(!words.length||q.trim().length<3){el.hidden=true;el.innerHTML="";return;}
-  const hits=SPC_TOOLS.map(t=>{const hay=(t[1]+" "+t[2]).toLowerCase();let n=0;for(const w of words){if(!hay.includes(w))return [0,t];n+=t[1].toLowerCase().includes(w)?3:1;}return [n,t];})
-    .filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).slice(0,3);
-  if(!hits.length){el.hidden=true;el.innerHTML="";return;}
-  el.hidden=false;
-  el.innerHTML='In SPC Tools: '+hits.map(x=>'<a class="lgo" href="'+SPC_URL+'#tool='+encodeURIComponent(x[1][0])+'">'+esc(x[1][1])+' →</a>').join(" ");
 }
 /* Links: #q=<text> runs a Browse search; #open=<card id> opens a Learn, Coatings or Tolerances card. */
 function atlasRoute(){
@@ -5560,7 +5538,7 @@ t.addEventListener("click",tog);t.addEventListener("keydown",function(e){if(e.ke
 <div id="printReport" aria-hidden="true"></div>
 <script>
 /* ===== 2026-11-16 · on-device history: recently viewed grades, saved cert checks,
-   printable (PDF) report and the hand-off to SPC Tools. Everything is kept in
+   printable (PDF) report. Everything is kept in
    localStorage on this device; nothing is sent anywhere. Failures (private mode,
    storage full) degrade silently to "not saved" with a message. ===== */
 (function(){
@@ -5639,9 +5617,6 @@ function drawSaved(){
     h+=g.map(r=>'<div class="svrow"><span class="svw">'+H(fmtWhen(r.when))+'</span><span>'+(r.heat?"Heat "+H(r.heat):"No heat no.")+(r.po?" · PO "+H(r.po):"")+(r.demo?" · DEMO VALUES":"")+'</span>'+
       '<span class="svd '+dispClass(r.disp)+'">'+H(r.disp||"—")+'</span>'+
       '<span class="svb"><button type="button" class="copybtn" data-act="print" data-id="'+r.id+'">Report / PDF</button><button type="button" class="copybtn" data-act="del" data-id="'+r.id+'">Delete</button></span></div>').join("");
-    const real=g.filter(r=>!r.demo);
-    const els=[...new Set(real.flatMap(r=>Object.keys(r.vals||{})))].filter(e=>real.filter(r=>e in r.vals).length>=2);
-    if(els.length)h+='<div class="svspc"><label>Trend one element across these heats in SPC Tools <select data-key="'+H(r0.key)+'">'+els.map(e=>'<option>'+H(e)+'</option>').join("")+'</select></label> <button type="button" class="copybtn" data-act="spc" data-key="'+H(r0.key)+'">Open in SPC Tools →</button></div>';
     h+='</div>';
   });
   out.innerHTML=h;
@@ -5651,15 +5626,6 @@ $("savedList").addEventListener("click",ev=>{
   const all=LS.get("atlas.checks",[]);
   if(b.dataset.act==="del"){if(!confirmDel())return;LS.set("atlas.checks",all.filter(r=>r.id!==b.dataset.id));drawSaved();return;}
   if(b.dataset.act==="print"){const r=all.find(x=>x.id===b.dataset.id);if(r)printCheck(r);return;}
-  if(b.dataset.act==="spc"){
-    const sel=b.parentElement.querySelector("select"),el=sel.value;
-    const g=all.filter(r=>r.key===b.dataset.key&&!r.demo&&r.vals&&el in r.vals).sort((a,c)=>a.when<c.when?-1:1);
-    const lim=(g[g.length-1].lim||{})[el]||[null,null];
-    const pay={name:g[0].g+" "+el+" % — "+g.length+" saved cert checks (oldest first), from Materials Atlas",
-      data:g.map(r=>r.vals[el]),lsl:lim[0],usl:lim[1],labels:g.map(r=>r.heat||fmtWhen(r.when))};
-    const enc=btoa(unescape(encodeURIComponent(JSON.stringify(pay))));
-    window.open("../spc-tools/index.html#import="+enc,"_blank","noopener");
-  }
 });
 function confirmDel(){try{return window.confirm("Delete this saved check from this device?");}catch(e){return true;}}
 drawSaved();

@@ -1,3 +1,9 @@
+# Note for Muse — SPC Tools references removed (2026-12-22, v136, data unchanged at R24)
+
+Harsh asked for this. Removed: the footer button, the "In SPC Tools" search hints, and the "Open in SPC Tools" run chart on saved cert checks.
+Do not add them back. SPC Tools itself was not touched. The old code is in commit 687d452 if it is ever wanted.
+sw.js → materials-atlas-v136-no-spc.
+
 # Note for Muse — Conditions explained, passivation and fastener cards (2026-12-22, v135, DATA REV R24)
 
 Harsh did not know what 6061 T3 meant and asked for conditions to be explained, plus another search for the missing standards.

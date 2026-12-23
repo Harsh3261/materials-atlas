@@ -5565,8 +5565,11 @@ function openMaterial(i,from){
     if(back){const b=document.createElement("button");b.type="button";b.className="copybtn backbar";b.textContent="← Back to "+back.name;
       b.addEventListener("click",()=>{b.remove();const g=document.querySelector('nav.tabs button[data-view="'+back.view+'"]');if(g)g.click();setTimeout(()=>window.scrollTo({top:back.y,behavior:"instant"}),60);});
       c.parentNode.insertBefore(b,c);}
-    const top=()=>{const st=document.querySelector("#view-browse > .controls"),cs=st&&getComputedStyle(st),off=cs&&cs.position==="sticky"?(parseFloat(cs.top)||0)+st.offsetHeight:0;
-      const e=back?c.previousElementSibling:c;window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-off-12,behavior:"instant"});};
+    let set=null;
+    const top=()=>{const e=back?c.previousElementSibling:c;
+      if(!e||!c.isConnected||c.offsetParent===null||(set!==null&&Math.abs(window.scrollY-set)>4))return;   /* card gone, tab left, or the person already scrolled */
+      const st=document.querySelector("#view-browse > .controls"),cs=st&&getComputedStyle(st),off=cs&&cs.position==="sticky"?(parseFloat(cs.top)||0)+st.offsetHeight:0;
+      window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-off-12,behavior:"instant"});set=window.scrollY;};
     top();setTimeout(top,350);   /* again once late layout has settled */
   },60);
 }

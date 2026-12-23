@@ -1,3 +1,10 @@
+# Note for Muse — Cert check fits the phone again (2026-12-22, v139, data unchanged at R24)
+
+On a phone, a check on 10 grades with an extra rule row (A105, A572 Gr 65, 321, 347, 6005A, A516, LF2, A106 B/C, WCB) made the page wider than the
+screen and pushed the tab bar out of view. Rule rows (Mn/C trade-off, residual sums, Cu + named elements) now span the full table width.
+Limits and results unchanged. After adding a CHKRULES entry, check the result at 390 px.
+sw.js → materials-atlas-v139-rule-rows.
+
 # Note for Muse — Jump to a material's card (2026-12-22, v138, data unchanged at R24)
 
 Harsh asked for a way from Compare to a material's card. The Cert check tab did not have one either, so both do now.

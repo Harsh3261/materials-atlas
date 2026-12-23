@@ -685,6 +685,8 @@ html.safe .starthere .sh-title{background:none!important;-webkit-text-fill-color
 html.safe #view-browse > .controls,html.safe #view-compare .grid2{position:static!important}
 .openrow[hidden]{display:none}.openrow:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.openrow .copybtn,.backbar{min-height:44px;margin:0}.backbar{justify-self:start;margin-bottom:10px}
 @media(min-width:900px){#results .backbar{grid-column:1/-1}}
+/* 2026-12-22 rule rows (Mn/C trade-off, residual sums) take the full table width, so the page never gets wider than a phone screen */
+#chkOut tr.rule td{white-space:normal;overflow-wrap:break-word;line-height:1.5}
 /* 2026-12-22 condition explanations */
 .condx p{margin:0 0 8px;font-size:14px;line-height:1.5}.condx span{color:var(--ink2)}
 .condhint{border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:6px;background:var(--panel2);padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.5}
@@ -5101,7 +5103,7 @@ $("chkRun").addEventListener("click",()=>{
     else if(chkPastedSum!=null){total=chkPastedSum;how="total as reported on the cert";}
     if(total!=null){sumScored=true;const okS=total>=sumMin;if(!okS)fails++;
       repLines.push({el:"Cu + named",val:total.toFixed(2)+"%",spec:"≥ "+sumMin+" % · B505 sum rule",res:(okS?"PASS":"FAIL")});
-      rows.push("<tr><td><strong>Cu + named elements</strong></td><td class='num'>≥ "+sumMin+" %</td><td class='num'>"+total.toFixed(2)+"</td><td class='"+(okS?"pass":"fail")+"'>"+vSym(okS?"pass":"fail")+(okS?"PASS":"FAIL")+" — sum rule, "+how+"</td></tr>");}
+      rows.push("<tr class='rule'><td colspan='4' class='"+(okS?"pass":"fail")+"'><strong>Cu + named elements</strong><br>"+vSym(okS?"pass":"fail")+(okS?"PASS":"FAIL")+" — cert "+total.toFixed(2)+" %, limit ≥ "+sumMin+" %. Sum rule, "+how+"</td></tr>");}
   }
   /* v63 computed rules (CHKRULES, SECTION 3) — scored like the sum rule. */
   (CHKRULES[chkKeyOf(chkRow)]||[]).forEach(rule=>{
@@ -5109,7 +5111,7 @@ $("chkRun").addEventListener("click",()=>{
     const res=rule.calc(enteredVals), okR=res.ok;
     if(!okR)fails++;
     repLines.push({el:rule.el,val:res.val,spec:res.spec,res:(okR?"PASS":"FAIL")});
-    rows.push("<tr><td><strong>"+esc(rule.el)+"</strong></td><td class='num'>"+esc(res.spec)+"</td><td class='num'>"+esc(res.val)+"</td><td class='"+(okR?"pass":"fail")+"'>"+vSym(okR?"pass":"fail")+esc(rule.label)+" — "+(okR?"PASS":"FAIL")+" · "+esc(res.how)+"</td></tr>");
+    rows.push("<tr class='rule'><td colspan='4' class='"+(okR?"pass":"fail")+"'><strong>"+esc(rule.el)+"</strong><br>"+vSym(okR?"pass":"fail")+(okR?"PASS":"FAIL")+" — cert "+esc(res.val)+", limit "+esc(res.spec)+". "+esc(res.how)+"</td></tr>");
   });
   /* Demo detection: ≥3 entered values, every one equal to CHK_EXAMPLE. */
   const demoKeys=Object.keys(enteredVals);

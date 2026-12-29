@@ -22,7 +22,7 @@ window.addEventListener("pagehide",clr);}catch(e){}})();
 <meta name="author" content="Harsh Patel" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="theme-color" content="#0C0A09" />
+<meta name="theme-color" content="#0F1216" />
 <link rel="icon" href="data:," />
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -777,23 +777,23 @@ header.top .sub{max-width:72ch}
    Surfaces are rendered images (metal.py), one per family. Type: Marcellus for headings, Mona Sans for reading and
    every number, because its zero is slashed: C95400 and O1 cannot be confused. */
 html[data-look]{
-  --bg:#0C0A09;--panel:#151211;--panel2:#1C1816;--steel:#1C1816;--ink:#F5EFE8;--ink2:#B9ADA3;--muted:#B9ADA3;
-  --line:#3A322D;--hair:#2A2421;--field:#7D7068;--teal:#EBA47C;--violet:#B0552C;--teal-soft:rgba(235,164,124,.12);--on-accent:#FFF6EF;
-  --red:#F0787A;--green:#62C795;--amber:#E0AE74;
+  --bg:#090A0C;--panel:#14161A;--panel2:#1B1E23;--steel:#1B1E23;--ink:#FAFBFC;--ink2:#C6CDD5;--muted:#C6CDD5;
+  --line:#353B43;--hair:#272C33;--field:#717B87;--teal:#FFA477;--violet:#C25C2E;--teal-soft:rgba(255,164,119,.13);--on-accent:#FFF6EF;
+  --red:#FF7F80;--green:#5FD9A0;--amber:#F2A96B;
   --disp:'Marcellus','Mona Sans',serif;--sans:'Mona Sans','Barlow',system-ui,sans-serif;--mono:'Mona Sans','Barlow',system-ui,sans-serif;
   --fam-steel:var(--ink2);--fam-plate:var(--ink2);--fam-stainless:var(--ink2);--fam-copper:var(--ink2);--fam-alu:var(--ink2);--fam-iron:var(--ink2);
-  --sh-card:inset 0 1px 0 rgba(255,250,245,.08),0 0 0 1px rgba(0,0,0,.55),0 2px 3px rgba(0,0,0,.45),0 14px 28px -12px rgba(0,0,0,.95);
-  --sh-metal:inset 0 1px 0 rgba(255,250,245,.36),inset 0 -1px 0 rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.7),0 2px 3px rgba(0,0,0,.6),0 10px 18px -8px #000;
+  --sh-card:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.035),0 0 0 1px rgba(0,0,0,.6),0 2px 3px rgba(0,0,0,.45),0 16px 30px -12px #000;
+  --sh-metal:inset 0 1px 0 rgba(255,255,255,.72),inset 0 -1px 0 rgba(0,0,0,.65),inset 0 -2px 1px rgba(255,255,255,.10),0 0 0 1px rgba(0,0,0,.75),0 2px 3px rgba(0,0,0,.6),0 12px 20px -8px #000;
   --sh-well:inset 0 2px 5px rgba(0,0,0,.75),inset 0 0 0 1px rgba(0,0,0,.35),0 1px 0 rgba(255,250,245,.07);
-  background:url(vendor/metal/grain.png),radial-gradient(ellipse 120% 560px at 50% -60px,#2A211C 0,rgba(42,33,28,0) 72%),var(--bg)}
+  background:radial-gradient(ellipse 110% 620px at 50% -90px,#2B323B 0,rgba(43,50,59,0) 72%),var(--bg)}
 html[data-look] body{font-family:var(--sans);font-size:16px;line-height:1.58;color:var(--ink);font-variant-numeric:tabular-nums slashed-zero;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
 /* Nameplate: polished steel heated at one end, engraved */
 html[data-look] header.top{padding:14px 0 0;margin:0} html[data-look] header.top::before{display:none}
 html[data-look] h1,html[data-look] .wrap:has(#view-browse:not(.on)) h1{position:relative;isolation:isolate;overflow:hidden;border-radius:6px;margin:0;padding:58px 24px 24px;
   font:400 clamp(35px,10.3vw,60px)/1 var(--disp);letter-spacing:.004em;text-transform:none;color:#FBF5EE;text-shadow:0 -1px 1px rgba(0,0,0,.85),0 1px 0 rgba(255,250,245,.16),0 3px 10px rgba(0,0,0,.6);
-  background:linear-gradient(180deg,rgba(255,250,245,.10),transparent 34%,rgba(0,0,0,.34)),url(vendor/metal/nameplate.webp) center/cover;
-  box-shadow:inset 0 1px 0 rgba(255,250,245,.48),inset 0 -2px 0 rgba(0,0,0,.6),0 0 0 1px #000,0 3px 5px rgba(0,0,0,.6),0 22px 38px -16px #000}
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 9%,rgba(0,0,0,0) 60%,rgba(0,0,0,.36)),linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.2) 24%,rgba(255,255,255,0) 46%,rgba(0,0,0,.36)),url(vendor/metal/nameplate.webp) center/cover;background-blend-mode:normal,overlay,normal;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -2px 0 rgba(0,0,0,.6),0 0 0 1px #000,0 3px 5px rgba(0,0,0,.6),0 24px 44px -14px #000}
 html[data-look] h1::after{content:"";position:absolute;inset:8px;border-radius:3px;border:1px solid rgba(0,0,0,.5);box-shadow:0 1px 0 rgba(255,250,245,.17),inset 0 1px 0 rgba(255,250,245,.13);pointer-events:none}
 html[data-look] h1::before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:38%;background:linear-gradient(100deg,transparent,rgba(255,250,245,.22),transparent);transform:translateX(-110%);animation:lxSweep 1.5s .35s cubic-bezier(.3,0,.2,1) 1 both}
 @keyframes lxSweep{to{transform:translateX(380%)}}
@@ -811,16 +811,16 @@ html[data-look] .wrap:has(#view-browse:not(.on)) h1{padding:13px 15px;font-size:
 /* v152: the mark is a lit steel unit cell with copper atoms; the name is raised metal lettering */
 html[data-look] h1,html[data-look] .wrap:has(#view-browse:not(.on)) h1{gap:.44em;text-shadow:none}
 html[data-look] h1 .mark{width:2.2em;height:2.2em;padding:.06em;border-radius:.5em;
-  background:radial-gradient(120% 120% at 28% 10%,#2C2420 0,#0D0B0A 60%,#070605 100%);
+  background:radial-gradient(120% 120% at 28% 10%,#2B313A 0,#0C0E11 60%,#050607 100%);
   box-shadow:inset 0 3px 7px rgba(0,0,0,.95),inset 0 0 0 1px rgba(0,0,0,.75),inset 0 -1px 0 rgba(255,250,245,.08),0 1px 0 rgba(255,250,245,.4),0 -1px 0 rgba(0,0,0,.6),0 0 0 3px rgba(0,0,0,.16)}
 html[data-look] h1 .mark svg{filter:none}
 html[data-look] h1 .wm{display:inline-block;padding:.08em 0 .02em;letter-spacing:.012em;color:#FBF5EE;
-  background:linear-gradient(180deg,#FFFFFF 8%,#F3ECE3 46%,#C3B8AC 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 -1px 0 rgba(255,255,255,.3)) drop-shadow(0 1px 0 rgba(0,0,0,.95)) drop-shadow(0 2px 0 rgba(0,0,0,.5)) drop-shadow(0 7px 9px rgba(0,0,0,.5))}
-html[data-look] h1 .wm .atlas{background:linear-gradient(180deg,#FFF3E8 6%,#F8BE96 48%,#D58250 98%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#F8BE96}
+  background:linear-gradient(180deg,#FFFFFF 40%,#DDE4EB 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.022em #fff;filter:drop-shadow(0 1px 0 rgba(0,0,0,.8)) drop-shadow(0 5px 8px rgba(0,0,0,.55))}
+html[data-look] h1 .wm .atlas{background:linear-gradient(180deg,#FFF0E4 18%,#FFC39C 62%,#FF9D69 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#FFC39C;-webkit-text-stroke:.022em #FFCDAC}
 html[data-look] .sub{font-size:15.5px;line-height:1.62} html[data-look] .sub b{font:400 21.5px/1.3 var(--disp);letter-spacing:.004em;margin-bottom:7px;color:#FBF5EE}
-html[data-look] .disclaim{color:var(--ink3,#9A8F86)}
-html[data-look] #q{min-height:58px;padding-left:50px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9A99B' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:17px 50%;background-size:21px 21px;box-shadow:var(--sh-well);text-overflow:ellipsis}
+html[data-look] .disclaim{color:#AAB3BD}
+html[data-look] #q{min-height:58px;padding-left:50px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFA477' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:17px 50%;background-size:21px 21px;box-shadow:var(--sh-well);text-overflow:ellipsis}
 html[data-look] .sub{margin:22px 0 0;font-size:15.5px;line-height:1.6;color:var(--ink2)} html[data-look] .sub b{display:block;margin-bottom:5px;color:var(--ink);font:400 20px/1.35 var(--disp)}
 html[data-look] .disclaim{font-size:13.5px;margin:12px 0 20px;padding-top:12px;border-top:1px solid var(--hair)}
 
@@ -843,18 +843,18 @@ html[data-look] .b-spec{color:#A5E9C6;background:#12281D;border-color:#2F6E4E} h
 html[data-look] :is(.b-spec,.b-typ,.b-mfr){display:inline-block;text-transform:lowercase} html[data-look] :is(.b-spec,.b-typ,.b-mfr)::first-letter{text-transform:uppercase}
 
 /* Surfaces */
-html[data-look] :is(.starthere,.card,.panel,.elcard,.idcand,.idnear,.formula,.lgi,.warnbox,.savebox,.rule,.tubefind,.morefilt){border:0!important;border-radius:6px;background:linear-gradient(180deg,#211C19 0,var(--panel) 120px);box-shadow:var(--sh-card)}
+html[data-look] :is(.starthere,.card,.panel,.elcard,.idcand,.idnear,.formula,.lgi,.warnbox,.savebox,.rule,.tubefind,.morefilt){border:0!important;border-radius:6px;background:linear-gradient(180deg,#23272E 0,var(--panel) 130px);box-shadow:var(--sh-card)}
 html[data-look] :is(.lgi,.elcard,.savebox,.tubefind,.formula){background:var(--panel2)!important}
 html[data-look] .idcand{box-shadow:inset 3px 0 0 var(--green),var(--sh-card)} html[data-look] .idnear{box-shadow:inset 3px 0 0 var(--amber),var(--sh-card)}
 html[data-look] .starthere::before{display:none} html[data-look] .panel{padding-top:24px}
 html[data-look] .detail{background:rgba(0,0,0,.24);border-top:1px solid var(--hair)} html[data-look] .card[open]{box-shadow:var(--sh-card),0 24px 40px -18px #000}
 html[data-look] .card{margin-bottom:14px} html[data-look] .card summary{padding:18px 18px 17px}
-html[data-look] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,#learnQ){font-family:var(--sans);border-radius:5px;background-color:#0A0807;box-shadow:var(--sh-well);border:1px solid var(--field)}
+html[data-look] :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,#learnQ){font-family:var(--sans);border-radius:5px;background-color:#060709;box-shadow:var(--sh-well);border:1px solid var(--field)}
 html[data-look] :is(input,select,textarea,#learnQ):focus{outline:2px solid var(--teal);outline-offset:1px;box-shadow:var(--sh-well)}
-html[data-look] ::placeholder{color:#94877E;opacity:1}
+html[data-look] ::placeholder{color:#8E98A4;opacity:1}
 
 /* The metals. Text side is shaded so words stay readable. */
-html[data-look] :is(.famhead[data-fam],#famChips button[data-fam],.sh-route){background-size:100% 100%,100% 100%,cover;background-position:0 0,0 0,center;--sheen:linear-gradient(180deg,rgba(255,250,245,.17) 0,rgba(255,250,245,.03) 32%,rgba(0,0,0,.05) 55%,rgba(0,0,0,.42));--shade:linear-gradient(90deg,rgba(6,4,3,.44),rgba(6,4,3,.18) 62%,rgba(6,4,3,.16))}
+html[data-look] :is(.famhead[data-fam],#famChips button[data-fam],.sh-route){background-size:100% 100%,100% 100%,cover;background-position:0 0,0 0,center;background-blend-mode:normal,overlay,normal;--sheen:linear-gradient(180deg,rgba(255,255,255,.42) 0,rgba(255,255,255,.10) 5%,rgba(255,255,255,0) 15%,rgba(0,0,0,0) 62%,rgba(0,0,0,.34));--shade:linear-gradient(180deg,rgba(255,255,255,.80) 0,rgba(255,255,255,.34) 16%,rgba(0,0,0,.10) 34%,rgba(0,0,0,.24) 60%,rgba(0,0,0,.40) 100%)}
 html[data-look] :is(.famhead,button)[data-fam="Carbon steel bar"],html[data-look] .fam[data-fam="Carbon steel bar"]::before,html[data-look] .sh-route:nth-child(2){background-image:var(--sheen),var(--shade),url(vendor/metal/carbon.webp)}
 html[data-look] :is(.famhead,button)[data-fam="Free-machining steel bar"],html[data-look] .fam[data-fam="Free-machining steel bar"]::before{background-image:var(--sheen),var(--shade),url(vendor/metal/turned.webp)}
 html[data-look] :is(.famhead,button)[data-fam="Alloy steel bar"],html[data-look] .fam[data-fam="Alloy steel bar"]::before,html[data-look] .sh-route:nth-child(1){background-image:var(--sheen),var(--shade),url(vendor/metal/alloy.webp)}
@@ -872,32 +872,32 @@ html[data-look] :is(.famhead,button)[data-fam="Tube"],html[data-look] .fam[data-
 html[data-look] :is(.famhead,button)[data-fam="Fasteners & bolting"],html[data-look] .fam[data-fam="Fasteners & bolting"]::before{background-image:var(--sheen),var(--shade),url(vendor/metal/zinc.webp)}
 html[data-look] :is(.famhead,button)[data-fam="Tool steel"],html[data-look] .fam[data-fam="Tool steel"]::before{background-image:var(--sheen),var(--shade),url(vendor/metal/cherry.webp)}
 html[data-look] :is(.famhead,button)[data-fam="Case-hardening steel bar"],html[data-look] .fam[data-fam="Case-hardening steel bar"]::before{background-image:var(--sheen),var(--shade),url(vendor/metal/casehard.webp)}
-html[data-look] .famhead{font:400 21px/1.2 var(--disp);letter-spacing:.004em;text-transform:none;color:#FDF8F2!important;-webkit-text-fill-color:currentColor;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 10px rgba(0,0,0,.45);background-color:#2A2624;border:0!important;border-radius:5px;padding:15px 16px!important;margin:0 0 11px;min-height:58px;align-items:center;box-shadow:var(--sh-metal)}
-html[data-look] .famhead .famcount{color:#FDF8F2;opacity:1;font-weight:500} html[data-look] .famgrp{margin:0}
+html[data-look] .famhead{font:400 21px/1.2 var(--disp);letter-spacing:.004em;text-transform:none;color:#FFFFFF!important;-webkit-text-fill-color:currentColor;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.5);background-color:#2A2624;border:0!important;border-radius:5px;padding:15px 16px!important;margin:0 0 11px;min-height:58px;align-items:center;box-shadow:var(--sh-metal)}
+html[data-look] .famhead .famcount{color:#FFFFFF;opacity:1;font-weight:500} html[data-look] .famgrp{margin:0}
 html[data-look] .famgrp[open] > .famhead{margin-bottom:6px} html[data-look] .famgrp[open] > .grpbody{padding:0 0 16px}
-html[data-look] .fam[data-fam]{display:flex;align-items:center;gap:9px;background-image:none!important;color:var(--ink2)} html[data-look] .fam[data-fam]::before{content:"";flex:none;width:30px;height:12px;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,250,245,.35),0 0 0 1px #000,0 2px 3px rgba(0,0,0,.6);background-size:100% 100%,100% 100%,cover;--sheen:linear-gradient(180deg,rgba(255,250,245,.3),transparent 45%,rgba(0,0,0,.35));--shade:linear-gradient(transparent,transparent)}
+html[data-look] .fam[data-fam]{display:flex;align-items:center;gap:9px;background-image:none!important;color:var(--ink2)} html[data-look] .fam[data-fam]::before{content:"";flex:none;width:30px;height:12px;border-radius:2px;box-shadow:inset 0 1px 0 rgba(255,250,245,.35),0 0 0 1px #000,0 2px 3px rgba(0,0,0,.6);background-size:100% 100%,100% 100%,cover;background-blend-mode:normal,overlay,normal;--sheen:linear-gradient(180deg,rgba(255,255,255,.25),transparent 45%,rgba(0,0,0,.25));--shade:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.3) 60%,rgba(0,0,0,.2))}
 html[data-look] .chips{gap:9px} html[data-look] #famChips{padding:3px 2px 12px}
-html[data-look] #famChips button{font-family:var(--sans);font-weight:500;font-size:14px;border:0!important;border-radius:5px;color:#FDF8F2;text-shadow:0 1px 2px rgba(0,0,0,.9);box-shadow:var(--sh-metal);background-color:#262120}
+html[data-look] #famChips button{font-family:var(--sans);font-weight:500;font-size:14px;border:0!important;border-radius:5px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.6),0 0 11px rgba(0,0,0,.5);box-shadow:var(--sh-metal);background-color:#22262C}
 html[data-look] #famChips button[data-fam][aria-pressed="true"]{color:#fff!important;box-shadow:inset 0 0 0 2px #FFD9C2,0 0 0 1px #000,0 6px 12px -6px #000!important}
-html[data-look] .sh-routes{gap:12px} html[data-look] .sh-route{border:0!important;border-radius:5px;padding:16px 18px;color:#FDF8F2;font-family:var(--sans);text-shadow:0 1px 2px rgba(0,0,0,.9);box-shadow:var(--sh-metal);background-color:#2A2624}
+html[data-look] .sh-routes{gap:12px} html[data-look] .sh-route{border:0!important;border-radius:5px;padding:16px 18px;color:#FFFFFF;font-family:var(--sans);text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.55),0 0 13px rgba(0,0,0,.5);box-shadow:var(--sh-metal);background-color:#22262C}
 html[data-look] .sh-route strong{font:400 20px/1.25 var(--disp)} html[data-look] .sh-route span{display:block;margin-top:3px;color:#F1E8DF;font-size:14px;line-height:1.42}
 html[data-look] :is(.sh-route,.famgrp > .famhead,#famChips button):hover{filter:brightness(1.14);box-shadow:var(--sh-metal)}
 html[data-look] :is(.sh-route,.famgrp > .famhead,#famChips button,#chkRun,#idRun):active{transform:translateY(1px);filter:brightness(.9)}
 
 /* Pressed and chosen */
-html[data-look] :is(#chkRun,#idRun),html[data-look] :is(.chips,.modetoggle) button[aria-pressed="true"]:not([data-fam]){background:linear-gradient(180deg,rgba(255,250,245,.20),rgba(255,250,245,.02) 40%,rgba(30,8,0,.42)),linear-gradient(rgba(60,18,4,.30),rgba(60,18,4,.30)),url(vendor/metal/copper.webp) center/cover!important;color:#FFF9F3!important;border:0!important;text-shadow:0 1px 2px rgba(0,0,0,.85);box-shadow:var(--sh-metal)!important}
+html[data-look] :is(#chkRun,#idRun),html[data-look] :is(.chips,.modetoggle) button[aria-pressed="true"]:not([data-fam]){background:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,0) 14%,rgba(0,0,0,0) 60%,rgba(20,4,0,.36)),linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,0) 30%,rgba(0,0,0,.22) 55%,rgba(0,0,0,.36)),url(vendor/metal/copper.webp) center/cover!important;background-blend-mode:normal,overlay,normal!important;color:#FFF9F3!important;border:0!important;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.5);box-shadow:var(--sh-metal)!important}
 html[data-look] :is(#chkRun,#idRun){font:600 17.5px var(--sans)!important;letter-spacing:-.005em;min-height:58px;border-radius:6px}
 html[data-look] :is(button,.copybtn,.lgo,.tfplain h4){text-transform:none!important}
-html[data-look] :is(.copybtn,.modetoggle button,.lchips button,.recent-chips button){font-family:var(--sans)!important;font-weight:500;font-size:15px;letter-spacing:0;color:var(--ink);background:linear-gradient(180deg,#322B27,#211C19);border:0;border-radius:5px;padding:10px 16px;box-shadow:inset 0 1px 0 rgba(255,250,245,.13),0 0 0 1px #000,0 2px 3px rgba(0,0,0,.5),0 7px 12px -7px #000}
-html[data-look] :is(.copybtn,.lchips button,.recent-chips button):hover{color:var(--teal);background:linear-gradient(180deg,#3A322D,#27211D)}
+html[data-look] :is(.copybtn,.modetoggle button,.lchips button,.recent-chips button){font-family:var(--sans)!important;font-weight:500;font-size:15px;letter-spacing:0;color:var(--ink);background:linear-gradient(180deg,#3A414A,#22262C);border:0;border-radius:5px;padding:10px 16px;box-shadow:inset 0 1px 0 rgba(255,250,245,.13),0 0 0 1px #000,0 2px 3px rgba(0,0,0,.5),0 7px 12px -7px #000}
+html[data-look] :is(.copybtn,.lchips button,.recent-chips button):hover{color:var(--teal);background:linear-gradient(180deg,#454D57,#2A2F36)}
 html[data-look] .lchips{gap:10px}
 html[data-look] :is(a,.lgo){text-decoration-thickness:1px;text-underline-offset:4px}
 
 /* Tab bar */
-html[data-look] nav.tabs{background:linear-gradient(180deg,#241F1C,#141110);border:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:2px;box-shadow:inset 0 1px 0 rgba(255,250,245,.14),0 -1px 0 #000,0 -14px 28px -8px #000}
+html[data-look] nav.tabs{background:linear-gradient(180deg,#2A2F36,#121418);border:0!important;padding:7px 5px calc(7px + env(safe-area-inset-bottom));gap:2px;box-shadow:inset 0 1px 0 rgba(255,250,245,.14),0 -1px 0 #000,0 -14px 28px -8px #000}
 html[data-look] nav.tabs::before{display:none}
 html[data-look] nav.tabs button{font-family:var(--sans)!important;font-weight:500;text-transform:none;letter-spacing:-.025em;font-size:12px;border:0;border-radius:6px;color:var(--ink2)}
-html[data-look] nav.tabs button[aria-selected="true"]{background:rgba(0,0,0,.42)!important;color:#FFC9A9!important;box-shadow:var(--sh-well)!important}
+html[data-look] nav.tabs button[aria-selected="true"]{background:linear-gradient(180deg,rgba(255,255,255,.40),rgba(255,255,255,0) 12%,rgba(0,0,0,0) 55%,rgba(20,4,0,.42)),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%,rgba(0,0,0,.30)),url(vendor/metal/copper.webp) 62% 50%/cover!important;background-blend-mode:normal,overlay,normal!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.9),0 0 5px rgba(0,0,0,.5);box-shadow:var(--sh-metal)!important}
 @media(max-width:400px){html[data-look] nav.tabs .tlbl{overflow:visible}}
 @media(max-width:350px){html[data-look] nav.tabs button{font-size:11px;letter-spacing:-.04em}}
 html[data-look] #view-browse > .controls{background:transparent;margin-left:-16px;margin-right:-16px;padding:12px 16px} html[data-look] #view-compare .grid2{background:var(--panel)}
@@ -908,7 +908,7 @@ html[data-look] :is(.verdict.v-pass,.verdict.v-fail){border:0;border-radius:6px;
 html[data-look] .verdict.v-pass{background:linear-gradient(180deg,#1B5D40,#0F3B28);color:#E3FBEF} html[data-look] .verdict.v-fail{background:linear-gradient(180deg,#8A2325,#571214);color:#FFEBEA}
 html[data-look] td.pass{background:#113A28;color:#CDF6DF;font-weight:500} html[data-look] td.fail{background:#631719;color:#FFE1E0;font-weight:600}
 html[data-look] :is(td.pass,td.fail,.verdict) *{color:inherit} html[data-look] #chkOut td.fail{animation:none}
-html[data-look] .gauge{background:rgba(0,0,0,.5);box-shadow:inset 0 1px 2px #000} html[data-look] .g-win{background:#D9A083;opacity:.55} html[data-look] .g-tick{background:#fff!important}
+html[data-look] .gauge{background:rgba(0,0,0,.5);box-shadow:inset 0 1px 2px #000} html[data-look] .g-win{background:#B4C0CC;opacity:.5} html[data-look] .g-tick{background:#fff!important}
 html[data-look] :is(td,th){border-color:var(--hair)}
 html[data-look] footer{margin-top:34px;padding-top:24px;border-top:1px solid var(--hair);font-size:14px;line-height:1.6}
 html[data-look] :is(footer .datarev,.datarev){font-family:var(--sans);font-size:12.5px;letter-spacing:0}
@@ -923,7 +923,7 @@ html[data-look].srch :is(.starthere,.recent,#view-browse > .hint),html[data-look
 }
 html.safe[data-look] h1::before{display:none}
 @media(prefers-reduced-motion:reduce){html[data-look] h1::before{display:none}}
-html[data-look] #view-browse > .controls.stuck{background:#100D0C;box-shadow:0 1px 0 var(--line)}
+html[data-look] #view-browse > .controls.stuck{background:#0E1013;box-shadow:0 1px 0 var(--line)}
 html[data-look] :is(input,select,textarea,button){font-variant-numeric:tabular-nums slashed-zero}
 @media(max-width:640px){html[data-look] label[for=q]{font-size:12.8px;letter-spacing:-.022em!important;white-space:nowrap}}
 html[data-look] .learnhint{font-size:14.5px;line-height:1.85;margin:0 0 6px} html[data-look] .learnhint .lgo{display:inline;min-height:0;padding:7px 0;font-size:14.5px}
@@ -944,6 +944,13 @@ html[data-look] :is(.famhead,button)[data-fam="Welding wire"],html[data-look] .f
 /* Search notices */
 html[data-look] .qnote{margin:0 0 14px;padding:14px 16px;border-radius:6px;background:var(--panel2);box-shadow:inset 3px 0 0 var(--amber),var(--sh-card);font-size:15px;line-height:1.55}
 .qnote b{color:var(--ink)} .qnote .qn-b{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+/* v153: Marcellus has one light weight; a hairline stroke gives headings enough body on a dark page */
+html[data-look] :is(h2:not(.sr-only),h3,.sh-title,.ltitle,.idhead,.famhead,.sh-route strong,.sub b){-webkit-text-stroke:.017em currentColor}
+html[data-look] .famhead .famcount{-webkit-text-stroke:0} 
+/* Each result card carries a bar of its own metal along the top edge */
+html[data-look] .card > summary:has(> .fam[data-fam]){position:relative;padding-top:23px}
+html[data-look] .card > summary > .fam[data-fam]::before{position:absolute;left:0;right:0;top:0;width:auto;height:8px;border-radius:6px 6px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #000,0 3px 6px rgba(0,0,0,.5)}
+html[data-look] :is(.lchips-lbl,.lchipsep){text-transform:none!important;letter-spacing:0!important;font-size:14px;color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -951,7 +958,7 @@ html[data-look] .qnote{margin:0 0 14px;padding:14px 16px;border-radius:6px;backg
 <div class="wrap">
 <header class="top">
   <h1><span class="mark" aria-hidden="true"><svg viewBox="80 60 864 900" focusable="false"><defs><linearGradient id="mkT" gradientUnits="userSpaceOnUse" x1="300" y1="200" x2="700" y2="480"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#DCE2E8"/><stop offset="1" stop-color="#A9B4BF"/></linearGradient><linearGradient id="mkL" gradientUnits="userSpaceOnUse" x1="230" y1="360" x2="470" y2="860"><stop offset="0" stop-color="#93A0AD"/><stop offset="1" stop-color="#3B4550"/></linearGradient><linearGradient id="mkR" gradientUnits="userSpaceOnUse" x1="800" y1="360" x2="540" y2="860"><stop offset="0" stop-color="#547A99"/><stop offset=".55" stop-color="#27394B"/><stop offset="1" stop-color="#111922"/></linearGradient><radialGradient id="mkCu" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#FFEBDA"/><stop offset=".3" stop-color="#F3A677"/><stop offset=".68" stop-color="#C05E2B"/><stop offset="1" stop-color="#63240C"/></radialGradient><radialGradient id="mkSt" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#C9D1D9"/><stop offset="1" stop-color="#5E6975"/></radialGradient><linearGradient id="mkSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF" stop-opacity=".0"/><stop offset=".5" stop-color="#FFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/></linearGradient><filter id="mkB" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter><filter id="mkb" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="512" cy="892" rx="300" ry="50" fill="#000" opacity=".6" filter="url(#mkB)"/><polygon points="512,150 826,331 512,512 198,331" fill="url(#mkT)"/><polygon points="198,331 512,512 512,874 198,693" fill="url(#mkL)"/><polygon points="512,512 826,331 826,693 512,874" fill="url(#mkR)"/><polygon points="430,197 512,150 826,331 744,378" fill="url(#mkSh)" opacity=".5"/><polygon points="198,331 270,372 270,734 198,693" fill="#FFF" opacity=".10"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="512,150 826,331 826,693 512,874 198,693 198,331" stroke="#E9EEF3" stroke-opacity=".5" stroke-width="7"/><path d="M512,512 L198,331 M512,512 L826,331" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="10"/><path d="M512,512 L512,874" stroke="#DDE6EE" stroke-opacity=".8" stroke-width="9"/></g><ellipse cx="528" cy="348" rx="80" ry="72" fill="#000" opacity=".55" filter="url(#mkb)"/><circle cx="512" cy="322" r="80" fill="url(#mkCu)"/><ellipse cx="485" cy="291" rx="22" ry="13" fill="#FFF" opacity=".85" transform="rotate(-32 485 291)"/><ellipse cx="374" cy="620" rx="80" ry="72" fill="#000" opacity=".55" filter="url(#mkb)"/><circle cx="352" cy="598" r="80" fill="url(#mkCu)"/><ellipse cx="325" cy="567" rx="22" ry="13" fill="#FFF" opacity=".85" transform="rotate(-32 325 567)"/><ellipse cx="690" cy="622" rx="80" ry="72" fill="#000" opacity=".55" filter="url(#mkb)"/><circle cx="672" cy="598" r="80" fill="url(#mkCu)"/><ellipse cx="645" cy="567" rx="22" ry="13" fill="#FFF" opacity=".85" transform="rotate(-32 645 567)"/><circle cx="512" cy="150" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="501" cy="138" r="8" fill="#FFF" opacity=".9"/><circle cx="826" cy="331" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="815" cy="319" r="8" fill="#FFF" opacity=".9"/><circle cx="826" cy="693" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="815" cy="681" r="8" fill="#FFF" opacity=".9"/><circle cx="512" cy="874" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="501" cy="862" r="8" fill="#FFF" opacity=".9"/><circle cx="198" cy="693" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="187" cy="681" r="8" fill="#FFF" opacity=".9"/><circle cx="198" cy="331" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="187" cy="319" r="8" fill="#FFF" opacity=".9"/><circle cx="512" cy="512" r="34" fill="url(#mkSt)" stroke="#0A0C0F" stroke-opacity=".5" stroke-width="5"/><circle cx="501" cy="500" r="8" fill="#FFF" opacity=".9"/></svg></span><span class="wm">Materials <span class="atlas">Atlas</span></span></h1>
-  <p class="sub"><b>Material, coating and tolerance reference for incoming inspection.</b> Every value shows its grade, condition, product form and source, and whether it is a specification minimum, a typical value or manufacturer data.</p>
+  <p class="sub"><b>Material, coating and tolerance reference for incoming inspection.</b> Each value names its source and says whether it is a specification minimum, a typical value or the maker’s own data.</p>
   <p class="disclaim">Reference aid only. Accept or reject against the current licensed standard, the drawing and the purchase order.</p>
 </header>
 
@@ -971,7 +978,7 @@ html[data-look] .qnote{margin:0 0 14px;padding:14px 16px;border-radius:6px;backg
     <div><label for="q">Search by grade, standard, UNS, EN number or trade name</label>
       <input id="q" type="search" placeholder="e.g. 4140 · 1.7225 · SCM440 · GB/T 3077 · C93200" autocomplete="off"></div>
   </div>
-  <p class="hint">Strength depends on condition: 1045 hot rolled and 1045 quenched and tempered have different values, so every result shows its condition and product form.</p>
+  <p class="hint">Strength depends on condition. 1045 hot rolled and 1045 quenched and tempered are separate results.</p>
   <div class="starthere">
     <p class="sh-title" id="shTitle" role="button" tabindex="0" aria-expanded="true">Quick start</p>
     <div class="sh-routes">

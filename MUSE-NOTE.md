@@ -1,3 +1,22 @@
+# Note for Muse — Why it looked dull, and the fix (2026-12-29, v153)
+
+Harsh said the site looked dull and could not say why. Measured causes: the metal surfaces never went above about half brightness and two
+dark overlays pushed them lower; ground, panels and secondary text were all brown-grey with a grain over them, which muddied copper and
+blue; Marcellus has one light weight and looked faint.
+
+**Metals.** `make.py` now grades every surface (`GRADE`): a set middle brightness, more contrast, a ceiling so white text still reads.
+Highlights lose colour as they brighten, as on real metal; hot metal (`GLOW`) keeps its colour. The sheen uses `background-blend-mode:
+overlay`, so it brightens the metal's own colour instead of laying white film on it. The bright band stays in the top third, above the text.
+**Page.** Neutral graphite ground (#090A0C) and panels, cool light grey secondary text (#C6CDD5), brighter copper accent (#FFA477). The grain
+is off the page. The chosen tab is a lit copper key. Each result card has a bar of its own metal along the top edge.
+**Type.** Same typefaces. Marcellus headings and the name carry a hairline stroke for body. The name is white and light copper.
+**Wording.** Intro and the note under the search box shortened; the disclaimer is unchanged.
+
+Checked: 98 labels on metal measured against the pixels behind them, average contrast 6.8:1 or better, brightest 5 % of pixels 4.7:1 or
+better. Blues measured at hue 195 to 216 (no violet). Icon, status bar and manifest colours moved to the new ground. No data change (R32).
+
+---
+
 # Note for Muse — 3D emblem, raised lettering, search well (2026-12-29, v152)
 
 Harsh asked for a more impressive logo ("3D looking, worthy of the site"), the fonts at the top, and the UI.

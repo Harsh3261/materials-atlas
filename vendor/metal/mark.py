@@ -37,7 +37,7 @@ def inline(p='mk'):
 def icon():
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <!-- Materials Atlas icon: a machined steel unit cell with copper face-centre atoms (FCC). Made by /vendor/metal note: see MUSE-NOTE v152. -->
-  <defs><radialGradient id="bg" cx=".3" cy=".12" r="1.1"><stop offset="0" stop-color="#2A221D"/><stop offset=".6" stop-color="#0F0C0B"/><stop offset="1" stop-color="#080706"/></radialGradient></defs>
+  <defs><radialGradient id="bg" cx=".3" cy=".12" r="1.1"><stop offset="0" stop-color="#39424D"/><stop offset=".6" stop-color="#12151A"/><stop offset="1" stop-color="#07090B"/></radialGradient></defs>
   <rect x="0" y="0" width="1024" height="1024" rx="228" fill="url(#bg)"/>
   <g transform="translate(512 520) scale(.84) translate(-512 -512)">
 {defs('i')}

@@ -16,7 +16,25 @@ def ramp(t,stops):
     t=np.clip(t,0,1); xs=[s[0] for s in stops]; cs=np.array([[int(s[1][i:i+2],16) for i in(1,3,5)] for s in stops],float)
     return np.stack([np.interp(t,xs,cs[:,k]) for k in range(3)],-1)
 def mix(a,b,m): return a*(1-m[...,None])+b*m[...,None]
-def save(n,img,q=82):
+# Grading. Polished metal runs from near black to near white; a flat mid-tone reads as painted card. Each surface is set to a target
+# middle brightness (linear light), given more contrast and colour, and its brightest parts are rolled off so white text still reads.
+# Highlights lose colour as they brighten, as they do on real metal; without that they look like paint.
+#        middle, contrast, colour, ceiling
+GRADE={'carbon':(.072,1.55,.98,.34),'turned':(.100,1.50,1.0,.32),'alloy':(.042,1.30,.92,.19),'temperbrown':(.068,1.50,.95,.32),'castiron':(.046,1.40,1.0,.22),
+ 'caststeel':(.080,1.40,1.05,.30),'stainless':(.100,1.55,1.0,.32),'ph':(.080,1.55,1.05,.36),'aluminium':(.108,1.50,1.05,.34),'castalu':(.085,1.40,1.05,.28),
+ 'copper':(.085,1.60,.88,.32),'plate':(.044,1.50,1.20,.24),'forged':(.046,1.45,1.0,.26),'honed':(.075,1.55,1.05,.36),'zinc':(.080,1.50,.95,.30),
+ 'cherry':(.044,1.25,.94,.22),'casehard':(.066,1.45,1.05,.30),'wire':(.085,1.35,.88,.36),'nameplate':(.062,1.60,.98,.40)}
+GLOW=('alloy','forged','cherry')   # hot metal gives off its own colour, so it keeps it
+def grade(n,img):
+    if n not in GRADE: return img
+    mid,con,sat,top=GRADE[n]; c=np.clip(img,0,255)/255.; c=np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
+    L=c@np.array([.2126,.7152,.0722]); l=np.log(L+.002); T=np.exp((l-np.median(l))*con+np.log(mid))
+    T=np.where(T>top*.55,top*.55+top*.45*np.tanh((T-top*.55)/(top*.45)),T)
+    c=c*(T/(L+1e-4))[...,None]; g=T[...,None]; hi=np.clip((g/top-.35)/.65,0,1); c=np.clip(g+(c-g)*sat*(1-(.05 if n in GLOW else .42)*hi),0,1)
+    if n=='carbon': c[...,1]=np.clip(c[...,1]*1.09,0,1)   # keeps the shaded side steel blue, never indigo
+    return np.where(c<=.0031308,c*12.92,1.055*c**(1/2.4)-.055)*255
+def save(n,img,q=84):
+    img=grade(n,img)
     Image.fromarray(np.clip(img+np.random.default_rng(9).normal(0,.7,(H,W,1)),0,255).astype('uint8')).save(O+n+'.webp',quality=q,method=6)
 S={}
 # Carbon steel: tempered blue, bright straw-brown just before the blue at the far end

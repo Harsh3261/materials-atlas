@@ -61,7 +61,7 @@ Data lives in two verified research files (kept outside this repo, in the
 owner's Muse workspace: `research_notes/materials-app/`):
 
 - The original build started from 66 grade-condition rows and 193 element
-  ranges; the app now carries **500 grade-condition rows** (DATA REV R31, 2026-12-29), each with its
+  ranges; the app now carries **506 grade-condition rows** (DATA REV R32, 2026-12-29), each with its
   standard, condition, trust badge and named source. Single-source values are
   flagged in their source text; anything not verifiable is withheld.
 - Audit history (corrections, open items, test results) is logged round by

@@ -27,7 +27,10 @@
 | 27 | SS400 elongation over 40 mm | Test-piece value read in one source only | JIS G3101 Table 3 copy |
 | 28 | MIL-DTL-16232H (phosphate) | The card holds revision G; H (2020-09-15) is current and was not readable | The free H text from ASSIST |
 | 29 | ISO 3506-1: chemistry of A2 / A4, largest size for classes 70 and 80 | Composition table not read; sources say M20, M24 or M39 | ISO 3506-1:2020 Tables 1–3 |
-| 30 | Nuts: ISO 898-2, ASTM A563, SAE J995, A194 2HM | Not researched yet (stainless bolts done first) | Standard text + a reproduction |
+| 30 | Nuts: ISO 898-2, SAE J995, A194 2HM; A563 fine-thread proof loads, grades O and B, hex-thick style | A563 grades A, C, D, DH added 2026-12-29 (coarse thread). Fine-thread values read in the -15 text only; the others not researched | Standard text + a reproduction |
+| 37 | A519 typical table: 1025 or 1026 | Atlas rows are labelled 1026 (two supplier reproductions). One copy of the table (Sanon Pipe) heads the same values 1025 and has no 1026 line; the standard's chemistry table lists both. Flagged on the rows, not changed | A519/A519M-24a typical-properties table |
+| 38 | A668 sulfur in older editions | -14 and -23 texts read 0.025 for all classes; Portland Bolt shows 0.050 / 0.040. Which edition changed it is not known. Current text is scored | A668 edition history or a redline |
+| 39 | A563 current edition | -15 and -21 texts read; a -21a printing exists. Whether a later one is current was not checked | astm.org listing + its tables |
 | 31 | Seal materials (NBR, FKM, HNBR, PTFE, polyurethane) | Not started. Needs its own card: these are not metals and have no cert chemistry | ASTM D1418 / D2000 plus two seal-maker handbooks |
 | 32 | C36000 O60 over 1 in and H04 hard rod | Found in the standard text only; National Bronze lists O60 at 1.5 in as 40 ksi, the standard says 44 | A second reproduction |
 | 33 | EN 10305-4:2016 | Chemistry read in the 2011 text; strength from four tube makers | 2016 text |
@@ -43,3 +46,4 @@ Added 2026-12-21 (R21): E235, 17-4 PH intermediate and double-aged conditions, 3
 Added 2026-12-22 (R22): S690QL, A516 Grade 70, E355 hot-finished, S355J2H, A106 B/C, A216 WCB, A148.
 Added 2026-12-22 (R23): EN 10088-3 bar (1.4301, 1.4401, 1.4404, 1.4057), A350 LF2, E235 hot-finished, S355J2H to 120 mm, 7075 / 2024 impurities.
 Added 2026-12-29 (R31): S355J2 / SS400 / Q235B thickness bands, 6061-T651 plate, C36000 H02 rod sizes, EN 10305-4 E235 / E355, A213 TP304 / 304L / 316 / 316L, 1026, 8630, E52100, 41L40, ISO 3506 A2-70 / A4-70 / A4-80, ER70S-6, phosphate and black oxide cards.
+Added 2026-12-29 (R32): ASTM A563 nuts, grades A (hex and heavy hex), C, D, DH (heavy hex and hex). Audit of all rows and cards: see MUSE-NOTE.

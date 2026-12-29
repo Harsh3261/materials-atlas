@@ -1,3 +1,55 @@
+# Note for Muse — Full audit, six nut rows, edition notes (2026-12-29, v149, DATA REV R32, 506 rows)
+
+Harsh asked for an audit of all data and for what is still needed to be added.
+
+**What was audited.** All 500 rows (strength, elongation, hardness, size bands), all 257 checker chemistry entries, and the 13 coating and
+7 tolerance cards were read against independent knowledge of the standards. Nine values that looked wrong were then checked against sources.
+Eight of the nine turned out to be right as stored (the doubt came from older editions). None of the stored numbers changed.
+
+| Checked | Result | Sources read today |
+|---|---|---|
+| A574 hardness 39–44 / 37–44 | Right for -17 and later. Up to -16 the max was 45. Note added to both rows | A574-00 and -16 texts (45), a -17 copy (44) |
+| A668 Class J, TC 10–20 in, HBW 207–255 | Right | Portland Bolt table |
+| A668 sulfur 0.025 all classes | Right per the standard. **Conflict recorded:** Portland Bolt shows 0.050 / 0.040 | A668-14 redline and A668-23 previews (both 0.025) |
+| A434 last band "over 7 to 10 in" | Right for -18. The -06 (2012) text ends at 9½ in with the same strengths. Note replaces the old "single reproduction" flag on BB, BC, BD | A434-18 preview, A434-06 (2012) preview |
+| 431 under A240 | Right (came over from withdrawn A176) | Total Materia A240 S43100 entry, A176-99 text |
+| A105 hardness 137–197, A354 BD single band, A311 RA 23 % | Already explained on the rows; left as is | — |
+| SAE J403 P 0.040 / S 0.050 | Right for bar | ASTM A1040 long-product columns |
+| A519 hot-finished card said "current edition -23" | **Fixed:** -24a is current (matches the row labels) | ASTM store listing |
+| A519 1026 typical rows | **Flag, not changed** — see below | Sanon Pipe copy of the table |
+
+**Flag for Satureday (contradicts a recorded reading).** The three "A519 1026" rows (CW 75/65/5 %/RB 80, SR 70/55/8 %, N 55/36/22 %/RB 60)
+match what one copy of the A519 typical table prints under **1025**, and that copy has no 1026 line. The two supplier reproductions used
+before quote the values for 1026. The standard's chemistry table lists both grades (Mn 0.30–0.60 and 0.60–0.90). The rows are typical values
+and not scored, so nothing unsafe follows, but the grade label may be wrong. A sentence on each row says so. GAPS 37. Needs the A519 table.
+
+**Added: ASTM A563 nuts** (family Fasteners & bolting, standard label "ASTM A563/A563M", coarse thread). Sources: A563-15 and
+A563/A563M-21 texts (Tables 1 and 3) and the Portland Bolt page.
+
+| Grade, style, size | Proof load plain / zinc, ksi | Hardness | Chemistry scored |
+|---|---|---|---|
+| A, hex, ¼–1½ in | 90 / 68 | HBW 116–302, HRB 68 to HRC 32 | C ≤0.55, P ≤0.12, S ≤0.15 |
+| A, heavy hex, ¼–4 in | 100 / 75 | same | same |
+| C, heavy hex, ¼–4 in | 144 / 144 | HBW 143–352, HRB 78 to HRC 38 | same |
+| D, heavy hex, ¼–4 in | 150 / 150 | HBW 159–352, HRB 84 to HRC 38 | C ≤0.55, Mn ≥0.30, P ≤0.04, S ≤0.05 |
+| DH, heavy hex, ¼–4 in | 175 / 150 | HBW 248–352, HRC 24–38 | C 0.20–0.55, Mn ≥0.60, P ≤0.04, S ≤0.05 |
+| DH, hex, ¼–1½ in | 150 / 150 | same | same (standard texts only; the supplier lists heavy hex) |
+
+Conflicts recorded on the rows: Portland Bolt prints 248 as the Brinell minimum for grade D (standard: 159) and a manganese 0.30 minimum
+for grades O to C (standard: none). The standard is shown. Checker: sulfur 0.05–0.15 on D / DH and 0.15–0.23 on A give "not decided"
+with the reason (manganese 1.35 min; buyer approval). Fine-thread proof loads were read in one text only and are left out.
+
+**Not added, and why.** Seal materials (GAPS 31): temperature limits differ between seal makers, so two agreeing sources per value is not
+possible in the usual way; it needs a decision on how to show ranges. SAE J995, ISO 898-2, A194 2HM, 7075 / 2024 plate bands and the Asian
+cylinder grades stay open (GAPS 26, 30, 36): not enough paired sources were read in this session.
+
+**Tests.** Five checker cases (A563 DH pass and fail, D sulfur with high manganese, A pass, A668 Class J sulfur 0.030 fails) and two search
+cases added. data-check: 506 rows, 1707 scored limits, 0 problems.
+
+**Housekeeping.** Cache `materials-atlas-v149-audit`. DATAREV R32, 506 rows, 1559 chemistry limits. No company data used.
+
+---
+
 # Note for Muse — Metal look, search rebuilt, 36 rows added (2026-12-29, v148, DATA REV R31, 500 rows)
 
 Harsh chose the look from a preview and asked for the search fix and the gaps to be done with it.

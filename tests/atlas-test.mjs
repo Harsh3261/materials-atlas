@@ -47,6 +47,11 @@ const CERTS = [
   ['8630', 'SAE J404', { C: .3, Mn: .8, Si: .25, Ni: .55, Cr: .5, Mo: .2, P: .01, S: .01, Cu: .2 }, 'CONFORMS'],
   ['ER70S-6', 'AWS A5.18', { C: .08, Mn: 1.3, Si: .9, P: .01, S: .01, Ni: .02, Cr: .02, Mo: .01, V: .01, Cu: .2 }, 'DOES NOT CONFORM'],
   ['7075', 'ASTM B209', { Zn: 5.6, Mg: 2.5, Cu: 1.6, Cr: .22, Fe: .6 }, 'DOES NOT CONFORM'],
+  ['A563 Grade DH', 'ASTM A563', { C: .45, Mn: .8, P: .02, S: .03 }, 'CONFORMS'],
+  ['A563 Grade DH', 'ASTM A563', { C: .45, Mn: .5, P: .02, S: .03 }, 'DOES NOT CONFORM'],
+  ['A563 Grade D', 'ASTM A563', { C: .45, Mn: 1.4, P: .02, S: .1 }, 'NOT DECIDED'],
+  ['A563 Grade A', 'ASTM A563', { C: .2, P: .05, S: .1 }, 'CONFORMS'],
+  ['Class J', 'ASTM A668', { P: .02, S: .03 }, 'DOES NOT CONFORM'],
 ];
 // [A grade, A condition contains, B grade, B condition contains, result of B for A, result of A for B]
 const PAIRS = [
@@ -60,7 +65,7 @@ const HINTS = [['6061 T3', 'cold worked'], ['BKS', 'Stress relieved'], ['+SR', '
 
 // Search must never answer with a different metal. [typed, first grade shown (null = nothing shown), text the notice must contain]
 const FINDS = [
-  ['8630', '8630'], ['1026', '1026'], ['17-4 H1150', '17-4 PH'], ['A434 BD', 'Class BD'], ['1.7225', '42CrMo4'], ['C954', 'C95400'], ['A48', 'G2'], ['TP316L', 'TP316L'],
+  ['8630', '8630'], ['1026', '1026'], ['17-4 H1150', '17-4 PH'], ['A434 BD', 'Class BD'], ['1.7225', '42CrMo4'], ['C954', 'C95400'], ['A48', 'G2'], ['TP316L', 'TP316L'], ['A563 DH', 'A563 Grade DH'], ['A563', 'A563 Grade A'],
   ['C26000', null, 'C26000 is not in Atlas'], ['A1018', null, 'not in Atlas'], ['4145', null, 'different materials, not equivalents'], ['C45R', null, 'C45E'], ['C35E', null, 'not in Atlas'],
   ['7075-T651', null, 'Nothing matches all of'], ['EN 10305-2', null, ''], ['black oxide', null, 'cards linked above'],
 ];

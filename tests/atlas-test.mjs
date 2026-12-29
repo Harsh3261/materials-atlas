@@ -67,7 +67,7 @@ const HINTS = [['6061 T3', 'cold worked'], ['BKS', 'Stress relieved'], ['+SR', '
 const FINDS = [
   ['8630', '8630'], ['1026', '1026'], ['17-4 H1150', '17-4 PH'], ['A434 BD', 'Class BD'], ['1.7225', '42CrMo4'], ['C954', 'C95400'], ['A48', 'G2'], ['TP316L', 'TP316L'], ['A563 DH', 'A563 Grade DH'], ['A563', 'A563 Grade A'],
   ['C26000', null, 'C26000 is not in Atlas'], ['A1018', null, 'not in Atlas'], ['4145', null, 'different materials, not equivalents'], ['C45R', null, 'C45E'], ['C35E', null, 'not in Atlas'],
-  ['7075-T651', null, 'Nothing matches all of'], ['EN 10305-2', null, ''], ['black oxide', null, 'cards linked above'],
+  ['7075-T651', null, 'Nothing matches all of'], ['EN 10305-2', null, ''], ['black oxide', null, 'cards linked above'], ['NBR', null, 'cards linked above'], ['FKM', null, 'cards linked above'],
 ];
 
 const all = [];
@@ -156,6 +156,7 @@ for (const run of RUNS) {
   });
   await step('coating and learn cards', async () => {
     await tab('coat'); for (const id of ['ct-pass', 'ct-fast', 'ct-phos', 'ct-black']) { await p.locator('#' + id + ' > summary').click(); await p.waitForTimeout(150); ok('coating card opens: ' + id, (await p.locator('#' + id).innerText()).length > 600); }
+    await tab('learn'); await p.click('[data-lgo="seals"]'); await p.waitForTimeout(500); { const tx = await p.locator('#lt-seals').innerText(); ok('seal materials card opens with its tables', tx.length > 2000 && /EPDM/.test(tx) && /Shore A/.test(tx) && await p.locator('#lt-seals table').count() === 3); }
     await tab('learn'); await p.locator('#lt-glossary > summary').click(); ok('conditions glossary is filled in', (await p.locator('#condAll').innerText()).length > 3000);
   });
   await step('every card open', async () => {

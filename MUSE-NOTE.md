@@ -1,3 +1,33 @@
+# Note for Muse — Seal materials card (2026-12-29, v151)
+
+Harsh gave the go-ahead for the seal card (new scope, GAPS 31). His answer did not pick between "narrowest range" and "each maker side by
+side", so the narrower range is in the table (the Atlas rule for disagreeing sources) and each maker's figure is in the bullets under it.
+Easy to switch if he prefers the other layout.
+
+**Where.** Learn, card 14 `lt-seals`, chip "Seals". Searching NBR, FKM, polyurethane or D2000 in Materials now says no material has that
+name and links to the card. No DATA rows, so DATAREV stays R32.
+
+| Code | Shown | Freudenberg (Dichtomatik) | Trelleborg text (in the Max Spare guide) |
+|---|---|---|---|
+| NBR | −30 to +100 °C | −30 to +100 | −30 to +100 (short +120) |
+| HNBR | −30 to +140 °C | −30 to +150 | −30 to +140 (short +160) |
+| FKM | −20 to +200 °C | −25 to +200 | −20 to +200 (short +230) |
+| EPDM | −45 to +150 °C; sulfur cured +130 | −50 to +150; −45 to +130 | −45 to +150; −45 to +130 |
+| AU / EU | −30 to +80 °C | −30 to +100 (TPU; +60 in water) | −40 to +80 in a table, −50 to +110 in the text |
+| PTFE | −200 to +260 °C | −200 to +260 | not read; Parker catalogue 5291 gives −450 to +550 °F |
+
+Fluid notes are two-sourced: EPDM not for mineral oil (Freudenberg, Trelleborg oil rating, Power & Motion); FKM not for glycol brake fluid
+or steam (Freudenberg, ERIKS). D2000 type and class tables, M, grade, hardness and tensile digits and suffix letters agree in the D2000
+texts, All Seals, Elasto Proxy and the Gallagher article.
+
+**Flags.** (1) The polyurethane range is a choice between three printed ranges; the card says so. (2) The Max Spare guide is a seal maker's
+reprint that matches the Trelleborg (Busak+Shamban) guide sentence for sentence; it is cited as that. (3) Which rubber a D2000 letter pair
+means is left out: one source. (4) "FPM means FKM" and "Buna-N means NBR" are naming notes, each seen once in a maker's list.
+
+**Tests.** Search cases for NBR and FKM, and one that opens the card. Cache `materials-atlas-v151-seals`.
+
+---
+
 # Note for Muse — Logo in the header (2026-12-29, v150)
 
 Harsh asked for the logo in the header to look good. The nameplate had the name only, pushed to the bottom-left with empty steel above it.

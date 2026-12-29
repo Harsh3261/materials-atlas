@@ -1,3 +1,18 @@
+# Note for Muse — 3D emblem, raised lettering, search well (2026-12-29, v152)
+
+Harsh asked for a more impressive logo ("3D looking, worthy of the site"), the fonts at the top, and the UI.
+
+**Emblem.** The unit cell is now a solid machined steel cube lit from the top left: bright top face, mid-steel left face, blued right face,
+copper balls set into each face centre (the FCC signature), steel studs on the corners, a ground shadow. Same drawing in the header
+(inline SVG, ids `mk…`) and in `icon.svg` / `icon-180/192/512.png`. The drawing script is `vendor/metal/mark.py`.
+**Lettering.** The name is raised metal: ivory-to-steel gradient for "Materials", light copper for "Atlas", with a light top edge and a
+hard dark edge below (CSS `filter: drop-shadow`, because `text-shadow` shows through gradient text). Still Marcellus, sentence case.
+Lead sentence 21.5 px. **Search field.** Inset well with a magnifier icon; the placeholder ends in an ellipsis when it does not fit.
+Screen look only; print unchanged (mark hidden). Checked at 320, 390, 768, 1280 px and in the short header: nothing overflows.
+No purple, no yellow. No data change (DATAREV stays R32).
+
+---
+
 # Note for Muse — Seal materials card (2026-12-29, v151)
 
 Harsh gave the go-ahead for the seal card (new scope, GAPS 31). His answer did not pick between "narrowest range" and "each maker side by

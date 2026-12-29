@@ -1,3 +1,26 @@
+# Note for Muse — Metal look, search rebuilt, 36 rows added (2026-12-29, v148, DATA REV R31, 500 rows)
+
+Harsh chose the look from a preview and asked for the search fix and the gaps to be done with it.
+
+**Look.** New last style layer `<style id="metal">`, active through `data-look="metal"` on `<html>`. Each family has its own rendered surface in
+`vendor/metal/` (procedural, no photos; the script is `vendor/metal/make.py`). Headings are Marcellus with its digits left out, because its 0 looks like
+the letter O. Text and all numbers are Mona Sans with a slashed zero. No purple, no yellow (his words). Do not put digits back into Marcellus.
+Text on every surface measured at 6.3:1 contrast or better.
+
+**Search (safety fix).** `8630` used to show bronze C86200 first with a SPEC MIN tag, `1026` showed 38MnVS6, `C26000` showed C36000, and
+`17-4 H1150` and `A434 BD` found nothing. Now every word must match, a designation matches from its start or not at all, and near-miss spelling is
+only for plain words. An unknown grade gets "not in Atlas", with similar names offered as different materials. Tests cover all of these.
+
+**Data, two sources each (named on every card).**
+- S355J2 over 16 / 40 / 63 / 80 / 100 to 150 mm: ReH 345 / 335 / 325 / 315 / 295; A 22 / 21 / 20 / 20 / 18 %. C 0.20–0.22 is CONFIRM (thickness).
+- SS400 235 / 215 / 205; Q235B 225 / 215 / 215 / 195 / 185 with A 26 / 25 / 24 / 22 / 21 %.
+- 6061-T651 plate: 42 / 35 ksi, A 10 / 9 / 8 / 6 %; 40 ksi over 4 in. C36000 H02 rod: ≤½, 1–2, 2–4 and over 4 in.
+- EN 10305-4 E235+N, E355+N. ASTM A213 TP304 / TP304L / TP316 / TP316L. 1026, 8630, E52100, 41L40. ISO 3506 A2-70, A4-70, A4-80 (no chemistry). ER70S-6.
+- Conflicts: TP316 nickel starts at 10.0 or 11.0 (10–11 is CONFIRM); TP316L nickel stops at 14.0 or 15.0 (14–15 is CONFIRM).
+- New Coatings cards: phosphate (MIL-DTL-16232G; H is current, not read) and black oxide (MIL-DTL-13924D, one copy of the free text).
+Still open: GAPS 26–36. Not tested on a real iPhone.
+sw.js → materials-atlas-v148-metal.
+
 # Note for Muse — ksi on the Compare strength bars (2026-12-23, v147, data unchanged at R30)
 
 - Harsh asked for ksi beside MPa. It is the row's stored ksi; a row without one shows a converted value marked ≈.

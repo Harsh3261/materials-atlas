@@ -61,7 +61,7 @@ Data lives in two verified research files (kept outside this repo, in the
 owner's Muse workspace: `research_notes/materials-app/`):
 
 - The original build started from 66 grade-condition rows and 193 element
-  ranges; the app now carries **404 grade-condition rows** (DATA REV R16, 2026-12-12), each with its
+  ranges; the app now carries **500 grade-condition rows** (DATA REV R31, 2026-12-29), each with its
   standard, condition, trust badge and named source. Single-source values are
   flagged in their source text; anything not verifiable is withheld.
 - Audit history (corrections, open items, test results) is logged round by
@@ -93,9 +93,9 @@ sourced from an older edition, the row says so.
 
 ## Look
 
-Dark "molten metal" theme (2026-11-16): true black, molten orange accent
-with an orange→magenta gradient. Pass = green, fail = red, warning = amber
-(meanings unchanged). Grade names keep their real case (42CrMo4).
+"Real metals" (2026-12-29): near-black warm ground, a heat-tinted steel nameplate, and a rendered metal surface for each family
+(`vendor/metal/`, made by `make.py`). Marcellus for headings, Mona Sans (slashed zero) for text and numbers. Pass = green, fail = red,
+confirm = tan. No purple or yellow. The layer is `<style id="metal">`, switched on by `data-look="metal"` on `<html>`.
 
 ## Publish workflow (for whoever maintains this next)
 

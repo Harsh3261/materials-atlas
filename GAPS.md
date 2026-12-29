@@ -23,6 +23,17 @@
 | 23 | A967/A967M-25 | Card holds the -17 text; -25 is current and not read | A967-25 or a redline |
 | 24 | ASTM A304 H-bands: second source | Learn table is from Gerdau only, labelled ONE SOURCE; Steel Dynamics Bar Book has the same tables but its site could not be fetched | SDI Bar Book or A304 tables, value by value |
 | 25 | A350 LF2 elongation basis | Sources give 22 % without naming the specimen (strip or round) | A350 Table 2 |
+| 26 | 7075-T651 plate by thickness, 2024-T351 plate, 6061 and 7075 bar (B211) | Only ranges found (7075-T651: 78–67 / 67–54 ksi / 9–3 % over 0.250–4 in), not each band | B209 Table 3 or two full reproductions |
+| 27 | SS400 elongation over 40 mm | Test-piece value read in one source only | JIS G3101 Table 3 copy |
+| 28 | MIL-DTL-16232H (phosphate) | The card holds revision G; H (2020-09-15) is current and was not readable | The free H text from ASSIST |
+| 29 | ISO 3506-1: chemistry of A2 / A4, largest size for classes 70 and 80 | Composition table not read; sources say M20, M24 or M39 | ISO 3506-1:2020 Tables 1–3 |
+| 30 | Nuts: ISO 898-2, ASTM A563, SAE J995, A194 2HM | Not researched yet (stainless bolts done first) | Standard text + a reproduction |
+| 31 | Seal materials (NBR, FKM, HNBR, PTFE, polyurethane) | Not started. Needs its own card: these are not metals and have no cert chemistry | ASTM D1418 / D2000 plus two seal-maker handbooks |
+| 32 | C36000 O60 over 1 in and H04 hard rod | Found in the standard text only; National Bronze lists O60 at 1.5 in as 40 ksi, the standard says 44 | A second reproduction |
+| 33 | EN 10305-4:2016 | Chemistry read in the 2011 text; strength from four tube makers | 2016 text |
+| 34 | 52100 (no E): Cr 1.35–1.60, Si | Tighter newer version; chromium read in one source only | SAE J404 current table |
+| 35 | S355J2 transverse elongation (20 / 19 / 18 %) | ArcelorMittal only. Named on each card, not scored | EN 10025-2:2019 Table 7 |
+| 36 | Asian grades seen on cylinder certs: 27SiMn, STKM13C, Q355B, GB 45 | Not in Atlas; search now says so | GB/T 17396 / 3077, JIS G3445, GB/T 1591 plus a second source each |
 
 Closed 2026-12-21: 683-2 Si/Cu for five grades, 304/316 A240 residuals, C36000 lead (all two-sourced).
 Closed 2026-12-13: #14 (alloy typicals re-sourced to handbook + paired supplier data; unpaired rows removed), #3 (C95820 Sn ≤0.20), #5 (6061 B209 Fe/Mn/Ti), #9 (ISO 683-3:2022 Si ≤0.40), #13 (B650 classes).
@@ -31,3 +42,4 @@ Proposed new scope (needs go-ahead, not a gap): ASTM F1941/F1941M fastener zinc 
 Added 2026-12-21 (R21): E235, 17-4 PH intermediate and double-aged conditions, 38MnVS6, 20MnV6 (supplier data), ST52 search names.
 Added 2026-12-22 (R22): S690QL, A516 Grade 70, E355 hot-finished, S355J2H, A106 B/C, A216 WCB, A148.
 Added 2026-12-22 (R23): EN 10088-3 bar (1.4301, 1.4401, 1.4404, 1.4057), A350 LF2, E235 hot-finished, S355J2H to 120 mm, 7075 / 2024 impurities.
+Added 2026-12-29 (R31): S355J2 / SS400 / Q235B thickness bands, 6061-T651 plate, C36000 H02 rod sizes, EN 10305-4 E235 / E355, A213 TP304 / 304L / 316 / 316L, 1026, 8630, E52100, 41L40, ISO 3506 A2-70 / A4-70 / A4-80, ER70S-6, phosphate and black oxide cards.

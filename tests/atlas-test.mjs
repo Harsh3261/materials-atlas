@@ -37,6 +37,15 @@ const CERTS = [
   ['1.4404', 'EN 10088-3', { C: .02, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.5, Mo: 2.7, N: .05 }, 'NOT DECIDED'],
   ['1.4404', 'EN 10088-3', { C: .02, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.5, Mo: 3.1, N: .05 }, 'DOES NOT CONFORM'],
   ['1.4401', 'EN 10088-3', { C: .05, Si: .4, Mn: 1.7, P: .03, S: .02, Cr: 17, Ni: 10.1, Mo: 2.7, N: .05 }, 'DOES NOT CONFORM'],
+  ['S355J2', 'EN 10025-2', { C: .19, Si: .3, Mn: 1.4, Cu: .2 }, 'CONFORMS'],
+  ['S355J2', 'EN 10025-2', { C: .215, Si: .3, Mn: 1.4, Cu: .2 }, 'NOT DECIDED'],
+  ['S355J2', 'EN 10025-2', { C: .23, Si: .3, Mn: 1.4, Cu: .2 }, 'DOES NOT CONFORM'],
+  ['E235', 'EN 10305-4', { C: .1, Si: .2, Mn: .5, P: .01, S: .012 }, 'CONFORMS'],
+  ['E235', 'EN 10305-4', { C: .1, Si: .2, Mn: .5, P: .01, S: .02 }, 'DOES NOT CONFORM'],
+  ['TP316L', 'ASTM A213', { C: .033, Mn: 1.2, P: .02, S: .01, Si: .4, Cr: 16.8, Ni: 10.5, Mo: 2.1 }, 'CONFORMS'],
+  ['TP316', 'ASTM A213', { C: .05, Mn: 1.2, P: .02, S: .01, Si: .4, Cr: 16.8, Ni: 10.5, Mo: 2.1 }, 'NOT DECIDED'],
+  ['8630', 'SAE J404', { C: .3, Mn: .8, Si: .25, Ni: .55, Cr: .5, Mo: .2, P: .01, S: .01, Cu: .2 }, 'CONFORMS'],
+  ['ER70S-6', 'AWS A5.18', { C: .08, Mn: 1.3, Si: .9, P: .01, S: .01, Ni: .02, Cr: .02, Mo: .01, V: .01, Cu: .2 }, 'DOES NOT CONFORM'],
   ['7075', 'ASTM B209', { Zn: 5.6, Mg: 2.5, Cu: 1.6, Cr: .22, Fe: .6 }, 'DOES NOT CONFORM'],
 ];
 // [A grade, A condition contains, B grade, B condition contains, result of B for A, result of A for B]
@@ -48,6 +57,13 @@ const PAIRS = [
 ];
 // typed in search -> text the explanation box must contain
 const HINTS = [['6061 T3', 'cold worked'], ['BKS', 'Stress relieved'], ['+SR', 'Stress relieved'], ['H1150', 'ageing temperature'], ['T651', 'stretch']];
+
+// Search must never answer with a different metal. [typed, first grade shown (null = nothing shown), text the notice must contain]
+const FINDS = [
+  ['8630', '8630'], ['1026', '1026'], ['17-4 H1150', '17-4 PH'], ['A434 BD', 'Class BD'], ['1.7225', '42CrMo4'], ['C954', 'C95400'], ['A48', 'G2'], ['TP316L', 'TP316L'],
+  ['C26000', null, 'C26000 is not in Atlas'], ['A1018', null, 'not in Atlas'], ['4145', null, 'different materials, not equivalents'], ['C45R', null, 'C45E'], ['C35E', null, 'not in Atlas'],
+  ['7075-T651', null, 'Nothing matches all of'], ['EN 10305-2', null, ''], ['black oxide', null, 'cards linked above'],
+];
 
 const all = [];
 for (const run of RUNS) {
@@ -75,6 +91,11 @@ for (const run of RUNS) {
   });
   await step('search explains conditions', async () => {
     for (const [q, want] of HINTS) { await search(q); const t = await p.locator('#condHint').innerText(); ok('search "' + q + '" explains it', t.includes(want), t.slice(0, 100)); }
+    for (const [q, first, note] of FINDS) { await search(q);
+      const r = await p.evaluate(() => { const g = document.querySelector('#results .gradegrp > summary'), c = g || document.querySelector('#results details.card .grade'), n = document.querySelector('#results .qnote'); return [c ? c.textContent.trim() : null, n ? n.textContent : '']; });
+      ok('search "' + q + '" ' + (first ? 'finds ' + first : 'shows no other metal'), (first ? !!r[0] && r[0].startsWith(first) : r[0] === null) && r[1].includes(note || ''), r.join(' | ').slice(0, 160)); }
+    await search('4145'); await p.locator('#results .qnote [data-qgo]').first().click(); await p.waitForTimeout(150); ok('a suggested grade opens with one tap', (await p.inputValue('#q')) === '4140');
+    await search('17-4 H1150'); ok('17-4 H1150 lists only H1150 rows', await p.evaluate(() => [...document.querySelectorAll('#results details.card .cond')].length > 0 && [...document.querySelectorAll('#results details.card .cond')].every(e => /1150/.test(e.textContent))));
     await search('zzzzqq'); ok('nonsense search says no match', /No rows match/.test(await p.locator('#results').innerText()));
   });
   await step('cert check', async () => {
@@ -128,7 +149,7 @@ for (const run of RUNS) {
     await p.reload(); await p.waitForTimeout(1200); await tab('check'); ok('saved check survives a reload', await p.locator('#savedList .svrow').count() === 1);
   });
   await step('coating and learn cards', async () => {
-    await tab('coat'); for (const id of ['ct-pass', 'ct-fast']) { await p.locator('#' + id + ' > summary').click(); await p.waitForTimeout(150); ok('coating card opens: ' + id, (await p.locator('#' + id).innerText()).length > 600); }
+    await tab('coat'); for (const id of ['ct-pass', 'ct-fast', 'ct-phos', 'ct-black']) { await p.locator('#' + id + ' > summary').click(); await p.waitForTimeout(150); ok('coating card opens: ' + id, (await p.locator('#' + id).innerText()).length > 600); }
     await tab('learn'); await p.locator('#lt-glossary > summary').click(); ok('conditions glossary is filled in', (await p.locator('#condAll').innerText()).length > 3000);
   });
   await step('every card open', async () => {

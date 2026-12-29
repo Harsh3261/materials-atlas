@@ -1,3 +1,13 @@
+# Note for Muse — Logo in the header (2026-12-29, v150)
+
+Harsh asked for the logo in the header to look good. The nameplate had the name only, pushed to the bottom-left with empty steel above it.
+Now the app icon's unit cell (steel lattice, three copper face-centre atoms) sits in a dark recessed well at the left of the nameplate, with the
+name beside it, centred top to bottom. Inline SVG in the `h1` (`.mark` + `.wm`), sized in em so it scales with the name; hidden outside the
+screen look, so print is unchanged. Checked at 320, 390, 768 and 1280 px and in the short header on the other tabs: nothing overflows.
+One test added. No data change (DATAREV stays R32).
+
+---
+
 # Note for Muse — Full audit, six nut rows, edition notes (2026-12-29, v149, DATA REV R32, 506 rows)
 
 Harsh asked for an audit of all data and for what is still needed to be added.

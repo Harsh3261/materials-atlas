@@ -82,6 +82,7 @@ for (const run of RUNS) {
 
   await step('page loads', async () => {
     await p.goto(BASE, { waitUntil: 'load' }); await p.waitForTimeout(1500);
+    ok('header shows the logo beside the name', await p.evaluate(() => { const h = document.querySelector('h1'), m = h.querySelector('.mark').getBoundingClientRect(), w = h.querySelector('.wm').getBoundingClientRect(), r = h.getBoundingClientRect(); return h.textContent.trim() === 'Materials Atlas' && m.width >= 36 && Math.abs(m.width - m.height) < 1 && m.right <= w.left && w.right <= r.right - 8; }));
     ok('page title and list are there', await p.locator('.famgrp').count() >= 17, await p.locator('.famgrp').count() + ' families');
     ok('first page is short (no cards built yet)', await p.locator('#results details.card').count() === 0);
     const f = await p.locator('footer').innerText(); ok('footer shows the data revision', /material rows/.test(f) && /R\d+/.test(f), f.slice(0, 120));
